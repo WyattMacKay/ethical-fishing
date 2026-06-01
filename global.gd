@@ -16,6 +16,8 @@ var current_fish : Fish2D
 var fish_position : Vector2
 var default_zoom : float
 var background : CanvasLayer
+var stats_menu : StatsMenu
+var stats := FishStats.new()
 
 signal fish_changed(Fish2D)
 signal measured(float)
@@ -30,6 +32,9 @@ func set_fish(fish : Fish2D) -> void:
 
 func set_background(canvas : CanvasLayer) -> void:
 	background = canvas
+
+func set_stats_menu(menu : StatsMenu) -> void:
+	stats_menu = menu
 
 func measure_finished(length : float) -> void:
 	var diff = abs(length - current_fish.get_length())
@@ -60,15 +65,26 @@ func set_zoom(fish : Fish2D) -> void:
 	tween.tween_property(background, "scale", Vector2(scale_mod, scale_mod), 1.0)
 
 func fish_kept() -> void:
-	exit_fish_slider(Global.Direction.RIGHT)
+	stats.fish_kept += 1
+	fish_done(Direction.RIGHT)
 
 func fish_released() -> void:
-	exit_fish_slider(Global.Direction.LEFT)
+	stats.fish_released += 1
+	fish_done(Direction.LEFT)
 
-func exit_fish_slider(direction : Global.Direction) -> void:
+func fish_done(direction : Direction, correct : bool = true) -> void:
+	stats.fish_processed += 1
+	if !correct:
+		stats.mistakes += 1
+	exit_fish_slider(direction)
+
+func exit_fish_slider(direction : Direction) -> void:
 	var par = current_fish.get_parent()
 	if par:
 		var parent : ObjectSlider = par
 		parent.exit_direction = direction
 		parent.exit()
 		spawn_fish()
+
+func day_complete() -> void:
+	stats_menu.set_stats(stats.fish_processed, stats.fish_kept, stats.fish_released, stats.mistakes)

@@ -7,10 +7,11 @@ extends Node2D
 func _ready() -> void:
 	timer.timeout.connect(_on_timer_timeout)
 	stats_menu.visible = false
+	Global.set_stats_menu(stats_menu)
 
 func _physics_process(_delta: float) -> void:
 	timer_label.text = String("%d" % timer.time_left)
 
 func _on_timer_timeout() -> void:
-	stats_menu.set_stats(2, 4, 1, 3)
+	Global.day_complete()
 	stats_menu.visible = true
