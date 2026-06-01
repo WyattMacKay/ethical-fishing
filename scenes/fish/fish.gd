@@ -16,9 +16,10 @@ enum FishType {
 @export var size_modifier : float = 1.0 / 8.0
 var is_dead = false
 var is_measured = false
+var is_hook_removed
 
-signal died()
-signal hook_removed()
+signal died
+signal hook_removed
 
 func _ready() -> void:
 	Global.set_fish(self)
@@ -40,6 +41,7 @@ func create_task(description : String, sig : Signal) -> Task:
 
 func get_strings() -> Array[String]:
 	var strings : Array[String]
+	strings.push_back("Remove hook, or cut line if swallowed.")
 	if type == FishType.KEEPABLE:
 		strings.push_back("Keep only if between %dcm and %dcm." % [minimum_size, maximum_size])
 	elif type == FishType.INVASIVE:
@@ -55,8 +57,9 @@ func get_tasks() -> Array[Task]:
 	return tasks
 
 func _on_hittable_area_area_entered(_area: Area2D) -> void:
-	died.emit()
 	is_dead = true
+	died.emit()
 
 func _on_hook_area_area_shape_exited(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+	is_hook_removed = true
 	hook_removed.emit()

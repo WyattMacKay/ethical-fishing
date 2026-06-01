@@ -21,3 +21,6 @@ texture = ExtResource("2_nbtrm")
 
 [node name="Hookline" parent="." index="2" unique_id=847189055]
 position = Vector2(-496.42212, 13.356648)
+
+[node name="CollisionShape2D" parent="HookArea" parent_id_path=PackedInt32Array(1644610663) index="0" unique_id=1812290797]
+position = Vector2(-430, 21.428574)

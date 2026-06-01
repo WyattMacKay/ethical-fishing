@@ -5,6 +5,7 @@ extends Node2D
 @export var header_label : Label
 @export var label_settings : LabelSettings
 @export var keep_button : TextureButton
+@export var release_button : TextureButton
 
 var signals_labels : Dictionary[Signal, Label]
 
@@ -17,17 +18,25 @@ func _on_fish_changed(fish : Fish2D) -> void:
 	header_label.text = fish.species
 	for child : Node in label_container.get_children():
 		child.queue_free()
-	connect_signals()
-	call_deferred("initialize_buttons")
+	set_notes()
+	initialize_buttons()
 
 func initialize_buttons() -> void:
 	keep_button.disabled = true
+	release_button.disabled = true
+	active_fish.hook_removed.connect(_on_hook_removed)
 	active_fish.died.connect(set_keepable)
-	
-func set_keepable() -> void:
-	keep_button.disabled = false
 
-func connect_signals() -> void:
+func _on_hook_removed():
+	release_button.disabled = false
+	if active_fish.is_dead : 
+		keep_button.disabled = false
+
+func set_keepable() -> void:
+	if active_fish.is_hook_removed:
+		keep_button.disabled = false
+
+func set_notes() -> void:
 	var tasks : Array[String] = active_fish.get_strings()
 	for task : String in tasks:
 		var label = Label.new()

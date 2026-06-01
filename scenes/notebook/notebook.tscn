@@ -19,12 +19,13 @@ font_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_g6sg3"]
 font_size = 35
 
-[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "header_label", "keep_button")]
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "header_label", "keep_button", "release_button")]
 script = ExtResource("1_q1l67")
 label_container = NodePath("Panel/TaskContainer")
 header_label = NodePath("CenterContainer/Title")
 label_settings = ExtResource("3_km0ba")
 keep_button = NodePath("Keep")
+release_button = NodePath("Release")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=194413501]
 texture = ExtResource("1_dxuyj")
