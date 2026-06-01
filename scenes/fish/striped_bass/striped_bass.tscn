@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dretim3jsbjua"]
+
+[ext_resource type="PackedScene" uid="uid://bkdxrdyv2roap" path="res://scenes/fish/fish.tscn" id="1_1as07"]
+[ext_resource type="Texture2D" uid="uid://yri8ct7qae3l" path="res://scenes/fish/striped_bass/striped-bass.png" id="2_y87ad"]
+
+[node name="Striped Bass" unique_id=553638740 instance=ExtResource("1_1as07")]
+scale = Vector2(0.6918686, 0.6918686)
+species = "Striped Bass"
+type = 2
+maximum_size = 65.0
+average_species_size = 57.0
+size_modifier = 0.088
+
+[node name="HittableArea" parent="." index="0" unique_id=2023097581]
+position = Vector2(370.67328, -62.61373)
+
+[node name="Sprite2D" parent="." index="1" unique_id=1991643904]
+texture = ExtResource("2_y87ad")
+
+[node name="Hookline" parent="." index="2" unique_id=847189055]
+position = Vector2(-459.62485, 7.2268057)

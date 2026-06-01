@@ -13,7 +13,8 @@ enum FishAction{
 
 @export var hookline : Hookline
 var fish_res := [preload("res://scenes/fish/salmon/salmon.tscn"), 
-				preload("res://scenes/fish/chain-pickerel/chain_pickerel.tscn")]
+				preload("res://scenes/fish/chain_pickerel/chain_pickerel.tscn"),
+				preload("res://scenes/fish/striped_bass/striped_bass.tscn")]
 
 var distance_modifier := 1.0/8.0
 var current_fish : Fish2D

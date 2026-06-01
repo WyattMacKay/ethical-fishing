@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbg4oc28sdute"
-path="res://.godot/imported/striped-bass.jpg-279198b53a1d1682db71f813806beaa5.ctex"
+uid="uid://dswvjrbdh7yv0"
+path="res://.godot/imported/chain-pickerel.png-c9ac7a6365e92975c462f6ad47b3c1a1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/striped-bass.jpg"
-dest_files=["res://.godot/imported/striped-bass.jpg-279198b53a1d1682db71f813806beaa5.ctex"]
+source_file="res://scenes/fish/chain_pickerel/chain-pickerel.png"
+dest_files=["res://.godot/imported/chain-pickerel.png-c9ac7a6365e92975c462f6ad47b3c1a1.ctex"]
 
 [params]
 
