@@ -20,11 +20,13 @@
 font_size = 64
 font_color = Color(0, 0, 0, 1)
 
-[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label", "stats_menu")]
+[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label", "stats_menu", "tutorial", "tutorial_canceller")]
 script = ExtResource("1_a8run")
 timer = NodePath("Timer")
 timer_label = NodePath("TimerLabel")
 stats_menu = NodePath("StatsMenu")
+tutorial = NodePath("Tutorial")
+tutorial_canceller = NodePath("ItemsSlider/MeasuringTape")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=839156719]
 layer = -1
