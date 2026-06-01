@@ -74,14 +74,14 @@ enter_direction = 2
 position = Vector2(779.00006, 108)
 scale = Vector2(0.4054026, 0.4054026)
 
-[node name="Rock" parent="ItemsSlider" unique_id=1287651196 instance=ExtResource("1_iuonh")]
-position = Vector2(576, 105.00003)
-scale = Vector2(0.5, 0.5)
-
 [node name="Pliers" parent="ItemsSlider" unique_id=1934009652 instance=ExtResource("4_l3cfh")]
-position = Vector2(384.00003, 137.00006)
+position = Vector2(585, 137.00006)
 scale = Vector2(0.3265679, 0.3265679)
 use_speed = 0.25
+
+[node name="Rock" parent="ItemsSlider" unique_id=1287651196 instance=ExtResource("1_iuonh")]
+position = Vector2(383, 105.00003)
+scale = Vector2(0.5, 0.5)
 
 [node name="FishSlider" type="Node" parent="." unique_id=685616355]
 script = ExtResource("1_hujxm")
