@@ -96,7 +96,7 @@ position = Vector2(483, 470)
 maximum_size = nan
 
 [node name="Timer" type="Timer" parent="." unique_id=504670049]
-wait_time = 10.0
+wait_time = 60.0
 one_shot = true
 autostart = true
 

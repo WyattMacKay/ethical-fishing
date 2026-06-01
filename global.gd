@@ -92,4 +92,8 @@ func exit_fish_slider(direction : Direction) -> void:
 		spawn_fish()
 
 func day_complete() -> void:
-	stats_menu.set_stats(stats.fish_processed, stats.fish_kept, stats.fish_released, stats.mistakes)
+	update_stats()
+
+func update_stats():
+	stats_menu.set_stats(stats.fish_processed, 
+		stats.fish_kept, stats.fish_released, stats.mistakes)

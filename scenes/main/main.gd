@@ -13,7 +13,8 @@ func _ready() -> void:
 	tutorial_canceller.released.connect(end_tutorial)
 
 func end_tutorial():
-	tutorial.queue_free()
+	if tutorial:
+		tutorial.queue_free()
 
 func _physics_process(_delta: float) -> void:
 	timer_label.text = String("%d" % timer.time_left)
@@ -21,3 +22,10 @@ func _physics_process(_delta: float) -> void:
 func _on_timer_timeout() -> void:
 	Global.day_complete()
 	stats_menu.visible = true
+
+func _unhandled_key_input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("escape"):
+		get_tree().change_scene_to_file("res://scenes/main_menu/menu.tscn")
+	elif Input.is_action_just_pressed("open_stats"):
+		stats_menu.visible = !stats_menu.visible
+		Global.update_stats()
