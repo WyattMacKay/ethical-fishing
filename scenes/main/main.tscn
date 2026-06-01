@@ -103,6 +103,7 @@ label_settings = SubResource("LabelSettings_a8run")
 horizontal_alignment = 2
 
 [node name="StatsMenu" parent="." unique_id=1886253053 instance=ExtResource("11_ouso4")]
+visible = false
 offset_left = 368.0
 offset_top = 143.0
 offset_right = 368.0

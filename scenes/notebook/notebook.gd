@@ -52,8 +52,6 @@ func correct_action() -> Global.FishAction:
 
 func _on_keep_pressed() -> void:
 	if !active_fish : return
-	print(is_all_tasks_completed())
-	print("Correct action: %s" % "Keep" if correct_action() == Global.FishAction.Keep else "Release")
 	Global.fish_kept(is_all_tasks_completed() and correct_action() == Global.FishAction.Keep)
 
 func _on_release_pressed() -> void:
