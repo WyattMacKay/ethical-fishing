@@ -38,7 +38,7 @@ func measure_finished(length : float) -> void:
 
 func spawn_fish() -> void:
 	var fish_slider := ObjectSlider.new()
-	fish_slider.speed = 2.0
+	fish_slider.speed = 1.0
 	fish_slider.enter_direction = Direction.DOWN
 	fish_slider.exit_ease = Tween.EASE_OUT
 	var fish_res_index = randi() % fish_res.size() - 1

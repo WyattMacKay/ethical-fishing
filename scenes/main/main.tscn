@@ -52,6 +52,7 @@ rotation = -0.10984281
 scale = Vector2(0.6727622, 0.6727622)
 
 [node name="ItemsSlider" parent="." unique_id=2139514253 instance=ExtResource("2_ow5a4")]
+enter_direction = 2
 
 [node name="MeasuringTape" parent="ItemsSlider" unique_id=307550821 instance=ExtResource("8_yyfjg")]
 position = Vector2(779.00006, 108)
@@ -68,8 +69,8 @@ use_speed = 0.25
 
 [node name="FishSlider" type="Node" parent="." unique_id=685616355]
 script = ExtResource("1_hujxm")
-speed = 2.0
 enter_direction = 1
+enter_trans = 3
 exit_direction = 1
 exit_ease = 1
 
