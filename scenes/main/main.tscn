@@ -11,9 +11,14 @@
 [ext_resource type="PackedScene" uid="uid://bfo5au5obqj77" path="res://scenes/measuring_tape/measuring_tape.tscn" id="8_yyfjg"]
 [ext_resource type="PackedScene" uid="uid://bym3poy3akvw0" path="res://scenes/notebook/notebook.tscn" id="9_b1x3f"]
 
-[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer")]
+[sub_resource type="LabelSettings" id="LabelSettings_a8run"]
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label")]
 script = ExtResource("1_a8run")
 timer = NodePath("Timer")
+timer_label = NodePath("TimerLabel")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=839156719]
 layer = -1
@@ -86,3 +91,11 @@ maximum_size = nan
 wait_time = 10.0
 one_shot = true
 autostart = true
+
+[node name="TimerLabel" type="Label" parent="." unique_id=1716210592]
+offset_left = 824.0
+offset_right = 1141.0
+offset_bottom = 81.0
+text = "300"
+label_settings = SubResource("LabelSettings_a8run")
+horizontal_alignment = 2
