@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ethical Fishing"
-run/main_scene="uid://dl40sk7w4b7c3"
+run/main_scene="uid://b14syn8lmgk05"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
