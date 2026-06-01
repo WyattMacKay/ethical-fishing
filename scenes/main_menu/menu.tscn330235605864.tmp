@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://b14syn8lmgk05"]
+
+[ext_resource type="Texture2D" uid="uid://c8m13sx6w8ngw" path="res://scenes/main_menu/beach.png" id="1_0qkqs"]
+[ext_resource type="Script" uid="uid://7k2opufigpxr" path="res://scenes/main_menu/main_menu.gd" id="1_6ufdq"]
+[ext_resource type="PackedScene" uid="uid://bcyx2nssmc6if" path="res://scenes/utilities/buttons/tween_button.tscn" id="2_6ufdq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0qkqs"]
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_6ufdq"]
+line_spacing = -40.0
+font_size = 100
+font_color = Color(0.6313726, 0.38039216, 0, 1)
+outline_size = 15
+outline_color = Color(0.09411765, 0.25490198, 0.38039216, 1)
+
+[node name="Menu" type="Control" unique_id=500062920]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6ufdq")
+
+[node name="Beach" type="TextureRect" parent="." unique_id=753682917]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_0qkqs")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1309409952]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -497.0
+offset_top = -167.99997
+offset_right = 2133.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.37236312, 0.37236312)
+theme_override_constants/separation = 256
+
+[node name="Play" parent="HBoxContainer" unique_id=1642068495 instance=ExtResource("2_6ufdq")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Play" unique_id=1857635898]
+layout_mode = 0
+offset_left = 316.66666
+offset_top = 76.666664
+offset_right = 616.6666
+offset_bottom = 234.66666
+pivot_offset = Vector2(150, 80)
+text = "PLAY"
+label_settings = SubResource("LabelSettings_0qkqs")
+
+[node name="Credits" parent="HBoxContainer" unique_id=1307130351 instance=ExtResource("2_6ufdq")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Credits" unique_id=656601801]
+layout_mode = 0
+offset_left = 224.66653
+offset_top = 83.33333
+offset_right = 749.6665
+offset_bottom = 241.33333
+pivot_offset = Vector2(150, 80)
+text = "CREDITS"
+label_settings = SubResource("LabelSettings_0qkqs")
+
+[node name="Exit" parent="HBoxContainer" unique_id=904199611 instance=ExtResource("2_6ufdq")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Exit" unique_id=1861338067]
+layout_mode = 0
+offset_left = 302.66663
+offset_top = 73.333336
+offset_right = 602.6666
+offset_bottom = 231.33334
+pivot_offset = Vector2(150, 80)
+text = "EXIT"
+label_settings = SubResource("LabelSettings_0qkqs")
+
+[node name="Title" type="Label" parent="." unique_id=270219190]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 29.0
+offset_right = 450.0
+offset_bottom = 243.0
+grow_horizontal = 2
+text = "Miramichi
+Catch & Release"
+label_settings = SubResource("LabelSettings_6ufdq")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="HBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="HBoxContainer/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="HBoxContainer/Exit" to="." method="_on_exit_pressed"]
