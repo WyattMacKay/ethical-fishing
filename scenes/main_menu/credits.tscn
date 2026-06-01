@@ -11,7 +11,7 @@ outline_color = Color(0.09411765, 0.25490198, 0.38039216, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_hfc70"]
 line_spacing = 0.0
-font_size = 30
+font_size = 25
 font_color = Color(0, 0.3529412, 0.627451, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_m3t5o"]
@@ -64,7 +64,9 @@ Art
 
 Tutorials
 • Animations - Queble on YouTube
-• Nodes & Inheritence - Karto on YouTube"
+• Nodes & Inheritence - Karto on YouTube
+
+Inspired by the Miramichi Salmon Association Inc."
 label_settings = SubResource("LabelSettings_hfc70")
 
 [node name="Control" type="HBoxContainer" parent="." unique_id=1138176227]
