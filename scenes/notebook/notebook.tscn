@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bjli87xrlm7mo" path="res://scenes/utilities/buttons/blue_waiting.png" id="5_g6sg3"]
 [ext_resource type="Texture2D" uid="uid://cf3pkuieak6ig" path="res://scenes/utilities/buttons/blue_pushed.png" id="6_d3cng"]
 [ext_resource type="Texture2D" uid="uid://c8ea2q4e2jxsm" path="res://scenes/utilities/buttons/blue_hover.png" id="7_3af3q"]
+[ext_resource type="Texture2D" uid="uid://b5w6r8qprk56s" path="res://scenes/utilities/buttons/blue_disabled.png" id="8_d3cng"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dxuyj"]
 font = ExtResource("2_i8w2w")
@@ -18,11 +19,12 @@ font_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_g6sg3"]
 font_size = 35
 
-[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "header_label")]
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "header_label", "keep_button")]
 script = ExtResource("1_q1l67")
 label_container = NodePath("Panel/TaskContainer")
 header_label = NodePath("CenterContainer/Title")
 label_settings = ExtResource("3_km0ba")
+keep_button = NodePath("Keep")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=194413501]
 texture = ExtResource("1_dxuyj")
@@ -60,14 +62,24 @@ offset_bottom = -3359.2861
 size_flags_vertical = 3
 theme_override_constants/separation = 15
 
+[node name="Label" type="Label" parent="." unique_id=8552082]
+offset_left = -151.0
+offset_top = -31.0
+offset_right = 229.79501
+offset_bottom = 45.0
+text = "Note: Living fish can't be kept."
+label_settings = ExtResource("3_km0ba")
+autowrap_mode = 2
+
 [node name="Keep" type="TextureButton" parent="." unique_id=762258645]
 offset_left = -32.0
-offset_top = 47.0
+offset_top = 75.0
 offset_right = 143.0
-offset_bottom = 147.0
+offset_bottom = 175.0
 texture_normal = ExtResource("5_g6sg3")
 texture_pressed = ExtResource("6_d3cng")
 texture_hover = ExtResource("7_3af3q")
+texture_disabled = ExtResource("8_d3cng")
 
 [node name="Label" type="Label" parent="Keep" unique_id=761667043]
 layout_mode = 1
@@ -87,12 +99,13 @@ label_settings = SubResource("LabelSettings_g6sg3")
 
 [node name="Release" type="TextureButton" parent="." unique_id=373937453]
 offset_left = -32.0
-offset_top = 153.0
+offset_top = 181.0
 offset_right = 143.0
-offset_bottom = 253.0
+offset_bottom = 281.0
 texture_normal = ExtResource("5_g6sg3")
 texture_pressed = ExtResource("6_d3cng")
 texture_hover = ExtResource("7_3af3q")
+texture_disabled = ExtResource("8_d3cng")
 
 [node name="Label" type="Label" parent="Release" unique_id=1704033005]
 layout_mode = 1

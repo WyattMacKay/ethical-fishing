@@ -14,11 +14,18 @@ enum FishType {
 @export var maximum_size : float = NAN
 @export var average_species_size : float = 75
 @export var size_modifier : float = 1.0 / 8.0
+var is_dead = false
+var is_measured = false
+
+signal died()
+signal hook_removed()
 
 func _ready() -> void:
 	Global.set_fish(self)
-signal died()
-signal hook_removed()
+	Global.measured.connect(measured)
+
+func measured(_length : int) -> void:
+	is_measured = true
 
 func get_length() -> float:
 	var size : float = sprite.texture.get_width()
@@ -31,13 +38,23 @@ func create_task(description : String, sig : Signal) -> Task:
 	task.related_signal = sig
 	return task
 
+func get_strings() -> Array[String]:
+	var strings : Array[String]
+	if type == FishType.KEEPABLE:
+		strings.push_back("Keep only if between %dcm and %dcm." % [minimum_size, maximum_size])
+	elif type == FishType.INVASIVE:
+		strings.push_back("Must be kept.")
+	else:
+		strings.push_back("Must be released.")
+	return strings
+
 func get_tasks() -> Array[Task]:
 	var tasks : Array[Task]
 	tasks.push_back(create_task("Euthanize with rock.", died))
 	tasks.push_back(create_task("Measure (Tip to tail)", Global.measured))
-	
 	return tasks
 
 func _on_hittable_area_area_entered(_area: Area2D) -> void:
 	died.emit()
+	is_dead = true
 	hook_removed.emit() # DELETE THIS
