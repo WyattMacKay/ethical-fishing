@@ -50,6 +50,7 @@ escape={
 
 2d_render/layer_3="Hook"
 2d_physics/layer_2="Click"
+2d_physics/layer_4="Hook"
 
 [physics]
 

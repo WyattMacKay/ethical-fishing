@@ -8,12 +8,12 @@
 offsets = PackedFloat32Array(0, 0.8238636, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.86898494, 0.8689849, 0.8689849, 1)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_rkfyu"]
+radius = 19.31
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bcjdn"]
 radius = 1.61
 height = 16.81
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_rkfyu"]
-radius = 19.31
 
 [node name="Hookline" type="RigidBody2D" unique_id=847189055 node_paths=PackedStringArray("line")]
 collision_layer = 5
@@ -45,12 +45,23 @@ position = Vector2(96.01605, 23)
 rotation = -1.5707964
 texture = ExtResource("1_bcjdn")
 
-[node name="Hook" type="CollisionShape2D" parent="." unique_id=644842901]
-position = Vector2(30.000004, -5.0000005)
-rotation = 1.5434918
-shape = SubResource("CapsuleShape2D_bcjdn")
-
 [node name="Handle" type="CollisionShape2D" parent="." unique_id=1991106633]
 position = Vector2(0.0026597977, 0)
 scale = Vector2(0.1656829, 0.1656829)
 shape = SubResource("CircleShape2D_rkfyu")
+
+[node name="Hook" type="CollisionShape2D" parent="." unique_id=644842901]
+position = Vector2(30.000004, -5.0000005)
+rotation = 1.5434918
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_bcjdn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=344846384]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Hook" type="CollisionShape2D" parent="Area2D" unique_id=1001943841]
+position = Vector2(30.000004, -5.0000005)
+rotation = 1.5434918
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_bcjdn")
