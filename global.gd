@@ -6,6 +6,10 @@ enum Direction {
 	LEFT,
 	RIGHT
 }
+enum FishAction{
+	Keep,
+	Release
+}
 
 @export var hookline : Hookline
 var fish_res := [preload("res://scenes/fish/salmon/salmon.tscn"), 
@@ -17,7 +21,7 @@ var fish_position : Vector2
 var default_zoom : float
 var background : CanvasLayer
 var stats_menu : StatsMenu
-var stats := FishStats.new()
+var stats : FishStats
 
 signal fish_changed(Fish2D)
 signal measured(float)
@@ -35,6 +39,7 @@ func set_background(canvas : CanvasLayer) -> void:
 
 func set_stats_menu(menu : StatsMenu) -> void:
 	stats_menu = menu
+	stats = FishStats.new()
 
 func measure_finished(length : float) -> void:
 	var diff = abs(length - current_fish.get_length())
@@ -64,13 +69,13 @@ func set_zoom(fish : Fish2D) -> void:
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(background, "scale", Vector2(scale_mod, scale_mod), 1.0)
 
-func fish_kept() -> void:
+func fish_kept(correct_action : bool = true) -> void:
 	stats.fish_kept += 1
-	fish_done(Direction.RIGHT)
+	fish_done(Direction.RIGHT, correct_action)
 
-func fish_released() -> void:
+func fish_released(correct_action : bool = true) -> void:
 	stats.fish_released += 1
-	fish_done(Direction.LEFT)
+	fish_done(Direction.LEFT, correct_action)
 
 func fish_done(direction : Direction, correct : bool = true) -> void:
 	stats.fish_processed += 1

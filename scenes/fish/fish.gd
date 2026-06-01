@@ -33,7 +33,6 @@ func create_task(description : String, sig : Signal) -> Task:
 
 func get_tasks() -> Array[Task]:
 	var tasks : Array[Task]
-	# if type == FishType.INVASIVE:
 	tasks.push_back(create_task("Euthanize with rock.", died))
 	tasks.push_back(create_task("Measure (Tip to tail)", Global.measured))
 	

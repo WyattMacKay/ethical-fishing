@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://b01feb3idonel"]
 
 [ext_resource type="PackedScene" uid="uid://bkdxrdyv2roap" path="res://scenes/fish/fish.tscn" id="1_bfhs5"]
-[ext_resource type="Texture2D" uid="uid://dswvjrbdh7yv0" path="res://assets/chain-pickerel.png" id="2_nbtrm"]
+[ext_resource type="Texture2D" uid="uid://dswvjrbdh7yv0" path="res://scenes/fish/chain-pickerel/chain-pickerel.png" id="2_nbtrm"]
 
 [node name="ChainPickerel" unique_id=553638740 instance=ExtResource("1_bfhs5")]
 scale = Vector2(0.7, 0.7)
 species = "Chain Pickerel"
+type = 2
 maximum_size = nan
 average_species_size = 22.0
 size_modifier = 0.03
