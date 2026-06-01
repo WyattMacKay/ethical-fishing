@@ -10,15 +10,17 @@
 [ext_resource type="Texture2D" uid="uid://dirdmdk2bhg6x" path="res://assets/background.png" id="5_6q06x"]
 [ext_resource type="PackedScene" uid="uid://bfo5au5obqj77" path="res://scenes/measuring_tape/measuring_tape.tscn" id="8_yyfjg"]
 [ext_resource type="PackedScene" uid="uid://bym3poy3akvw0" path="res://scenes/notebook/notebook.tscn" id="9_b1x3f"]
+[ext_resource type="PackedScene" uid="uid://cjlwfk2yrx3t2" path="res://scenes/stats_menu/stats_menu.tscn" id="11_ouso4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a8run"]
 font_size = 64
 font_color = Color(0, 0, 0, 1)
 
-[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label")]
+[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label", "stats_menu")]
 script = ExtResource("1_a8run")
 timer = NodePath("Timer")
 timer_label = NodePath("TimerLabel")
+stats_menu = NodePath("StatsMenu")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=839156719]
 layer = -1
@@ -99,3 +101,9 @@ offset_bottom = 81.0
 text = "300"
 label_settings = SubResource("LabelSettings_a8run")
 horizontal_alignment = 2
+
+[node name="StatsMenu" parent="." unique_id=1886253053 instance=ExtResource("11_ouso4")]
+offset_left = 368.0
+offset_top = 143.0
+offset_right = 368.0
+offset_bottom = 143.0
