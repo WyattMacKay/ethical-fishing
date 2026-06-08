@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Ethical Fishing"
+config/name="Miramichi Catch & Release"
 run/main_scene="uid://b14syn8lmgk05"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
@@ -18,6 +18,11 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://biqkkmkqeq2xh"
+
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
 
 [gui]
 
