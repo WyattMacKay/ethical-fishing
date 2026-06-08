@@ -35,7 +35,11 @@ func disable_hitbox() -> void:
 func unsqueezed() -> void:
 	if(joint) : joint.queue_free()
 	if hook and hook.ready_to_exit:
-		hook.queue_free()
+		var temp_tween := create_tween()
+		temp_tween.set_trans(Tween.TRANS_QUART)
+		var tween_pos := Vector2(-2000, hook.position.y)
+		temp_tween.tween_property(hook, "position", tween_pos, 0.5)
+		temp_tween.finished.connect(hook.queue_free)
 
 func _on_interactor_body_entered(body: Node2D) -> void:
 	if body is Hookline:
