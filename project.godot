@@ -21,8 +21,7 @@ Global="*uid://biqkkmkqeq2xh"
 
 [display]
 
-window/stretch/mode="viewport"
-window/stretch/aspect="expand"
+window/stretch/mode="canvas_items"
 
 [gui]
 

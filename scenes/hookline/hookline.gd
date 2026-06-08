@@ -5,6 +5,7 @@ extends Node2D
 @export var include_line_end := false
 var line_origin : Vector2
 var line_end : Vector2
+var ready_to_exit := false
 
 func _ready() -> void:
 	line_origin = line.to_global(line.get_point_position(0))

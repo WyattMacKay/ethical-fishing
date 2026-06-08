@@ -60,6 +60,9 @@ func _on_hittable_area_area_entered(_area: Area2D) -> void:
 	is_dead = true
 	died.emit()
 
-func _on_hook_area_area_shape_exited(_area_rid: RID, _area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
+func _on_hook_area_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	is_hook_removed = true
+	var hook = area.get_parent()
+	if hook is Hookline:
+		hook.ready_to_exit = true
 	hook_removed.emit()

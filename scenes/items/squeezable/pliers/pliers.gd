@@ -4,7 +4,8 @@ extends Squeezable2D
 @export var interactor_hitbox : CollisionShape2D
 
 var connected_node : PhysicsBody2D
-var joint: PinJoint2D
+var joint : PinJoint2D
+var hook : Hookline
 
 func _ready() -> void:
 	super._ready()
@@ -33,8 +34,12 @@ func disable_hitbox() -> void:
 
 func unsqueezed() -> void:
 	if(joint) : joint.queue_free()
+	if hook and hook.ready_to_exit:
+		hook.queue_free()
 
 func _on_interactor_body_entered(body: Node2D) -> void:
+	if body is Hookline:
+		hook = body
 	if(joint) : joint.queue_free()
 	joint = create_joint(pinpoint, body)
 	add_child(joint)
