@@ -1,11 +1,13 @@
 extends Draggable2D
 
-@export var notch : Sprite2D
 @export var distance_label : Label
 @export_group("Tape Nodes")
 @export var line : Line2D
 @export var line_begin : Node2D
 @export var line_end : Node2D
+@export_group("Notch Nodes")
+@export var notch : Sprite2D
+@export var notch_particles : GPUParticles2D
 
 @onready var notch_start_transform = notch.transform
 
@@ -31,6 +33,7 @@ func use() -> void:
 	notch.top_level = true
 	notch.global_position = notch_glob
 	notch.scale = notch_start_transform.get_scale() * scale
+	notch_particles.emitting = true
 
 func return_to_rest():
 	var notch_pos = to_local(notch.global_position)

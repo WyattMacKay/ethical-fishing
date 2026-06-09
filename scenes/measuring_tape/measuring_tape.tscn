@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dvwb0adptalgx" path="res://scenes/measuring_tape/measurer.png" id="2_ka0h4"]
 [ext_resource type="FontFile" uid="uid://dwxeqgmrlx634" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-Bold.ttf" id="3_xcpfk"]
 [ext_resource type="Texture2D" uid="uid://c5hyc20wi1kaw" path="res://scenes/measuring_tape/TapeNotch.png" id="4_1lp1b"]
+[ext_resource type="Texture2D" uid="uid://bu1ms66hvf4mi" path="res://scenes/items/rock/Circle.png" id="5_by6xy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1lp1b"]
 size = Vector2(374, 276)
@@ -26,13 +27,34 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 4
 shadow_color = Color(1, 1, 1, 0.05490196)
 
-[node name="MeasuringTape" type="Node2D" unique_id=307550821 node_paths=PackedStringArray("notch", "distance_label", "line", "line_begin", "line_end")]
+[sub_resource type="Curve" id="Curve_by6xy"]
+_data = [Vector2(0, 0.23595512), 0.0, 1.7955372, 0, 0, Vector2(1, 0), -0.02048909, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8vwk6"]
+curve = SubResource("Curve_by6xy")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8vwk6"]
+lifetime_randomness = 0.14
+particle_flag_disable_z = true
+angle_min = -85.69999
+angle_max = 85.70001
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 165.18
+initial_velocity_max = 343.75
+gravity = Vector3(0, 98, 0)
+scale_min = 0.099999994
+scale_max = 0.19999999
+scale_curve = SubResource("CurveTexture_8vwk6")
+
+[node name="MeasuringTape" type="Node2D" unique_id=307550821 node_paths=PackedStringArray("distance_label", "line", "line_begin", "line_end", "notch", "notch_particles")]
 script = ExtResource("1_03gnu")
-notch = NodePath("Notch")
 distance_label = NodePath("Measurer/DistLabel")
 line = NodePath("Line2D")
 line_begin = NodePath("Measurer/Marker2D")
 line_end = NodePath("Notch/Marker2D")
+notch = NodePath("Notch")
+notch_particles = NodePath("Notch/GPUParticles2D")
 
 [node name="Clickable" type="Area2D" parent="." unique_id=472813349]
 collision_layer = 2
@@ -88,6 +110,13 @@ texture = ExtResource("4_1lp1b")
 
 [node name="Marker2D" type="Marker2D" parent="Notch" unique_id=2095739356]
 position = Vector2(12.167622, 30.419004)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Notch" unique_id=1288572037]
+emitting = false
+texture = ExtResource("5_by6xy")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_8vwk6")
 
 [connection signal="released" from="." to="." method="_on_released"]
 [connection signal="unused" from="." to="." method="_on_unused"]
