@@ -5,15 +5,18 @@ extends Draggable2D
 @export var line : Line2D
 @export var line_begin : Node2D
 @export var line_end : Node2D
+
 @export_group("Notch Nodes")
 @export var notch : Sprite2D
 @export var notch_particles : GPUParticles2D
 
-@onready var notch_start_transform = notch.transform
+@onready var notch_modulate := notch.modulate
+@onready var notch_start_transform := notch.transform
+var notch_tween : Tween
+
+var using := false
 
 # Fun fact! Atlantic (and landlocked) salmon are the only fish measured tip to tail-fork, instead of tail-end
-
-# Maybe make it needs held? YES
 
 func _process(_delta) -> void:
 	update_line()
@@ -34,16 +37,20 @@ func use() -> void:
 	notch.global_position = notch_glob
 	notch.scale = notch_start_transform.get_scale() * scale
 	notch_particles.emitting = true
+	notch.modulate = Color(0.91, 0.94, 0.999, 1.0)
+	using = true
 
 func return_to_rest():
 	var notch_pos = to_local(notch.global_position)
 	notch.top_level = false
 	notch.position = notch_pos
 	notch.scale = notch_start_transform.get_scale()
+	notch.modulate = notch_modulate
 	Global.measure_finished(get_length())
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.tween_property(notch, "transform", notch_start_transform, tween_speed)
+	using = false
 
 func _on_unused() -> void:
 	return_to_rest()

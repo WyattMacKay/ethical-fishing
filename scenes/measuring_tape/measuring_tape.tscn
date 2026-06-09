@@ -114,6 +114,7 @@ position = Vector2(12.167622, 30.419004)
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Notch" unique_id=1288572037]
 emitting = false
 texture = ExtResource("5_by6xy")
+lifetime = 0.8
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_8vwk6")
