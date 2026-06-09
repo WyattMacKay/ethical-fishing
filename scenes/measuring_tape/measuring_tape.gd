@@ -16,10 +16,15 @@ var notch_tween : Tween
 
 var using := false
 
-# Fun fact! Atlantic (and landlocked) salmon are the only fish measured tip to tail-fork, instead of tail-end
+# Bug where double clicking use with the measuring tape will fuck up transform
+
+# Fun fact! Atlantic (and landlocked) salmon are the only fish measured tip to 
+# tail-fork, instead of tail-end
 
 func _process(_delta) -> void:
 	update_line()
+	if using:
+		update_text(get_length())
 
 func get_length() -> float:
 	var diff = line_begin.global_position - line_end.global_position
@@ -29,9 +34,11 @@ func get_length() -> float:
 func update_line() -> void:
 	line.set_point_position(0, to_local(line_begin.global_position))
 	line.set_point_position(0, to_local(line_end.global_position))
-	var text : String = "%04.1f" % get_length()
-	var length = 4 if text.substr(0, 3).contains('.') else 3
-	text = text.substr(0, length)
+
+func update_text(length : float):
+	var text : String = "%04.1f" % length
+	var length_str = 4 if text.substr(0, 3).contains('.') else 3
+	text = text.substr(0, length_str)
 	distance_label.text = text
 
 func use() -> void:
@@ -52,8 +59,10 @@ func return_to_rest():
 	Global.measure_finished(get_length())
 	if notch_tween: notch_tween.kill()
 	notch_tween = create_tween()
+	notch_tween.set_parallel()
 	notch_tween.set_trans(Tween.TRANS_SINE)
 	notch_tween.tween_property(notch, "transform", notch_start_transform, tween_speed)
+	notch_tween.tween_method(update_text, get_length(), 0, tween_speed)
 	using = false
 
 func _on_unused() -> void:
