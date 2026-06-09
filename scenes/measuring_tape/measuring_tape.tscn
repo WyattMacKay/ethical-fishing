@@ -34,6 +34,19 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_8vwk6"]
 curve = SubResource("Curve_by6xy")
 
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_by6xy"]
+lifetime_randomness = 0.14
+particle_flag_disable_z = true
+angle_min = -85.69999
+angle_max = 85.70001
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 200.9
+initial_velocity_max = 569.94
+gravity = Vector3(0, 98, 0)
+scale_min = 0.5
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_8vwk6")
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8vwk6"]
 lifetime_randomness = 0.14
 particle_flag_disable_z = true
@@ -47,12 +60,13 @@ scale_min = 0.099999994
 scale_max = 0.19999999
 scale_curve = SubResource("CurveTexture_8vwk6")
 
-[node name="MeasuringTape" type="Node2D" unique_id=307550821 node_paths=PackedStringArray("distance_label", "line", "line_begin", "line_end", "notch", "notch_particles")]
+[node name="MeasuringTape" type="Node2D" unique_id=307550821 node_paths=PackedStringArray("distance_label", "line", "line_begin", "line_end", "tape_particles", "notch", "notch_particles")]
 script = ExtResource("1_03gnu")
 distance_label = NodePath("Measurer/DistLabel")
 line = NodePath("Line2D")
 line_begin = NodePath("Measurer/Marker2D")
 line_end = NodePath("Notch/Marker2D")
+tape_particles = NodePath("Measurer/GPUParticles2D")
 notch = NodePath("Notch")
 notch_particles = NodePath("Notch/GPUParticles2D")
 
@@ -102,6 +116,15 @@ uppercase = true
 
 [node name="Marker2D" type="Marker2D" parent="Measurer" unique_id=183756354]
 position = Vector2(-179, 109)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Measurer" unique_id=1859725368]
+emitting = false
+amount = 14
+texture = ExtResource("5_by6xy")
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_by6xy")
 
 [node name="Notch" type="Sprite2D" parent="." unique_id=461890746]
 position = Vector2(-196, 89)

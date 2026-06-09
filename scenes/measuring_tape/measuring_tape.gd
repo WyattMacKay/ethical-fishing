@@ -5,6 +5,7 @@ extends Draggable2D
 @export var line : Line2D
 @export var line_begin : Node2D
 @export var line_end : Node2D
+@export var tape_particles : GPUParticles2D
 
 @export_group("Notch Nodes")
 @export var notch : Sprite2D
@@ -20,6 +21,10 @@ var using := false
 
 # Fun fact! Atlantic (and landlocked) salmon are the only fish measured tip to 
 # tail-fork, instead of tail-end
+
+func _ready() -> void:
+	tape_particles.modulate = Color(0.0, 0.559, 0.0, 1.0)
+	Global.measured.connect(measure_success.unbind(1))
 
 func _process(_delta) -> void:
 	update_line()
@@ -64,6 +69,10 @@ func return_to_rest():
 	notch_tween.tween_property(notch, "transform", notch_start_transform, tween_speed)
 	notch_tween.tween_method(update_text, get_length(), 0, tween_speed)
 	using = false
+
+func measure_success():
+	tape_particles.emitting = true
+
 
 func _on_unused() -> void:
 	return_to_rest()
