@@ -90,4 +90,6 @@ texture = ExtResource("4_1lp1b")
 position = Vector2(12.167622, 30.419004)
 
 [connection signal="released" from="." to="." method="_on_released"]
+[connection signal="unused" from="." to="." method="_on_unused"]
 [connection signal="input_event" from="Clickable" to="." method="_on_click_box_input_event"]
+[connection signal="input_event" from="Clickable" to="." method="_on_clickable_input_event"]

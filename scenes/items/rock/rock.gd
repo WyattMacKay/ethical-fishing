@@ -58,3 +58,6 @@ func _on_picked_up() -> void:
 
 func _on_released() -> void:
 	shadow.visible = false
+
+func unuse() -> void:
+	pass

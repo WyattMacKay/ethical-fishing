@@ -12,6 +12,7 @@ var pickup_tween : Tween
 
 signal picked_up()
 signal released()
+signal unused()
 
 func _ready() -> void:
 	start_pos = position
@@ -22,8 +23,9 @@ func let_go() -> void:
 	pickup_tween = create_tween()
 	pickup_tween.set_parallel()
 	pickup_tween.set_ease(Tween.EASE_IN_OUT)
-	pickup_tween.tween_property(self, "position", start_pos, tween_speed).set_trans(Tween.TRANS_QUAD)
-	pickup_tween.tween_property(self, "rotation_degrees", 0, tween_speed).set_trans(Tween.TRANS_QUAD)
+	pickup_tween.set_trans(Tween.TRANS_QUAD)
+	pickup_tween.tween_property(self, "position", start_pos, tween_speed)
+	pickup_tween.tween_property(self, "rotation_degrees", 0, tween_speed)
 	released.emit()
 
 func finished_use() -> void:
@@ -54,6 +56,10 @@ func _on_click_box_input_event(_viewport: Node, event: InputEvent, _shape_idx: i
 			picked_up.emit()
 		elif(Input.is_action_just_pressed("use_item") and click_started_here):
 			use()
+
+func _on_clickable_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	if(Input.is_action_just_released("use_item")): 
+		unused.emit()
 
 @abstract
 func use() -> void

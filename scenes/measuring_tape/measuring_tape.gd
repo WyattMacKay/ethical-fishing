@@ -32,12 +32,19 @@ func use() -> void:
 	notch.global_position = notch_glob
 	notch.scale = notch_start_transform.get_scale() * scale
 
-func _on_released() -> void:
+func return_to_rest():
 	var notch_pos = to_local(notch.global_position)
 	notch.top_level = false
 	notch.position = notch_pos
 	notch.scale = notch_start_transform.get_scale()
 	Global.measure_finished(get_length())
 	var tween := create_tween()
-	tween.tween_property(notch, "transform", notch_start_transform, tween_speed).set_trans(Tween.TRANS_SINE)
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.tween_property(notch, "transform", notch_start_transform, tween_speed)
+
+func _on_unused() -> void:
+	return_to_rest()
+
+func _on_released() -> void:
+	return_to_rest()
 	#play tape measure sound

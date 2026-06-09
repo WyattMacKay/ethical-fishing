@@ -23,8 +23,9 @@ func use() -> void:
 	tween.tween_property(right, "rotation_degrees", 0, use_speed).set_trans(Tween.TRANS_SINE)
 	tween.finished.connect(fully_squeezed)
 
-func unuse() -> void:
-	if tween : tween.kill()
+func _on_unused() -> void:
+	if tween : 
+		tween.kill()
 	tween = create_tween()
 	tween.set_parallel()
 	tween.set_ease(Tween.EASE_OUT)
@@ -36,9 +37,6 @@ func _on_released() -> void:
 	if tween : tween.kill()
 	left.rotation_degrees = rest_rot
 	right.rotation_degrees = -rest_rot
-
-func _on_clickable_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if(Input.is_action_just_released("use_item")): unuse()
 
 @abstract
 func fully_squeezed() -> void
