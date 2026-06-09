@@ -29,7 +29,10 @@ func get_length() -> float:
 func update_line() -> void:
 	line.set_point_position(0, to_local(line_begin.global_position))
 	line.set_point_position(0, to_local(line_end.global_position))
-	distance_label.text = "%04.1f" % get_length()
+	var text : String = "%04.1f" % get_length()
+	var length = 4 if text.substr(0, 3).contains('.') else 3
+	text = text.substr(0, length)
+	distance_label.text = text
 
 func use() -> void:
 	var notch_glob = notch.global_position
@@ -47,9 +50,10 @@ func return_to_rest():
 	notch.scale = notch_start_transform.get_scale()
 	notch.modulate = notch_modulate
 	Global.measure_finished(get_length())
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_SINE)
-	tween.tween_property(notch, "transform", notch_start_transform, tween_speed)
+	if notch_tween: notch_tween.kill()
+	notch_tween = create_tween()
+	notch_tween.set_trans(Tween.TRANS_SINE)
+	notch_tween.tween_property(notch, "transform", notch_start_transform, tween_speed)
 	using = false
 
 func _on_unused() -> void:
