@@ -25,6 +25,7 @@ var using := false
 func _ready() -> void:
 	tape_particles.modulate = Color(0.0, 0.559, 0.0, 1.0)
 	Global.measured.connect(measure_success.unbind(1))
+	super._ready()
 
 func _process(_delta) -> void:
 	update_line()
@@ -47,6 +48,8 @@ func update_text(length : float):
 	distance_label.text = text
 
 func use() -> void:
+	if using: return
+	if notch_tween: notch_tween.kill()
 	var notch_glob = notch.global_position
 	notch.top_level = true
 	notch.global_position = notch_glob
@@ -56,13 +59,13 @@ func use() -> void:
 	using = true
 
 func return_to_rest():
+	if !using: return
 	var notch_pos = to_local(notch.global_position)
 	notch.top_level = false
 	notch.position = notch_pos
 	notch.scale = notch_start_transform.get_scale()
 	notch.modulate = notch_modulate
 	Global.measure_finished(get_length())
-	if notch_tween: notch_tween.kill()
 	notch_tween = create_tween()
 	notch_tween.set_parallel()
 	notch_tween.set_trans(Tween.TRANS_SINE)
@@ -72,7 +75,6 @@ func return_to_rest():
 
 func measure_success():
 	tape_particles.emitting = true
-
 
 func _on_unused() -> void:
 	return_to_rest()
