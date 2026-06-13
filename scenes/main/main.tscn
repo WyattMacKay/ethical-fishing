@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dirdmdk2bhg6x" path="res://assets/background.png" id="5_6q06x"]
 [ext_resource type="PackedScene" uid="uid://bfo5au5obqj77" path="res://scenes/measuring_tape/measuring_tape.tscn" id="8_yyfjg"]
 [ext_resource type="PackedScene" uid="uid://bym3poy3akvw0" path="res://scenes/notebook/notebook.tscn" id="9_b1x3f"]
+[ext_resource type="PackedScene" uid="uid://dj647t6r04uj2" path="res://scenes/items/phone/phone.tscn" id="10_hxu8e"]
 [ext_resource type="PackedScene" uid="uid://cjlwfk2yrx3t2" path="res://scenes/stats_menu/stats_menu.tscn" id="11_ouso4"]
 [ext_resource type="Texture2D" uid="uid://ch8dotwgfvtyn" path="res://assets/arrow.png" id="12_blune"]
 [ext_resource type="Script" uid="uid://cq52wrhitncxx" path="res://scenes/main/tutorial.gd" id="12_raeie"]
@@ -82,6 +83,10 @@ use_speed = 0.25
 [node name="Rock" parent="ItemsSlider" unique_id=1287651196 instance=ExtResource("1_iuonh")]
 position = Vector2(383, 105.00003)
 scale = Vector2(0.5, 0.5)
+
+[node name="Phone" parent="ItemsSlider" unique_id=696266797 instance=ExtResource("10_hxu8e")]
+position = Vector2(177, 101)
+scale = Vector2(0.35202697, 0.35202697)
 
 [node name="FishSlider" type="Node" parent="." unique_id=685616355]
 script = ExtResource("1_hujxm")

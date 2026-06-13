@@ -1,126 +1,163 @@
 [gd_scene format=3 uid="uid://dj647t6r04uj2"]
 
 [ext_resource type="Texture2D" uid="uid://ddrw6co2b30dl" path="res://scenes/items/phone/phone.png" id="1_btltj"]
-[ext_resource type="Texture2D" uid="uid://bwev5y6lf6gxt" path="res://scenes/items/phone/call_button_rest.png" id="2_1aovg"]
+[ext_resource type="Script" uid="uid://dmy1f4pruru07" path="res://scenes/items/phone/phone.gd" id="1_ju1lg"]
+[ext_resource type="Texture2D" uid="uid://bcv0wem30hnx8" path="res://scenes/items/phone/call_button_rest.png" id="2_1aovg"]
 [ext_resource type="FontFile" uid="uid://c2u7r6l8uc5wb" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-ExtraBold.ttf" id="2_5v2va"]
 [ext_resource type="Texture2D" uid="uid://25bhs4glbb01" path="res://scenes/items/phone/phone_button_pressed.png" id="2_rlgmi"]
 [ext_resource type="Texture2D" uid="uid://dvk3vf7m3h8py" path="res://scenes/items/phone/phone_button_rest.png" id="3_aelrt"]
+[ext_resource type="ButtonGroup" uid="uid://cboctdqt1hvqs" path="res://scenes/items/phone/dial_button_group.tres" id="4_prwhf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ju1lg"]
+size = Vector2(328, 476)
 
 [sub_resource type="Theme" id="Theme_fqhe4"]
 default_font = ExtResource("2_5v2va")
 default_font_size = 100
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_5v2va"]
-allow_unpress = true
+[sub_resource type="LabelSettings" id="LabelSettings_aelrt"]
+font_size = 45
+font_color = Color(0.072842635, 0.072842635, 0.072842635, 1)
+shadow_size = 4
+shadow_color = Color(1, 1, 1, 1)
 
-[node name="Phone" type="Node2D" unique_id=696266797]
+[node name="Phone" type="Node2D" unique_id=696266797 node_paths=PackedStringArray("number_buttons", "call_button", "label")]
+script = ExtResource("1_ju1lg")
+number_buttons = [NodePath("Buttons/KP_10"), NodePath("Buttons/GridContainer/KP_1"), NodePath("Buttons/GridContainer/KP_2"), NodePath("Buttons/GridContainer/KP_3"), NodePath("Buttons/GridContainer/KP_4"), NodePath("Buttons/GridContainer/KP_5"), NodePath("Buttons/GridContainer/KP_6"), NodePath("Buttons/GridContainer/KP_7"), NodePath("Buttons/GridContainer/KP_8"), NodePath("Buttons/GridContainer/KP_9")]
+call_button = NodePath("Buttons/Phonecall")
+label = NodePath("Label")
+
+[node name="ClickBox" type="Area2D" parent="." unique_id=226622043]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickBox" unique_id=2071331268]
+shape = SubResource("RectangleShape2D_ju1lg")
 
 [node name="PhoneSprite" type="Sprite2D" parent="." unique_id=1453830250]
 texture = ExtResource("1_btltj")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=285374486]
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=285374486]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -178.0
-offset_top = -183.00002
-offset_right = 325.0
-offset_bottom = 687.0
+offset_left = -112.99999
+offset_top = -116.0
+offset_right = 180.0
+offset_bottom = 317.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.7, 0.7)
+scale = Vector2(0.7742593, 0.7742593)
+size_flags_horizontal = 4
+size_flags_vertical = 4
 alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=1937606649]
+[node name="GridContainer" type="GridContainer" parent="Buttons" unique_id=1937606649]
 layout_mode = 2
+theme_override_constants/h_separation = 28
 columns = 3
 
-[node name="KP_1" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=731637983]
+[node name="KP_1" type="TextureButton" parent="Buttons/GridContainer" unique_id=731637983]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_2" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=1633187063]
+[node name="KP_2" type="TextureButton" parent="Buttons/GridContainer" unique_id=1633187063]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_3" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=1907197650]
+[node name="KP_3" type="TextureButton" parent="Buttons/GridContainer" unique_id=1907197650]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_4" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=68849945]
+[node name="KP_4" type="TextureButton" parent="Buttons/GridContainer" unique_id=68849945]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_5" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=1310806271]
+[node name="KP_5" type="TextureButton" parent="Buttons/GridContainer" unique_id=1310806271]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_6" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=102982186]
+[node name="KP_6" type="TextureButton" parent="Buttons/GridContainer" unique_id=102982186]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_7" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=1470924773]
+[node name="KP_7" type="TextureButton" parent="Buttons/GridContainer" unique_id=1470924773]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_8" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=1187781451]
+[node name="KP_8" type="TextureButton" parent="Buttons/GridContainer" unique_id=1187781451]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_9" type="TextureButton" parent="VBoxContainer/GridContainer" unique_id=308659267]
+[node name="KP_9" type="TextureButton" parent="Buttons/GridContainer" unique_id=308659267]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="KP_10" type="TextureButton" parent="VBoxContainer" unique_id=1584669302]
+[node name="KP_10" type="TextureButton" parent="Buttons" unique_id=1584669302]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
-button_group = SubResource("ButtonGroup_5v2va")
+button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
-[node name="Phonecall" type="Button" parent="VBoxContainer" unique_id=1572048070]
+[node name="Phonecall" type="Button" parent="Buttons" unique_id=1572048070]
 layout_mode = 2
 size_flags_horizontal = 4
+toggle_mode = true
+button_group = ExtResource("4_prwhf")
 icon = ExtResource("2_1aovg")
 flat = true
+
+[node name="Label" type="Label" parent="." unique_id=1776475411]
+offset_left = -149.0
+offset_top = -191.0
+offset_right = 151.0
+offset_bottom = -129.0
+pivot_offset = Vector2(210, 50)
+text = "5062305892"
+label_settings = SubResource("LabelSettings_aelrt")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[connection signal="input_event" from="ClickBox" to="." method="_on_click_box_input_event"]
