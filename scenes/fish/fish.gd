@@ -14,9 +14,9 @@ enum FishType {
 @export var maximum_size : float = NAN
 @export var average_species_size : float = 75
 @export var size_modifier : float = 1.0 / 8.0
-var is_dead = false
-var is_measured = false
-var is_hook_removed
+var is_dead := false
+var is_measured := false
+var is_hook_removed := false
 
 signal died
 signal hook_removed

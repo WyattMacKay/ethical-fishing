@@ -2,7 +2,7 @@ class_name Phone
 extends Draggable2D
 
 @export var phone_number : int = 5062305892
-@export var can_call := true
+@export var can_call := false
 
 @export_group("Nodes")
 @export var number_buttons : Array[TextureButton]
@@ -13,6 +13,7 @@ const PHONE_NUMBER_DIGITS := 10
 
 func _ready() -> void:
 	super._ready()
+	Global.phone = self
 
 func use() -> void:
 	if can_call:

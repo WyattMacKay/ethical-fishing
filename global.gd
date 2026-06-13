@@ -12,6 +12,7 @@ enum FishAction{
 }
 
 @export var hookline : Hookline
+@export var phone : Phone
 var fish_res := [preload("res://scenes/fish/salmon/salmon.tscn"), 
 				preload("res://scenes/fish/chain_pickerel/chain_pickerel.tscn"),
 				preload("res://scenes/fish/striped_bass/striped_bass.tscn")]
@@ -33,7 +34,16 @@ func set_fish(fish : Fish2D) -> void:
 		fish_position = fish.position
 		default_zoom = current_fish.average_species_size
 	distance_modifier = fish.size_modifier
+	set_up_phone(fish)
+	fish.died.connect(fish_died)
 	fish_changed.emit(fish)
+
+func set_up_phone(fish : Fish2D):
+	const DEPT_NAT_RESOURCES_PHONE = 5064533826
+	phone.phone_number = DEPT_NAT_RESOURCES_PHONE
+	phone.can_call = ((fish.type == Fish2D.FishType.INVASIVE) or 
+						fish.type == Fish2D.FishType.MUST_RELEASE and fish.is_dead)
+	
 
 func set_background(canvas : CanvasLayer) -> void:
 	background = canvas
@@ -62,6 +72,9 @@ func spawn_fish() -> void:
 		sibling = get_parent().get_child(0)
 	sibling.add_child(fish_slider)
 	call_deferred("set_zoom", fish)
+
+func fish_died() -> void:
+	set_up_phone(current_fish)
 
 func set_zoom(fish : Fish2D) -> void:
 	var scale_mod := default_zoom / fish.average_species_size
