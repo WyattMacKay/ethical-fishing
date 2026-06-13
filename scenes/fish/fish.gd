@@ -57,8 +57,9 @@ func get_tasks() -> Array[Task]:
 	return tasks
 
 func _on_hittable_area_area_entered(_area: Area2D) -> void:
-	is_dead = true
-	died.emit()
+	if !is_dead:
+		is_dead = true
+		died.emit()
 
 func _on_hook_area_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
 	is_hook_removed = true
