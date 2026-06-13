@@ -15,6 +15,9 @@ size = Vector2(328, 476)
 default_font = ExtResource("2_5v2va")
 default_font_size = 100
 
+[sub_resource type="LabelSettings" id="LabelSettings_prwhf"]
+font_size = 60
+
 [sub_resource type="LabelSettings" id="LabelSettings_aelrt"]
 font_size = 45
 font_color = Color(0.072842635, 0.072842635, 0.072842635, 1)
@@ -67,6 +70,14 @@ button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_1" unique_id=199182130]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "1"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
+
 [node name="KP_2" type="TextureButton" parent="Buttons/GridContainer" unique_id=1633187063]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
@@ -74,6 +85,14 @@ toggle_mode = true
 button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
+
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_2" unique_id=1499500482]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "2"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
 
 [node name="KP_3" type="TextureButton" parent="Buttons/GridContainer" unique_id=1907197650]
 layout_mode = 2
@@ -83,6 +102,15 @@ button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_3" unique_id=546522359]
+layout_mode = 0
+offset_top = 2.5831146
+offset_right = 78.78495
+offset_bottom = 79.583115
+text = "3"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
+
 [node name="KP_4" type="TextureButton" parent="Buttons/GridContainer" unique_id=68849945]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
@@ -90,6 +118,15 @@ toggle_mode = true
 button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
+
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_4" unique_id=2094650619]
+layout_mode = 0
+offset_top = 1.2915573
+offset_right = 78.78495
+offset_bottom = 78.29156
+text = "4"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
 
 [node name="KP_5" type="TextureButton" parent="Buttons/GridContainer" unique_id=1310806271]
 layout_mode = 2
@@ -99,6 +136,14 @@ button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_5" unique_id=677466229]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "5"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
+
 [node name="KP_6" type="TextureButton" parent="Buttons/GridContainer" unique_id=102982186]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
@@ -106,6 +151,14 @@ toggle_mode = true
 button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
+
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_6" unique_id=1843462119]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "6"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
 
 [node name="KP_7" type="TextureButton" parent="Buttons/GridContainer" unique_id=1470924773]
 layout_mode = 2
@@ -115,6 +168,14 @@ button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_7" unique_id=1743234403]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "7"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
+
 [node name="KP_8" type="TextureButton" parent="Buttons/GridContainer" unique_id=1187781451]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
@@ -123,6 +184,14 @@ button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
 
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_8" unique_id=1701930053]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "8"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
+
 [node name="KP_9" type="TextureButton" parent="Buttons/GridContainer" unique_id=308659267]
 layout_mode = 2
 theme = SubResource("Theme_fqhe4")
@@ -130,6 +199,14 @@ toggle_mode = true
 button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
+
+[node name="Label" type="Label" parent="Buttons/GridContainer/KP_9" unique_id=1556408352]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "9"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
 
 [node name="KP_10" type="TextureButton" parent="Buttons" unique_id=1584669302]
 layout_mode = 2
@@ -140,6 +217,14 @@ toggle_mode = true
 button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("3_aelrt")
 texture_pressed = ExtResource("2_rlgmi")
+
+[node name="Label" type="Label" parent="Buttons/KP_10" unique_id=1673865298]
+layout_mode = 0
+offset_right = 78.78495
+offset_bottom = 77.0
+text = "0"
+label_settings = SubResource("LabelSettings_prwhf")
+horizontal_alignment = 1
 
 [node name="Phonecall" type="Button" parent="Buttons" unique_id=1572048070]
 layout_mode = 2
@@ -155,7 +240,6 @@ offset_top = -191.0
 offset_right = 151.0
 offset_bottom = -129.0
 pivot_offset = Vector2(210, 50)
-text = "5062305892"
 label_settings = SubResource("LabelSettings_aelrt")
 horizontal_alignment = 1
 vertical_alignment = 2
