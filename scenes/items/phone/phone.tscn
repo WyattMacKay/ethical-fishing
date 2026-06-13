@@ -55,6 +55,7 @@ grow_vertical = 2
 scale = Vector2(0.7742593, 0.7742593)
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 alignment = 1
 
 [node name="GridContainer" type="GridContainer" parent="Buttons" unique_id=1937606649]
@@ -64,6 +65,7 @@ columns = 3
 
 [node name="KP_1" type="TextureButton" parent="Buttons/GridContainer" unique_id=731637983]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -80,6 +82,7 @@ horizontal_alignment = 1
 
 [node name="KP_2" type="TextureButton" parent="Buttons/GridContainer" unique_id=1633187063]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -96,6 +99,7 @@ horizontal_alignment = 1
 
 [node name="KP_3" type="TextureButton" parent="Buttons/GridContainer" unique_id=1907197650]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -113,6 +117,7 @@ horizontal_alignment = 1
 
 [node name="KP_4" type="TextureButton" parent="Buttons/GridContainer" unique_id=68849945]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -130,6 +135,7 @@ horizontal_alignment = 1
 
 [node name="KP_5" type="TextureButton" parent="Buttons/GridContainer" unique_id=1310806271]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -146,6 +152,7 @@ horizontal_alignment = 1
 
 [node name="KP_6" type="TextureButton" parent="Buttons/GridContainer" unique_id=102982186]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -162,6 +169,7 @@ horizontal_alignment = 1
 
 [node name="KP_7" type="TextureButton" parent="Buttons/GridContainer" unique_id=1470924773]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -178,6 +186,7 @@ horizontal_alignment = 1
 
 [node name="KP_8" type="TextureButton" parent="Buttons/GridContainer" unique_id=1187781451]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -194,6 +203,7 @@ horizontal_alignment = 1
 
 [node name="KP_9" type="TextureButton" parent="Buttons/GridContainer" unique_id=308659267]
 layout_mode = 2
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
@@ -212,6 +222,7 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 theme = SubResource("Theme_fqhe4")
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
