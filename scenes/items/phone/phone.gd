@@ -5,11 +5,11 @@ extends Draggable2D
 @export var phone_number : int = 5062305892
 @export var can_call := false
 @export var type_speed := 0.2
-@export var call_duration := 1
+@export var call_duration := 2.0
 
 @export_group("Nodes")
 @export var number_buttons : Array[TextureButton]
-@export var call_button : Button
+@export var call_button : TextureButton
 @export var label : Label
 
 const PHONE_NUMBER_DIGITS := 10
@@ -21,7 +21,7 @@ func _ready() -> void:
 
 func use() -> void:
 	if can_call:
-		use_success()
+		can_call = false
 		call_number(phone_number)
 	else:
 		use_fail()
@@ -37,10 +37,12 @@ func call_number(number_in : int) -> void:
 		await get_tree().create_timer(type_speed).timeout
 	call_button.button_pressed = true
 	await get_tree().create_timer(call_duration).timeout
-	label.text = idle_text
+	use_success()
 
 func use_success() -> void:
-	pass
+	label.text = idle_text
+	call_button.button_pressed = false
+	# emit partacles? Play finished sound. Set to default appearance
 
 func use_fail() -> void:
 	pass
