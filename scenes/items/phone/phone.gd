@@ -12,6 +12,8 @@ extends Draggable2D
 @export var call_button : TextureButton
 @export var label : Label
 
+signal call_finished
+
 const PHONE_NUMBER_DIGITS := 10
 
 func _ready() -> void:
@@ -42,6 +44,7 @@ func call_number(number_in : int) -> void:
 func use_success() -> void:
 	label.text = idle_text
 	call_button.button_pressed = false
+	call_finished.emit()
 	# emit partacles? Play finished sound. Set to default appearance
 
 func use_fail() -> void:
