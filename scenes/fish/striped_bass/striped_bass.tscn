@@ -12,13 +12,20 @@ average_species_size = 57.0
 size_modifier = 0.088
 
 [node name="HittableArea" parent="." index="0" unique_id=2023097581]
-position = Vector2(370.67328, -62.61373)
+position = Vector2(381.57532, -62.61373)
+
+[node name="CollisionShape2D" parent="HittableArea" index="0" unique_id=264433760]
+position = Vector2(-780.49493, 77.067345)
 
 [node name="Sprite2D" parent="." index="1" unique_id=1991643904]
+scale = Vector2(0.59361887, 0.59361887)
 texture = ExtResource("2_y87ad")
 
 [node name="Hookline" parent="." index="2" unique_id=847189055]
-position = Vector2(-459.62485, 7.2268057)
+position = Vector2(-533.3383, 4.3360834)
 
-[node name="CollisionShape2D" parent="HookArea" parent_id_path=PackedInt32Array(1644610663) index="0" unique_id=1812290797]
+[node name="HookArea" parent="." index="3" unique_id=1644610663]
+position = Vector2(-67.93198, 0)
+
+[node name="CollisionShape2D" parent="HookArea" index="0" unique_id=1812290797]
 position = Vector2(-407.59186, 13.008255)
