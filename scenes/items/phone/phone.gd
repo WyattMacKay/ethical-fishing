@@ -49,6 +49,7 @@ func use_success() -> void:
 	# TODO emit partacles? Play finished sound. Set to default appearance
 
 func let_go() -> void:
+	super.let_go()
 	if fail_tween:
 		fail_tween.kill()
 
