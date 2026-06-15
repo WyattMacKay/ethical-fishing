@@ -241,6 +241,7 @@ horizontal_alignment = 1
 [node name="Phonecall" type="TextureButton" parent="Buttons" unique_id=1944775166]
 layout_mode = 2
 size_flags_horizontal = 4
+mouse_filter = 2
 toggle_mode = true
 button_group = ExtResource("4_prwhf")
 texture_normal = ExtResource("2_1aovg")

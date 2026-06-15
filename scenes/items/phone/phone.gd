@@ -15,6 +15,7 @@ extends Draggable2D
 signal call_finished
 
 const PHONE_NUMBER_DIGITS := 10
+var fail_tween : Tween
 
 func _ready() -> void:
 	super._ready()
@@ -45,7 +46,27 @@ func use_success() -> void:
 	label.text = idle_text
 	call_button.button_pressed = false
 	call_finished.emit()
-	# emit partacles? Play finished sound. Set to default appearance
+	# TODO emit partacles? Play finished sound. Set to default appearance
+
+func let_go() -> void:
+	if fail_tween:
+		fail_tween.kill()
 
 func use_fail() -> void:
-	pass
+	# TODO Play sound effect
+	if fail_tween : 
+		fail_tween.kill()
+		rotation_degrees = 0
+	fail_tween = create_tween()
+	var duration := 0.1
+	var rot_amount := 10
+	fail_tween.tween_property(self, "rotation_degrees", rotation_degrees + rot_amount, duration)
+	await fail_tween.finished
+	fail_tween = create_tween()
+	fail_tween.tween_property(self, "rotation_degrees", rotation_degrees - rot_amount * 2, duration * 2)
+	await fail_tween.finished
+	fail_tween = create_tween()
+	fail_tween.tween_property(self, "rotation_degrees", rotation_degrees + rot_amount * 2, duration * 2)
+	await fail_tween.finished
+	fail_tween = create_tween()
+	fail_tween.tween_property(self, "rotation_degrees", rotation_degrees - rot_amount, duration)
