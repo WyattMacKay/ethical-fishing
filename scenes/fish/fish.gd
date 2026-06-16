@@ -57,12 +57,6 @@ func get_strings() -> Array[String]:
 		strings.push_back("Must be released.")
 	return strings
 
-func get_tasks() -> Array[Task]:
-	var tasks : Array[Task]
-	tasks.push_back(create_task("Euthanize with rock.", died))
-	tasks.push_back(create_task("Measure (Tip to tail)", Global.measured))
-	return tasks
-
 func _on_hittable_area_area_entered(_area: Area2D) -> void:
 	if !is_dead:
 		is_dead = true

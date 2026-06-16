@@ -8,7 +8,7 @@
 size = Vector2(316, 174)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0m7q"]
-size = Vector2(316, 43)
+size = Vector2(160, 39)
 
 [node name="Rock" type="Node2D" unique_id=1851804943 node_paths=PackedStringArray("shadow", "mover", "hitbox")]
 script = ExtResource("1_4grot")
@@ -37,7 +37,7 @@ offset = Vector2(0, 100.00006)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Movers/Hitbox" unique_id=719882335]
-position = Vector2(0, 65.5)
+position = Vector2(28, 66.5)
 shape = SubResource("RectangleShape2D_e0m7q")
 
 [node name="RockSprite" type="Sprite2D" parent="Movers" unique_id=1424701910]

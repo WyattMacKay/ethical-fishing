@@ -16,7 +16,8 @@ size_modifier = 0.088
 position = Vector2(381.57532, -62.61373)
 
 [node name="CollisionShape2D" parent="HittableArea" index="0" unique_id=264433760]
-position = Vector2(-780.49493, 77.067345)
+position = Vector2(-793.50323, 53.941566)
+scale = Vector2(0.35334417, 0.35334417)
 
 [node name="Sprite2D" parent="." index="1" unique_id=1991643904]
 position = Vector2(1.4453611, 0)
