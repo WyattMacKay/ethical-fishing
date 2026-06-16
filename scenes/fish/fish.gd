@@ -9,7 +9,11 @@ enum FishType {
 }
 @export var species : String = "Unspecified"
 @export var type : FishType = FishType.INVASIVE
-@export var sprite : Sprite2D
+@export_group("Sprites")
+@export var fish_sprite : Sprite2D
+@export var eye_sprite : Sprite2D
+@export var dead_eye_sprite : Sprite2D
+@export_group("Size Info")
 @export var minimum_size : float = 50.0
 @export var maximum_size : float = NAN
 @export var average_species_size : float = 75
@@ -24,13 +28,16 @@ signal hook_removed
 func _ready() -> void:
 	Global.set_fish(self)
 	Global.measured.connect(measured)
+	if is_dead:
+		eye_sprite.hide()
+		dead_eye_sprite.show()
 
 func measured(_length : int) -> void:
 	is_measured = true
 
 func get_length() -> float:
-	var size : float = sprite.texture.get_width()
-	size *= scale.x * sprite.scale.x
+	var size : float = fish_sprite.texture.get_width()
+	size *= scale.x * fish_sprite.scale.x
 	return size * Global.distance_modifier
 
 func create_task(description : String, sig : Signal) -> Task:
@@ -59,6 +66,8 @@ func get_tasks() -> Array[Task]:
 func _on_hittable_area_area_entered(_area: Area2D) -> void:
 	if !is_dead:
 		is_dead = true
+		eye_sprite.hide()
+		dead_eye_sprite.show()
 		died.emit()
 
 func _on_hook_area_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bkdxrdyv2roap" path="res://scenes/fish/fish.tscn" id="1_1as07"]
 [ext_resource type="Texture2D" uid="uid://yri8ct7qae3l" path="res://scenes/fish/striped_bass/striped-bass.png" id="2_y87ad"]
+[ext_resource type="Texture2D" uid="uid://csr6w0pyv6qcn" path="res://scenes/fish/striped_bass/bass_eye.png" id="3_y87ad"]
 
 [node name="Striped Bass" unique_id=553638740 instance=ExtResource("1_1as07")]
 scale = Vector2(0.6918686, 0.6918686)
@@ -18,6 +19,7 @@ position = Vector2(381.57532, -62.61373)
 position = Vector2(-780.49493, 77.067345)
 
 [node name="Sprite2D" parent="." index="1" unique_id=1991643904]
+position = Vector2(1.4453611, 0)
 scale = Vector2(0.59361887, 0.59361887)
 texture = ExtResource("2_y87ad")
 
@@ -29,3 +31,12 @@ position = Vector2(-21.68042, 0)
 
 [node name="CollisionShape2D" parent="HookArea" index="0" unique_id=1812290797]
 position = Vector2(-407.59186, 13.008255)
+
+[node name="Eye" parent="." index="4" unique_id=991120033]
+position = Vector2(-412.94772, -12.582704)
+scale = Vector2(0.59361887, 0.59361887)
+texture = ExtResource("3_y87ad")
+
+[node name="DeadEye" parent="." index="5" unique_id=1353994048]
+position = Vector2(-412.94772, -12.582704)
+scale = Vector2(0.59361887, 0.59361887)

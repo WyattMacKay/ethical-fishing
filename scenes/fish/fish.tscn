@@ -1,17 +1,20 @@
 [gd_scene format=3 uid="uid://bkdxrdyv2roap"]
 
 [ext_resource type="Script" uid="uid://crfru0m1l3bn3" path="res://scenes/fish/fish.gd" id="1_tvnxe"]
+[ext_resource type="Texture2D" uid="uid://c7f8u4pras1eo" path="res://scenes/fish/dead_eye.png" id="3_0vs6l"]
 [ext_resource type="PackedScene" uid="uid://bmfb0a6kif6i" path="res://scenes/hookline/Hookline.tscn" id="3_27m5i"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u0utl"]
 radius = 152.01315
 
-[node name="Salmon" type="Node2D" unique_id=553638740 node_paths=PackedStringArray("sprite")]
+[node name="Salmon" type="Node2D" unique_id=553638740 node_paths=PackedStringArray("fish_sprite", "eye_sprite", "dead_eye_sprite")]
 scale = Vector2(0.39927343, 0.39927343)
 script = ExtResource("1_tvnxe")
 species = "Atlantic Salmon"
 type = 1
-sprite = NodePath("Sprite2D")
+fish_sprite = NodePath("Sprite2D")
+eye_sprite = NodePath("Eye")
+dead_eye_sprite = NodePath("DeadEye")
 maximum_size = nan
 
 [node name="HittableArea" type="Area2D" parent="." unique_id=2023097581]
@@ -36,6 +39,13 @@ collision_mask = 8
 position = Vector2(-725, 63)
 scale = Vector2(0.5603399, 0.5603399)
 shape = SubResource("CircleShape2D_u0utl")
+
+[node name="Eye" type="Sprite2D" parent="." unique_id=991120033]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="DeadEye" type="Sprite2D" parent="." unique_id=1353994048]
+visible = false
+texture = ExtResource("3_0vs6l")
 
 [connection signal="area_entered" from="HittableArea" to="." method="_on_hittable_area_area_entered"]
 [connection signal="area_shape_exited" from="HookArea" to="." method="_on_hook_area_area_shape_exited"]
