@@ -65,16 +65,30 @@ label_settings = ExtResource("3_dr1de")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=333798640]
 layout_mode = 0
-offset_left = 17.999998
-offset_top = 302.0
-offset_right = 724.0
-offset_bottom = 592.0
-scale = Vector2(0.25, 0.25)
+offset_left = 21.0
+offset_top = 314.0
+offset_right = 1553.0
+offset_bottom = 604.0
+scale = Vector2(0.20590502, 0.20590502)
+theme_override_constants/separation = 399
 
-[node name="Play" parent="HBoxContainer" unique_id=1642068495 instance=ExtResource("2_mpw2y")]
+[node name="Retry" parent="HBoxContainer" unique_id=1642068495 instance=ExtResource("2_mpw2y")]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="HBoxContainer/Play" unique_id=951959677]
+[node name="Label" type="Label" parent="HBoxContainer/Retry" unique_id=595567146]
+layout_mode = 0
+offset_left = 286.5399
+offset_top = 76.666664
+offset_right = 586.5399
+offset_bottom = 234.66666
+pivot_offset = Vector2(150, 80)
+text = "RETRY"
+label_settings = SubResource("LabelSettings_m7o2x")
+
+[node name="Menu" parent="HBoxContainer" unique_id=1356650628 instance=ExtResource("2_mpw2y")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/Menu" unique_id=951959677]
 layout_mode = 0
 offset_left = 316.66666
 offset_top = 76.666664
@@ -84,4 +98,6 @@ pivot_offset = Vector2(150, 80)
 text = "MENU"
 label_settings = SubResource("LabelSettings_m7o2x")
 
-[connection signal="pressed" from="HBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="HBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="HBoxContainer/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="HBoxContainer/Menu" to="." method="_on_play_pressed"]

@@ -8,5 +8,8 @@ func set_stats(... input : Array):
 		var label : Label = stats_container.get_child(i)
 		label.text += "%d" % input[i]
 
-func _on_play_pressed() -> void:
+func _on_menu_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu/menu.tscn")
+
+func _on_retry_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/main/main.tscn")
