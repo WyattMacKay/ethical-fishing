@@ -105,11 +105,11 @@ func set_zoom(fish : Fish2D) -> void:
 
 func fish_kept(correct_action : bool = true) -> void:
 	stats.fish_kept += 1
-	fish_done(Direction.RIGHT, correct_action)
+	fish_done(Direction.LEFT, correct_action)
 
 func fish_released(correct_action : bool = true) -> void:
 	stats.fish_released += 1
-	fish_done(Direction.LEFT, correct_action)
+	fish_done(Direction.RIGHT, correct_action)
 
 func fish_done(direction : Direction, correct : bool = true) -> void:
 	stats.fish_processed += 1
