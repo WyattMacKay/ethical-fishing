@@ -24,6 +24,12 @@ func use() -> void:
 	tween.finished.connect(fully_squeezed)
 
 func _on_unused() -> void:
+	unsqueeze()
+
+func _on_released() -> void:
+	unsqueeze()
+
+func unsqueeze() -> void:
 	if tween : 
 		tween.kill()
 	tween = create_tween()
@@ -32,11 +38,6 @@ func _on_unused() -> void:
 	tween.tween_property(left, "rotation_degrees", rest_rot, use_speed).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(right, "rotation_degrees", -rest_rot, use_speed).set_trans(Tween.TRANS_SINE)
 	tween.finished.connect(unsqueezed)
-
-func _on_released() -> void:
-	if tween : tween.kill()
-	left.rotation_degrees = rest_rot
-	right.rotation_degrees = -rest_rot
 
 @abstract
 func fully_squeezed() -> void

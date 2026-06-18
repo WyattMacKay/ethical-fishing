@@ -61,6 +61,7 @@ texture = ExtResource("2_fnlm3")
 offset = Vector2(-26, 151)
 flip_h = true
 
+[connection signal="released" from="." to="." method="_on_released"]
 [connection signal="unused" from="." to="." method="_on_unused"]
 [connection signal="input_event" from="Clickable" to="." method="_on_click_box_input_event"]
 [connection signal="input_event" from="Clickable" to="." method="_on_clickable_input_event"]
