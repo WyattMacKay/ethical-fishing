@@ -11,6 +11,8 @@ var signals_labels : Dictionary[Signal, Label]
 
 func _ready() -> void:
 	active_fish = Global.current_fish
+	keep_button.pressed.connect(_on_keep_pressed)
+	release_button.pressed.connect(_on_release_pressed)
 	Global.connect("fish_changed", _on_fish_changed)
 
 func _on_fish_changed(fish : Fish2D) -> void:

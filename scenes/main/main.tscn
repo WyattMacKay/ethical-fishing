@@ -16,10 +16,20 @@
 [ext_resource type="Script" uid="uid://cq52wrhitncxx" path="res://scenes/main/tutorial.gd" id="12_raeie"]
 [ext_resource type="Texture2D" uid="uid://dxkp6qihfy8qa" path="res://assets/icons/left-click.svg" id="12_th5th"]
 [ext_resource type="Texture2D" uid="uid://pbcvmhbkxk3n" path="res://assets/icons/right-click.svg" id="14_7smn1"]
+[ext_resource type="Texture2D" uid="uid://bjli87xrlm7mo" path="res://scenes/utilities/buttons/blue_waiting.png" id="17_r4lks"]
+[ext_resource type="Texture2D" uid="uid://cf3pkuieak6ig" path="res://scenes/utilities/buttons/blue_pushed.png" id="18_pg34l"]
+[ext_resource type="Texture2D" uid="uid://c8ea2q4e2jxsm" path="res://scenes/utilities/buttons/blue_hover.png" id="19_m4h2d"]
+[ext_resource type="Texture2D" uid="uid://b5w6r8qprk56s" path="res://scenes/utilities/buttons/blue_disabled.png" id="20_p8abn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a8run"]
 font_size = 64
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s17dp"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_r4lks"]
+font_size = 35
 
 [node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label", "stats_menu", "tutorial", "tutorial_canceller")]
 script = ExtResource("1_a8run")
@@ -63,10 +73,12 @@ expand_mode = 3
 position = Vector2(576, 324)
 offset = Vector2(0.065, 0)
 
-[node name="Notebook" parent="." unique_id=1823640955 instance=ExtResource("9_b1x3f")]
-position = Vector2(1009, 432)
+[node name="Notebook" parent="." unique_id=1823640955 node_paths=PackedStringArray("keep_button", "release_button") instance=ExtResource("9_b1x3f")]
+position = Vector2(1009, 431.99997)
 rotation = -0.10984281
 scale = Vector2(0.6727622, 0.6727622)
+keep_button = NodePath("../Node/Keep")
+release_button = NodePath("../Node/Release")
 
 [node name="ItemsSlider" parent="." unique_id=2139514253 instance=ExtResource("2_ow5a4")]
 enter_direction = 2
@@ -143,3 +155,57 @@ texture = ExtResource("14_7smn1")
 position = Vector2(466, 387.00003)
 scale = Vector2(1.2613424, 0.9596594)
 texture = ExtResource("12_blune")
+
+[node name="Node" type="Node" parent="." unique_id=931768205]
+
+[node name="Release" type="TextureButton" parent="Node" unique_id=1264179963]
+offset_left = 14.0
+offset_top = 193.0
+offset_right = 189.0
+offset_bottom = 293.0
+texture_normal = ExtResource("17_r4lks")
+texture_pressed = ExtResource("18_pg34l")
+texture_hover = ExtResource("19_m4h2d")
+texture_disabled = ExtResource("20_p8abn")
+
+[node name="Label" type="Label" parent="Node/Release" unique_id=316079534]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Release"
+label_settings = SubResource("LabelSettings_s17dp")
+
+[node name="Keep" type="TextureButton" parent="Node" unique_id=8311084]
+offset_left = 14.0
+offset_top = 87.0
+offset_right = 189.0
+offset_bottom = 187.0
+texture_normal = ExtResource("17_r4lks")
+texture_pressed = ExtResource("18_pg34l")
+texture_hover = ExtResource("19_m4h2d")
+texture_disabled = ExtResource("20_p8abn")
+
+[node name="Label" type="Label" parent="Node/Keep" unique_id=498653847]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Keep"
+label_settings = SubResource("LabelSettings_r4lks")
