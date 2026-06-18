@@ -24,9 +24,22 @@ var default_zoom : float
 var background : CanvasLayer
 var stats_menu : StatsMenu
 var stats : FishStats
+var fish_queue : Array[Fish2D]
 
 signal fish_changed(Fish2D)
 signal measured(float)
+
+func _ready() -> void:
+	var _salmon = fish_res[0]
+	var _pickerel = fish_res[1]
+	var bass = fish_res[2]
+	fish_queue.push_back(make_fish(bass, 70))
+	fish_queue.push_back(make_fish(bass, 55))
+
+func make_fish(res : Resource, size_mod : float) -> Fish2D:
+	var fish : Fish2D = res.instantiate()
+	fish.size_modifier *= size_mod / fish.average_species_size
+	return fish
 
 func set_fish(fish : Fish2D) -> void:
 	current_fish = fish
@@ -37,6 +50,29 @@ func set_fish(fish : Fish2D) -> void:
 	set_up_phone(fish)
 	fish.died.connect(fish_died)
 	fish_changed.emit(fish)
+
+func get_random_fish() -> Fish2D:
+	var fish_res_index := randi() % fish_res.size() - 1
+	var fish_type = fish_res[fish_res_index].instantiate()
+	var size_mod := randfn(fish_type.average_species_size, 7.65)
+	return make_fish(fish_res[fish_res_index], size_mod)
+
+func spawn_fish() -> void:
+	var fish_slider := ObjectSlider.new()
+	fish_slider.speed = 1.0
+	fish_slider.enter_direction = Direction.DOWN
+	fish_slider.exit_ease = Tween.EASE_OUT
+	var fish : Fish2D = fish_queue.pop_front()
+	if !is_instance_valid(fish):
+		fish = get_random_fish()
+	fish_slider.add_child(fish)
+	fish.position = fish_position
+	fish.z_index = -1
+	var sibling = get_parent().get_child(1)	# This is volatile as fuck Im an idiot bro
+	if sibling == self:
+		sibling = get_parent().get_child(0)
+	sibling.add_child(fish_slider)
+	call_deferred("set_zoom", fish)
 
 func set_up_phone(fish : Fish2D):
 	const DEPT_NAT_RESOURCES_PHONE = 5064533826
@@ -56,22 +92,6 @@ func measure_finished(length : float) -> void:
 	var diff = abs(length - current_fish.get_length())
 	if(diff < (current_fish.get_length() * 0.05)):
 		measured.emit(length)
-
-func spawn_fish() -> void:
-	var fish_slider := ObjectSlider.new()
-	fish_slider.speed = 1.0
-	fish_slider.enter_direction = Direction.DOWN
-	fish_slider.exit_ease = Tween.EASE_OUT
-	var fish_res_index = randi() % fish_res.size() - 1
-	var fish : Fish2D = fish_res[fish_res_index].instantiate()
-	fish.z_index = -1
-	fish.position = fish_position
-	fish_slider.add_child(fish)
-	var sibling = get_parent().get_child(1)	# This is volatile as fuck Im an idiot bro
-	if sibling == self:
-		sibling = get_parent().get_child(0)
-	sibling.add_child(fish_slider)
-	call_deferred("set_zoom", fish)
 
 func fish_died() -> void:
 	set_up_phone(current_fish)

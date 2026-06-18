@@ -72,20 +72,20 @@ scale = Vector2(0.6727622, 0.6727622)
 enter_direction = 2
 
 [node name="MeasuringTape" parent="ItemsSlider" unique_id=307550821 instance=ExtResource("8_yyfjg")]
-position = Vector2(779.00006, 108)
+position = Vector2(880.00006, 108)
 scale = Vector2(0.4054026, 0.4054026)
 
 [node name="Pliers" parent="ItemsSlider" unique_id=1934009652 instance=ExtResource("4_l3cfh")]
-position = Vector2(585, 137.00006)
+position = Vector2(686, 137.00006)
 scale = Vector2(0.3265679, 0.3265679)
 use_speed = 0.25
 
 [node name="Rock" parent="ItemsSlider" unique_id=1287651196 instance=ExtResource("1_iuonh")]
-position = Vector2(383, 105.00003)
+position = Vector2(484, 105.00003)
 scale = Vector2(0.5, 0.5)
 
 [node name="Phone" parent="ItemsSlider" unique_id=696266797 instance=ExtResource("10_hxu8e")]
-position = Vector2(177, 101)
+position = Vector2(278, 101)
 scale = Vector2(0.35202697, 0.35202697)
 
 [node name="FishSlider" type="Node" parent="." unique_id=685616355]
