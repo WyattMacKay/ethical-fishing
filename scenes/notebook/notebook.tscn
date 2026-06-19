@@ -109,11 +109,11 @@ anchors_preset = -1
 anchor_right = 1.08
 anchor_bottom = 7.0620003
 offset_left = 9.0
-offset_top = 9.0
+offset_top = 3.0
 offset_right = -46.320007
-offset_bottom = -3684.2861
+offset_bottom = -3690.2861
 size_flags_vertical = 3
-theme_override_constants/separation = 15
+theme_override_constants/separation = 50
 
 [node name="OtherNotesContainer" type="VBoxContainer" parent="Panel" unique_id=1507899681]
 layout_mode = 1

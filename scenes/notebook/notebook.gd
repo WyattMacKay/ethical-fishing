@@ -58,9 +58,9 @@ func load_page(index : int):
 	current_page_index = index
 
 func clear_notes() -> void:
-	for label : Label in fish_notes_container.get_children():
+	for label : Control in fish_notes_container.get_children():
 		label.queue_free()
-	for label : Label in other_notes_container.get_children():
+	for label : Control in other_notes_container.get_children():
 		label.queue_free()
 
 func set_notes(page : Page) -> void:
@@ -74,10 +74,15 @@ func set_notes(page : Page) -> void:
 		chosen_container = other_notes_container
 	var notes : Array[String] = page.notes
 	for note : String in notes:
-		var label = Label.new()
+		var label = RichTextLabel.new()
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
-		label.text = "• " + note
-		label.label_settings = label_settings
+		label.size = Vector2(200, 50)
+		label.fit_content = true
+		label.scroll_active = false
+		label.push_font_size(24)
+		label.push_color(Color.BLACK)
+		label.add_theme_constant_override("line_separation", 10)
+		label.add_text("• " + note)
 		chosen_container.add_child(label)
 
 func set_conservation_label(status : Fish2D.FishType) -> void:
