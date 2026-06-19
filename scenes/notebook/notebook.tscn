@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://cfavyy6e187n5"
 script = ExtResource("3_g6sg3")
 title = "Atlantic Salmon"
 image = ExtResource("4_d3cng")
-notes = Array[String](["May NOT be retained under any circumstance."])
+notes = Array[String](["May NOT be retained under any circumstance.", "If dead, call Department of Natural Resources: 506-453-3826"])
 endangered_status = 1
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
@@ -39,7 +39,7 @@ metadata/_custom_type_script = "uid://cfavyy6e187n5"
 script = ExtResource("3_g6sg3")
 title = "Chain Pickerel"
 image = ExtResource("6_frmeb")
-notes = Array[String](["May NOT be released."])
+notes = Array[String](["May NOT be released.", "Call Department of Natural Resources: 506-453-3826 to report the find."])
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
 [sub_resource type="LabelSettings" id="LabelSettings_dxuyj"]
