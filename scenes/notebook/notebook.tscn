@@ -49,9 +49,10 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km0ba"]
 
-[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "conservation_label", "header_label", "fish_sprite")]
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("fish_notes_container", "other_notes_container", "conservation_label", "header_label", "fish_sprite")]
 script = ExtResource("1_q1l67")
-label_container = NodePath("Panel/NotesContainer")
+fish_notes_container = NodePath("Panel/FishNotesContainer")
+other_notes_container = NodePath("Panel/OtherNotesContainer")
 conservation_label = NodePath("ConservtionStatus")
 header_label = NodePath("CenterContainer/Title")
 fish_sprite = NodePath("FishSprite")
@@ -102,7 +103,7 @@ offset_right = 246.0
 offset_bottom = 520.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_km0ba")
 
-[node name="NotesContainer" type="VBoxContainer" parent="Panel" unique_id=483173635]
+[node name="FishNotesContainer" type="VBoxContainer" parent="Panel" unique_id=483173635]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.08
@@ -111,6 +112,18 @@ offset_left = 9.0
 offset_top = 9.0
 offset_right = -46.320007
 offset_bottom = -3684.2861
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="OtherNotesContainer" type="VBoxContainer" parent="Panel" unique_id=1507899681]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.08
+anchor_bottom = 7.0620003
+offset_left = 9.0
+offset_top = -232.0
+offset_right = -46.320007
+offset_bottom = -3925.2861
 size_flags_vertical = 3
 theme_override_constants/separation = 15
 

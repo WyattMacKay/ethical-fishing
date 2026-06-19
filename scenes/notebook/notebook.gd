@@ -1,7 +1,8 @@
 extends Node2D
 
 @export var active_fish : Fish2D
-@export var label_container : Container
+@export var fish_notes_container : Container
+@export var other_notes_container : Container
 @export var conservation_label : RichTextLabel
 @export var header_label : Label
 @export var fish_sprite : Sprite2D
@@ -56,17 +57,28 @@ func load_page(index : int):
 	set_notes(page)
 	current_page_index = index
 
-func set_notes(page : Page) -> void:
-	for label : Label in label_container.get_children():
+func clear_notes() -> void:
+	for label : Label in fish_notes_container.get_children():
 		label.queue_free()
-	set_conservation_label(page.endangered_status)
+	for label : Label in other_notes_container.get_children():
+		label.queue_free()
+
+func set_notes(page : Page) -> void:
+	clear_notes()
+	var chosen_container : Container
+	if page.is_fish_info:
+		set_conservation_label(page.endangered_status)
+		chosen_container = fish_notes_container
+	else:
+		conservation_label.clear()
+		chosen_container = other_notes_container
 	var notes : Array[String] = page.notes
 	for note : String in notes:
 		var label = Label.new()
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
 		label.text = "• " + note
 		label.label_settings = label_settings
-		label_container.add_child(label)
+		chosen_container.add_child(label)
 
 func set_conservation_label(status : Fish2D.FishType) -> void:
 	conservation_label.clear()

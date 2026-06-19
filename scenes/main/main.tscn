@@ -74,7 +74,7 @@ position = Vector2(576, 324)
 offset = Vector2(0.065, 0)
 
 [node name="Notebook" parent="." unique_id=1823640955 node_paths=PackedStringArray("keep_button", "release_button") instance=ExtResource("9_b1x3f")]
-position = Vector2(1009, 431.99997)
+position = Vector2(994, 431.99997)
 rotation = -0.10984281
 scale = Vector2(0.6727622, 0.6727622)
 keep_button = NodePath("../Node/Keep")
