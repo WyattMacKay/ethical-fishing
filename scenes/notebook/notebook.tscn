@@ -42,6 +42,7 @@ label_settings = ExtResource("3_km0ba")
 pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_d3cng"), SubResource("Resource_3af3q")])
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
+position = Vector2(26, 0)
 texture = ExtResource("1_dxuyj")
 
 [node name="FishSprite" type="Sprite2D" parent="." unique_id=2028304957]
@@ -120,6 +121,30 @@ offset_right = -158.0
 offset_bottom = -261.0
 icon = ExtResource("8_3af3q")
 flat = true
+
+[node name="Control" type="Control" parent="." unique_id=407529221]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1058646982]
+layout_mode = 0
+offset_left = -185.0
+offset_top = -327.0
+offset_right = -145.0
+offset_bottom = -296.0
+text = "Q"
+label_settings = ExtResource("3_km0ba")
+
+[node name="Label2" type="Label" parent="Control" unique_id=1017355691]
+layout_mode = 0
+offset_left = 204.0
+offset_top = -327.0
+offset_right = 244.0
+offset_bottom = -296.0
+text = "E"
+label_settings = ExtResource("3_km0ba")
 
 [connection signal="pressed" from="Right Button" to="." method="_on_right_button_pressed"]
 [connection signal="pressed" from="Left Button" to="." method="_on_left_button_pressed"]
