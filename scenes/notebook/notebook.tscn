@@ -11,6 +11,14 @@
 [ext_resource type="Texture2D" uid="uid://b7rhyb4ppg6v" path="res://assets/icons/arrow_right.svg" id="7_d3cng"]
 [ext_resource type="Texture2D" uid="uid://b3uvc4niho81l" path="res://assets/icons/arrow_left.svg" id="8_3af3q"]
 
+[sub_resource type="Resource" id="Resource_w2d7y"]
+script = ExtResource("3_g6sg3")
+is_fish_info = false
+title = "Angling Info"
+notes = Array[String](["All fish must have the hook removed.", "To KEEP a fish, it must be dead.", "A percussive strike to the head will humanely euthanize a fish."])
+endangered_status = 1
+metadata/_custom_type_script = "uid://cfavyy6e187n5"
+
 [sub_resource type="Resource" id="Resource_d3cng"]
 script = ExtResource("3_g6sg3")
 title = "Atlantic Salmon"
@@ -48,7 +56,7 @@ conservation_label = NodePath("ConservtionStatus")
 header_label = NodePath("CenterContainer/Title")
 fish_sprite = NodePath("FishSprite")
 label_settings = ExtResource("3_km0ba")
-pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_d3cng"), SubResource("Resource_3af3q"), SubResource("Resource_frmeb")])
+pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_w2d7y"), SubResource("Resource_d3cng"), SubResource("Resource_3af3q"), SubResource("Resource_frmeb")])
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
 position = Vector2(35, 0)
@@ -105,15 +113,6 @@ offset_right = -46.320007
 offset_bottom = -3684.2861
 size_flags_vertical = 3
 theme_override_constants/separation = 15
-
-[node name="Note" type="Label" parent="." unique_id=8552082]
-offset_left = -151.0
-offset_top = 201.0
-offset_right = 229.79501
-offset_bottom = 277.0
-text = "Note: Living fish can't be kept."
-label_settings = ExtResource("3_km0ba")
-autowrap_mode = 2
 
 [node name="Right Button" type="Button" parent="." unique_id=1932003921]
 offset_left = 189.0
