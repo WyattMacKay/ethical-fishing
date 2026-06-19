@@ -14,13 +14,12 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km0ba"]
 
-[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "header_label", "keep_button", "release_button")]
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "conservation_label", "header_label")]
 script = ExtResource("1_q1l67")
 label_container = NodePath("Panel/TaskContainer")
+conservation_label = NodePath("ConservtionStatus")
 header_label = NodePath("CenterContainer/Title")
 label_settings = ExtResource("3_km0ba")
-keep_button = NodePath("")
-release_button = NodePath("")
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
 texture = ExtResource("1_dxuyj")
@@ -36,6 +35,21 @@ texture = ExtResource("4_frmeb")
 position = Vector2(-768.89667, 37.56824)
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("5_w2d7y")
+
+[node name="ConservtionStatus" type="RichTextLabel" parent="." unique_id=656013781]
+offset_left = -114.0
+offset_top = -116.0
+offset_right = 189.0
+offset_bottom = -54.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("2_i8w2w")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "Conservation status: Unknown"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1011690791]
 offset_left = -115.0
@@ -53,9 +67,9 @@ vertical_alignment = 1
 
 [node name="Panel" type="Panel" parent="." unique_id=1994845174]
 offset_left = -158.0
-offset_top = -127.0
+offset_top = -33.0
 offset_right = 246.0
-offset_bottom = 426.0
+offset_bottom = 520.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_km0ba")
 
 [node name="TaskContainer" type="VBoxContainer" parent="Panel" unique_id=483173635]
@@ -65,16 +79,16 @@ anchor_right = 1.08
 anchor_bottom = 7.0620003
 offset_left = 9.0
 offset_top = 9.0
-offset_right = -27.320007
-offset_bottom = -3359.2861
+offset_right = -46.320007
+offset_bottom = -3684.2861
 size_flags_vertical = 3
 theme_override_constants/separation = 15
 
-[node name="Label" type="Label" parent="." unique_id=8552082]
+[node name="Note" type="Label" parent="." unique_id=8552082]
 offset_left = -151.0
-offset_top = -31.0
+offset_top = 201.0
 offset_right = 229.79501
-offset_bottom = 45.0
+offset_bottom = 277.0
 text = "Note: Living fish can't be kept."
 label_settings = ExtResource("3_km0ba")
 autowrap_mode = 2

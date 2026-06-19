@@ -2,10 +2,13 @@ extends Node2D
 
 @export var active_fish : Fish2D
 @export var label_container : Container
+@export var conservation_label : RichTextLabel
 @export var header_label : Label
 @export var label_settings : LabelSettings
 @export var keep_button : TextureButton
 @export var release_button : TextureButton
+@export_group("Pages")
+@export var pages : Array[Page]
 
 var signals_labels : Dictionary[Signal, Label]
 
@@ -39,6 +42,7 @@ func set_keepable() -> void:
 		keep_button.disabled = false
 
 func set_notes() -> void:
+	set_conservation_label()
 	var tasks : Array[String] = active_fish.get_strings()
 	for task : String in tasks:
 		var label = Label.new()
@@ -46,6 +50,26 @@ func set_notes() -> void:
 		label.text = "• " + task
 		label.label_settings = label_settings
 		label_container.add_child(label)
+
+func set_conservation_label() -> void:
+	conservation_label.clear()
+	conservation_label.push_color(Color.BLACK)
+	conservation_label.add_text("Conservation Status: ")
+	var conservation_color : Color
+	var conservation_string : String
+	match active_fish.type:
+		Fish2D.FishType.MUST_RELEASE:
+			conservation_string = "PROTECTED"
+			conservation_color = Color.BLUE
+		Fish2D.FishType.INVASIVE:
+			conservation_string = "INVASIVE"
+			conservation_color = Color.DARK_RED
+		Fish2D.FishType.KEEPABLE:
+			conservation_string = "CONDITIONAL"
+			conservation_color = Color.LIME_GREEN
+			
+	conservation_label.push_color(conservation_color)
+	conservation_label.add_text(conservation_string)
 
 func is_all_tasks_completed(action : Global.FishAction) -> bool:
 	if active_fish.type == Fish2D.FishType.KEEPABLE and !active_fish.is_measured:

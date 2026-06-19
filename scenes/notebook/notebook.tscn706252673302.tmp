@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bym3poy3akvw0"]
+
+[ext_resource type="Texture2D" uid="uid://ciylo3kreg8pe" path="res://scenes/notebook/notbeook.png" id="1_dxuyj"]
+[ext_resource type="Script" uid="uid://tjyfkjo6b0sf" path="res://scenes/notebook/notebook.gd" id="1_q1l67"]
+[ext_resource type="FontFile" uid="uid://brky1qy4jyyg7" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-Black.ttf" id="2_i8w2w"]
+[ext_resource type="LabelSettings" uid="uid://bcvs0kx6akb4y" path="res://scenes/notebook/Task.tres" id="3_km0ba"]
+[ext_resource type="Texture2D" uid="uid://dvlem0k3w3hnx" path="res://scenes/fish/salmon/Salmon.png" id="4_frmeb"]
+[ext_resource type="Texture2D" uid="uid://wa60hauon1l5" path="res://scenes/fish/salmon/salmon-eye.png" id="5_w2d7y"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dxuyj"]
+font = ExtResource("2_i8w2w")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km0ba"]
+
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "header_label", "keep_button", "release_button")]
+script = ExtResource("1_q1l67")
+label_container = NodePath("Panel/TaskContainer")
+header_label = NodePath("CenterContainer/Title")
+label_settings = ExtResource("3_km0ba")
+keep_button = NodePath("")
+release_button = NodePath("")
+
+[node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
+texture = ExtResource("1_dxuyj")
+
+[node name="FishSprite" type="Node2D" parent="." unique_id=1232277552]
+position = Vector2(38, -207.00003)
+scale = Vector2(0.20362024, 0.20362024)
+
+[node name="Sprite2D" type="Sprite2D" parent="FishSprite" unique_id=2028304957]
+texture = ExtResource("4_frmeb")
+
+[node name="Eye" type="Sprite2D" parent="FishSprite" unique_id=267674810]
+position = Vector2(-768.89667, 37.56824)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("5_w2d7y")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=656013781]
+offset_left = -145.0
+offset_top = -128.0
+offset_right = 205.0
+offset_bottom = -88.0
+bbcode_enabled = true
+text = "The fucking jittleyang snap apends"
+fit_content = true
+scroll_active = false
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1011690791]
+offset_left = -115.0
+offset_top = -322.0
+offset_right = 173.0
+offset_bottom = -281.0
+pivot_offset = Vector2(144, 21)
+
+[node name="Title" type="Label" parent="CenterContainer" unique_id=987716894]
+layout_mode = 2
+text = "Atlantic Salmon"
+label_settings = SubResource("LabelSettings_dxuyj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=1994845174]
+offset_left = -158.0
+offset_top = -127.0
+offset_right = 246.0
+offset_bottom = 426.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_km0ba")
+
+[node name="TaskContainer" type="VBoxContainer" parent="Panel" unique_id=483173635]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.08
+anchor_bottom = 7.0620003
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -27.320007
+offset_bottom = -3359.2861
+size_flags_vertical = 3
+theme_override_constants/separation = 15
+
+[node name="Note" type="Label" parent="." unique_id=8552082]
+offset_left = -151.0
+offset_top = 201.0
+offset_right = 229.79501
+offset_bottom = 277.0
+text = "Note: Living fish can't be kept."
+label_settings = ExtResource("3_km0ba")
+autowrap_mode = 2
