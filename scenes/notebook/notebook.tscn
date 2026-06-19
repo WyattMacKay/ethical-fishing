@@ -22,6 +22,7 @@ metadata/_custom_type_script = "uid://cfavyy6e187n5"
 script = ExtResource("3_g6sg3")
 title = "Striped Bass"
 image = ExtResource("5_3af3q")
+notes = Array[String](["Keep ONLY if between  50cm and 65cm"])
 endangered_status = 2
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 

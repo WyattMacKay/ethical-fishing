@@ -46,7 +46,7 @@ func create_task(description : String, sig : Signal) -> Task:
 	task.related_signal = sig
 	return task
 
-func get_strings() -> Array[String]:
+func get_strings() -> Array[String]:	# Function is unused now, but is a good reference
 	var strings : Array[String]
 	strings.push_back("Remove hook, or cut line if swallowed.")
 	if type == FishType.KEEPABLE:
