@@ -4,26 +4,28 @@ extends Node2D
 @export var label_container : Container
 @export var conservation_label : RichTextLabel
 @export var header_label : Label
+@export var fish_sprite : Sprite2D
 @export var label_settings : LabelSettings
+@export_group("Keep & Release Buttons")
 @export var keep_button : TextureButton
 @export var release_button : TextureButton
 @export_group("Pages")
 @export var pages : Array[Page]
 
 var signals_labels : Dictionary[Signal, Label]
+var current_page_index = 0
 
 func _ready() -> void:
 	active_fish = Global.current_fish
 	keep_button.pressed.connect(_on_keep_pressed)
 	release_button.pressed.connect(_on_release_pressed)
+	load_page(0)
 	Global.connect("fish_changed", _on_fish_changed)
 
 func _on_fish_changed(fish : Fish2D) -> void:
 	active_fish = fish
-	header_label.text = fish.species
 	for child : Node in label_container.get_children():
 		child.queue_free()
-	set_notes()
 	initialize_buttons()
 
 func initialize_buttons() -> void:
@@ -41,23 +43,39 @@ func set_keepable() -> void:
 	if active_fish.is_hook_removed:
 		keep_button.disabled = false
 
-func set_notes() -> void:
-	set_conservation_label()
-	var tasks : Array[String] = active_fish.get_strings()
-	for task : String in tasks:
+func next_page() -> void:
+	load_page(current_page_index + 1)
+	
+func previous_page() -> void:
+	load_page(current_page_index - 1)
+
+func load_page(index : int):
+	index = index % pages.size()
+	var page := pages[index]
+	header_label.text = page.title
+	fish_sprite.texture = page.image
+	set_notes(page)
+	current_page_index = index
+
+func set_notes(page : Page) -> void:
+	for label : Label in label_container.get_children():
+		label.queue_free()
+	set_conservation_label(page.endangered_status)
+	var notes : Array[String] = page.notes
+	for note : String in notes:
 		var label = Label.new()
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
-		label.text = "• " + task
+		label.text = "• " + note
 		label.label_settings = label_settings
 		label_container.add_child(label)
 
-func set_conservation_label() -> void:
+func set_conservation_label(status : Fish2D.FishType) -> void:
 	conservation_label.clear()
 	conservation_label.push_color(Color.BLACK)
 	conservation_label.add_text("Conservation Status: ")
 	var conservation_color : Color
 	var conservation_string : String
-	match active_fish.type:
+	match status:
 		Fish2D.FishType.MUST_RELEASE:
 			conservation_string = "PROTECTED"
 			conservation_color = Color.BLUE
@@ -67,7 +85,7 @@ func set_conservation_label() -> void:
 		Fish2D.FishType.KEEPABLE:
 			conservation_string = "CONDITIONAL"
 			conservation_color = Color.LIME_GREEN
-			
+	
 	conservation_label.push_color(conservation_color)
 	conservation_label.add_text(conservation_string)
 
@@ -101,3 +119,9 @@ func _on_release_pressed() -> void:
 	if !active_fish : return
 	var action = Global.FishAction.Release
 	Global.fish_released(is_all_tasks_completed(action) and correct_action() == action)
+
+func _on_right_button_pressed() -> void:
+	next_page()
+
+func _on_left_button_pressed() -> void:
+	previous_page()

@@ -3,9 +3,27 @@
 [ext_resource type="Texture2D" uid="uid://ciylo3kreg8pe" path="res://scenes/notebook/notbeook.png" id="1_dxuyj"]
 [ext_resource type="Script" uid="uid://tjyfkjo6b0sf" path="res://scenes/notebook/notebook.gd" id="1_q1l67"]
 [ext_resource type="FontFile" uid="uid://brky1qy4jyyg7" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-Black.ttf" id="2_i8w2w"]
+[ext_resource type="Script" uid="uid://cfavyy6e187n5" path="res://page_resource.gd" id="3_g6sg3"]
 [ext_resource type="LabelSettings" uid="uid://bcvs0kx6akb4y" path="res://scenes/notebook/Task.tres" id="3_km0ba"]
-[ext_resource type="Texture2D" uid="uid://dvlem0k3w3hnx" path="res://scenes/fish/salmon/Salmon.png" id="4_frmeb"]
-[ext_resource type="Texture2D" uid="uid://wa60hauon1l5" path="res://scenes/fish/salmon/salmon-eye.png" id="5_w2d7y"]
+[ext_resource type="Texture2D" uid="uid://dqjbvkluajlqc" path="res://scenes/fish/salmon/SalmonWithEye.png" id="4_d3cng"]
+[ext_resource type="Texture2D" uid="uid://b2gbb28w24udk" path="res://scenes/fish/striped_bass/striped-bass-with-eye.png" id="5_3af3q"]
+[ext_resource type="Texture2D" uid="uid://b7rhyb4ppg6v" path="res://assets/icons/arrow_right.svg" id="7_d3cng"]
+[ext_resource type="Texture2D" uid="uid://b3uvc4niho81l" path="res://assets/icons/arrow_left.svg" id="8_3af3q"]
+
+[sub_resource type="Resource" id="Resource_d3cng"]
+script = ExtResource("3_g6sg3")
+title = "Atlantic Salmon"
+image = ExtResource("4_d3cng")
+notes = Array[String](["- Atlantic salmon may NOT be retained under any circumstance."])
+endangered_status = 1
+metadata/_custom_type_script = "uid://cfavyy6e187n5"
+
+[sub_resource type="Resource" id="Resource_3af3q"]
+script = ExtResource("3_g6sg3")
+title = "Striped Bass"
+image = ExtResource("5_3af3q")
+endangered_status = 2
+metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
 [sub_resource type="LabelSettings" id="LabelSettings_dxuyj"]
 font = ExtResource("2_i8w2w")
@@ -14,27 +32,21 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km0ba"]
 
-[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "conservation_label", "header_label")]
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("label_container", "conservation_label", "header_label", "fish_sprite")]
 script = ExtResource("1_q1l67")
-label_container = NodePath("Panel/TaskContainer")
+label_container = NodePath("Panel/NotesContainer")
 conservation_label = NodePath("ConservtionStatus")
 header_label = NodePath("CenterContainer/Title")
+fish_sprite = NodePath("FishSprite")
 label_settings = ExtResource("3_km0ba")
+pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_d3cng"), SubResource("Resource_3af3q")])
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
 texture = ExtResource("1_dxuyj")
 
-[node name="FishSprite" type="Node2D" parent="." unique_id=1232277552]
+[node name="FishSprite" type="Sprite2D" parent="." unique_id=2028304957]
 position = Vector2(38, -207.00003)
 scale = Vector2(0.20362024, 0.20362024)
-
-[node name="Sprite2D" type="Sprite2D" parent="FishSprite" unique_id=2028304957]
-texture = ExtResource("4_frmeb")
-
-[node name="Eye" type="Sprite2D" parent="FishSprite" unique_id=267674810]
-position = Vector2(-768.89667, 37.56824)
-scale = Vector2(0.99999994, 0.99999994)
-texture = ExtResource("5_w2d7y")
 
 [node name="ConservtionStatus" type="RichTextLabel" parent="." unique_id=656013781]
 offset_left = -114.0
@@ -72,7 +84,7 @@ offset_right = 246.0
 offset_bottom = 520.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_km0ba")
 
-[node name="TaskContainer" type="VBoxContainer" parent="Panel" unique_id=483173635]
+[node name="NotesContainer" type="VBoxContainer" parent="Panel" unique_id=483173635]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.08
@@ -92,3 +104,22 @@ offset_bottom = 277.0
 text = "Note: Living fish can't be kept."
 label_settings = ExtResource("3_km0ba")
 autowrap_mode = 2
+
+[node name="Right Button" type="Button" parent="." unique_id=1932003921]
+offset_left = 189.0
+offset_top = -317.0
+offset_right = 245.0
+offset_bottom = -261.0
+icon = ExtResource("7_d3cng")
+flat = true
+
+[node name="Left Button" type="Button" parent="." unique_id=977149480]
+offset_left = -214.0
+offset_top = -317.0
+offset_right = -158.0
+offset_bottom = -261.0
+icon = ExtResource("8_3af3q")
+flat = true
+
+[connection signal="pressed" from="Right Button" to="." method="_on_right_button_pressed"]
+[connection signal="pressed" from="Left Button" to="." method="_on_left_button_pressed"]
