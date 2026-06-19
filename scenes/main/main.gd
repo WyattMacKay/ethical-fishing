@@ -26,6 +26,3 @@ func _on_timer_timeout() -> void:
 func _unhandled_key_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("escape"):
 		get_tree().change_scene_to_file("res://scenes/main_menu/menu.tscn")
-	elif Input.is_action_just_pressed("open_stats"):
-		stats_menu.visible = !stats_menu.visible
-		Global.update_stats()

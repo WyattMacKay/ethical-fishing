@@ -24,8 +24,6 @@ func _ready() -> void:
 
 func _on_fish_changed(fish : Fish2D) -> void:
 	active_fish = fish
-	for child : Node in label_container.get_children():
-		child.queue_free()
 	initialize_buttons()
 
 func initialize_buttons() -> void:
@@ -50,6 +48,7 @@ func previous_page() -> void:
 	load_page(current_page_index - 1)
 
 func load_page(index : int):
+	#TODO play page flip audio!
 	index = index % pages.size()
 	var page := pages[index]
 	header_label.text = page.title
@@ -125,3 +124,11 @@ func _on_right_button_pressed() -> void:
 
 func _on_left_button_pressed() -> void:
 	previous_page()
+
+func _unhandled_key_input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("page_right"):
+		next_page()
+	if Input.is_action_just_pressed("page_left"):
+		previous_page()
+	if Input.is_action_just_pressed("open_notebook"):
+		print("Open the damn notebook")

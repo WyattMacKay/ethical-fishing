@@ -42,7 +42,7 @@ label_settings = ExtResource("3_km0ba")
 pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_d3cng"), SubResource("Resource_3af3q")])
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
-position = Vector2(26, 0)
+position = Vector2(35, 0)
 texture = ExtResource("1_dxuyj")
 
 [node name="FishSprite" type="Sprite2D" parent="." unique_id=2028304957]
