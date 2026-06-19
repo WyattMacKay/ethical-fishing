@@ -7,6 +7,7 @@
 [ext_resource type="LabelSettings" uid="uid://bcvs0kx6akb4y" path="res://scenes/notebook/Task.tres" id="3_km0ba"]
 [ext_resource type="Texture2D" uid="uid://dqjbvkluajlqc" path="res://scenes/fish/salmon/SalmonWithEye.png" id="4_d3cng"]
 [ext_resource type="Texture2D" uid="uid://b2gbb28w24udk" path="res://scenes/fish/striped_bass/striped-bass-with-eye.png" id="5_3af3q"]
+[ext_resource type="Texture2D" uid="uid://dswvjrbdh7yv0" path="res://scenes/fish/chain_pickerel/chain-pickerel.png" id="6_frmeb"]
 [ext_resource type="Texture2D" uid="uid://b7rhyb4ppg6v" path="res://assets/icons/arrow_right.svg" id="7_d3cng"]
 [ext_resource type="Texture2D" uid="uid://b3uvc4niho81l" path="res://assets/icons/arrow_left.svg" id="8_3af3q"]
 
@@ -14,7 +15,7 @@
 script = ExtResource("3_g6sg3")
 title = "Atlantic Salmon"
 image = ExtResource("4_d3cng")
-notes = Array[String](["- Atlantic salmon may NOT be retained under any circumstance."])
+notes = Array[String](["May NOT be retained under any circumstance."])
 endangered_status = 1
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
@@ -22,8 +23,15 @@ metadata/_custom_type_script = "uid://cfavyy6e187n5"
 script = ExtResource("3_g6sg3")
 title = "Striped Bass"
 image = ExtResource("5_3af3q")
-notes = Array[String](["Keep ONLY if between  50cm and 65cm"])
+notes = Array[String](["Keep ONLY if between  50cm and 65cm."])
 endangered_status = 2
+metadata/_custom_type_script = "uid://cfavyy6e187n5"
+
+[sub_resource type="Resource" id="Resource_frmeb"]
+script = ExtResource("3_g6sg3")
+title = "Chain Pickerel"
+image = ExtResource("6_frmeb")
+notes = Array[String](["May NOT be released."])
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
 [sub_resource type="LabelSettings" id="LabelSettings_dxuyj"]
@@ -40,7 +48,7 @@ conservation_label = NodePath("ConservtionStatus")
 header_label = NodePath("CenterContainer/Title")
 fish_sprite = NodePath("FishSprite")
 label_settings = ExtResource("3_km0ba")
-pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_d3cng"), SubResource("Resource_3af3q")])
+pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_d3cng"), SubResource("Resource_3af3q"), SubResource("Resource_frmeb")])
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
 position = Vector2(35, 0)
