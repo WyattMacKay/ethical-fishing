@@ -19,7 +19,7 @@ func new_fish(fish : Fish2D):
 func _on_fish_finished(fish : Fish2D, action : Global.FishAction):
 	if fish.type == Fish2D.FishType.MUST_RELEASE:
 		if fish.is_dead and !called:
-			add_infraction("No call was made to report dead species.")
+			add_infraction("No call was made to report dead protected species.")
 		if action == Global.FishAction.Keep:
 			add_infraction("Protected species was kept.")
 	elif fish.type == Fish2D.FishType.INVASIVE:

@@ -43,12 +43,6 @@ func get_length() -> float:
 	size *= scale.x * fish_sprite.scale.x
 	return size * Global.distance_modifier
 
-func create_task(description : String, sig : Signal) -> Task:
-	var task = Task.new()
-	task.description = description
-	task.related_signal = sig
-	return task
-
 func get_strings() -> Array[String]:	# Function is unused now, but is a good reference
 	var strings : Array[String]
 	strings.push_back("Remove hook, or cut line if swallowed.")

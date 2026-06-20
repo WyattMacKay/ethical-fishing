@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://d2ucpw4qe0den" path="res://scenes/main_menu/fish-button.png" id="1_oyjgb"]
 [ext_resource type="Texture2D" uid="uid://chhmdvnvtp6he" path="res://scenes/main_menu/fish-clicked.png" id="2_gn3pn"]
 [ext_resource type="Texture2D" uid="uid://lk3syppj4u2j" path="res://scenes/main_menu/fish-hovered.png" id="3_44kro"]
-[ext_resource type="Script" uid="uid://sjdr7f64gq5c" path="res://active_button.gd" id="4_lcw6j"]
+[ext_resource type="Script" uid="uid://sjdr7f64gq5c" path="res://scenes/utilities/buttons/active_button.gd" id="4_lcw6j"]
 
 [node name="TextureButton" type="TextureButton" unique_id=1642068495]
 offset_right = 706.0
