@@ -213,3 +213,5 @@ label_settings = SubResource("LabelSettings_r4lks")
 
 [node name="ErrorHandler" parent="." unique_id=1003502599 instance=ExtResource("21_pg34l")]
 position = Vector2(14, 608)
+
+[connection signal="call_finished" from="ItemsSlider/Phone" to="ErrorHandler" method="_on_phone_call_finished"]

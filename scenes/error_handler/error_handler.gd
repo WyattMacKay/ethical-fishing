@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var printer : Printer
+var called := false
 
 func _ready() -> void:
 	new_fish(Global.current_fish)
@@ -12,13 +13,20 @@ func add_infraction(message : String):
 	printer.print_error(message)
 
 func new_fish(fish : Fish2D):
+	called = false
 	fish.died.connect(handle_fish_death.bind(fish))
 
 func _on_fish_finished(fish : Fish2D, action : Global.FishAction):
-	if fish.type == Fish2D.FishType.MUST_RELEASE and action == Global.FishAction.Keep:
-		add_infraction("Protected species was kept.")
-	elif fish.type == Fish2D.FishType.INVASIVE and action == Global.FishAction.Release:
-		add_infraction("Invasive species was released.")
+	if fish.type == Fish2D.FishType.MUST_RELEASE:
+		if fish.is_dead and !called:
+			add_infraction("No call was made to report dead species.")
+		if action == Global.FishAction.Keep:
+			add_infraction("Protected species was kept.")
+	elif fish.type == Fish2D.FishType.INVASIVE:
+		if !called:
+			add_infraction("No call was made to report invasive species.")
+		if action == Global.FishAction.Release:
+			add_infraction("Invasive species was released.")
 	elif fish.type == Fish2D.FishType.KEEPABLE:
 		if action == Global.FishAction.Release and fish.is_retain_size():
 			add_infraction("Keepable fish was released.")
@@ -28,7 +36,6 @@ func _on_fish_finished(fish : Fish2D, action : Global.FishAction):
 				add_infraction("Kept fish too small to keep.")
 			if size > fish.maximum_size:
 				add_infraction("Kept fish too large to keep.")
-
 
 func handle_fish_death(fish : Fish2D):
 	if fish.type == Fish2D.FishType.MUST_RELEASE:
@@ -42,3 +49,6 @@ func handle_fish_death(fish : Fish2D):
 func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		printer.print_error("Jittleyang said")
+
+func _on_phone_call_finished() -> void:
+	called = false
