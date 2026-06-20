@@ -80,9 +80,10 @@ func set_notes(page : Page) -> void:
 		label.fit_content = true
 		label.scroll_active = false
 		label.push_font_size(24)
+		label.bbcode_enabled = true
 		label.push_color(Color.BLACK)
 		label.add_theme_constant_override("line_separation", 10)
-		label.add_text("• " + note)
+		label.append_text("• " + note)
 		chosen_container.add_child(label)
 
 func set_conservation_label(status : Fish2D.FishType) -> void:
@@ -100,7 +101,7 @@ func set_conservation_label(status : Fish2D.FishType) -> void:
 			conservation_color = Color.DARK_RED
 		Fish2D.FishType.KEEPABLE:
 			conservation_string = "CONDITIONAL"
-			conservation_color = Color.LIME_GREEN
+			conservation_color = Color.SEA_GREEN
 	
 	conservation_label.push_color(conservation_color)
 	conservation_label.add_text(conservation_string)

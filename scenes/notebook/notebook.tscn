@@ -15,7 +15,7 @@
 script = ExtResource("3_g6sg3")
 is_fish_info = false
 title = "Angling Info"
-notes = Array[String](["All fish must have the hook removed.", "To KEEP a fish, it must be dead.", "A percussive strike to the head will humanely euthanize a fish."])
+notes = Array[String](["[color=red ]All fish[/color] must have the [color=red ]hook removed[/color].", "To [color=red ]keep[/color] a fish, it must be [color=red ]dead[/color].", "A [color=red ]strike to the head[/color] with a [color=forestgreen ]rock[/color] will humanely euthanize a fish."])
 endangered_status = 1
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://cfavyy6e187n5"
 script = ExtResource("3_g6sg3")
 title = "Atlantic Salmon"
 image = ExtResource("4_d3cng")
-notes = Array[String](["May NOT be retained under any circumstance.", "If dead, call Department of Natural Resources: 506-453-3826"])
+notes = Array[String](["[color=red ]May NOT be kept[/color] under any circumstance.", "[color=red ]If dead[/color], [color=forestgreen]call[/color] Department of Natural Resources: 506-453-3826"])
 endangered_status = 1
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
@@ -31,7 +31,7 @@ metadata/_custom_type_script = "uid://cfavyy6e187n5"
 script = ExtResource("3_g6sg3")
 title = "Striped Bass"
 image = ExtResource("5_3af3q")
-notes = Array[String](["Keep ONLY if between  50cm and 65cm."])
+notes = Array[String](["[color=red ]Keep ONLY[/color] if between [color=blue]50cm[/color] and [color=blue ]65cm[/color]."])
 endangered_status = 2
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
@@ -39,7 +39,7 @@ metadata/_custom_type_script = "uid://cfavyy6e187n5"
 script = ExtResource("3_g6sg3")
 title = "Chain Pickerel"
 image = ExtResource("6_frmeb")
-notes = Array[String](["May NOT be released.", "Call Department of Natural Resources: 506-453-3826 to report the find."])
+notes = Array[String](["[color=red ]Must be kept.[/color]", "[color=forestgreen]Call[/color] Department of Natural Resources: 506-453-3826 [color=red ]to report[/color] the find."])
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
 [sub_resource type="LabelSettings" id="LabelSettings_dxuyj"]
@@ -121,11 +121,11 @@ anchors_preset = -1
 anchor_right = 1.08
 anchor_bottom = 7.0620003
 offset_left = 9.0
-offset_top = -232.0
+offset_top = -226.0
 offset_right = -46.320007
-offset_bottom = -3925.2861
+offset_bottom = -3919.2861
 size_flags_vertical = 3
-theme_override_constants/separation = 15
+theme_override_constants/separation = 60
 
 [node name="Right Button" type="Button" parent="." unique_id=1932003921]
 offset_left = 189.0
