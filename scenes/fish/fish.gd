@@ -35,6 +35,9 @@ func _ready() -> void:
 func measured(_length : int) -> void:
 	is_measured = true
 
+func is_retain_size() -> bool:
+	return get_length() >= minimum_size and get_length() <= maximum_size
+
 func get_length() -> float:
 	var size : float = fish_sprite.texture.get_width()
 	size *= scale.x * fish_sprite.scale.x

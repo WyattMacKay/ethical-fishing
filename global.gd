@@ -26,6 +26,8 @@ var stats_menu : StatsMenu
 var stats : FishStats
 var fish_queue : Array[Fish2D]
 
+
+signal fish_finished(Fish2D, FishAction)
 signal fish_changed(Fish2D)
 signal measured(float)
 
@@ -86,7 +88,6 @@ func set_up_phone(fish : Fish2D):
 	phone.phone_number = DEPT_NAT_RESOURCES_PHONE
 	phone.can_call = ((fish.type == Fish2D.FishType.INVASIVE) or 
 						fish.type == Fish2D.FishType.MUST_RELEASE and fish.is_dead)
-	
 
 func set_background(canvas : CanvasLayer) -> void:
 	background = canvas
@@ -113,9 +114,11 @@ func set_zoom(fish : Fish2D) -> void:
 func fish_kept(correct_action : bool = true) -> void:
 	stats.fish_kept += 1
 	fish_done(Direction.LEFT, correct_action)
+	fish_finished.emit(current_fish, FishAction.Keep)
 
 func fish_released(correct_action : bool = true) -> void:
 	stats.fish_released += 1
+	fish_finished.emit(current_fish, FishAction.Release)
 	fish_done(Direction.RIGHT, correct_action)
 
 func fish_done(direction : Direction, correct : bool = true) -> void:
@@ -123,6 +126,7 @@ func fish_done(direction : Direction, correct : bool = true) -> void:
 	if !correct:
 		stats.infractions += 1
 	exit_fish_slider(direction)
+	call_deferred("spawn_fish")
 
 func exit_fish_slider(direction : Direction) -> void:
 	var par = current_fish.get_parent()
@@ -130,7 +134,6 @@ func exit_fish_slider(direction : Direction) -> void:
 		var parent : ObjectSlider = par
 		parent.exit_direction = direction
 		parent.exit()
-		spawn_fish()
 
 func day_complete() -> void:
 	update_stats()

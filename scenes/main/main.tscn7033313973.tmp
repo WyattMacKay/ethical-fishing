@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://dl40sk7w4b7c3"]
+
+[ext_resource type="Script" uid="uid://dearsdgiaxhgx" path="res://scenes/main/main.gd" id="1_a8run"]
+[ext_resource type="Script" uid="uid://clawitbscwvho" path="res://scenes/main/global_background.gd" id="1_b1x3f"]
+[ext_resource type="Script" uid="uid://b4j3fe1b7nkmx" path="res://scenes/utilities/slider/slider.gd" id="1_hujxm"]
+[ext_resource type="PackedScene" uid="uid://cb2v1yvu6mwc1" path="res://scenes/items/rock/rock.tscn" id="1_iuonh"]
+[ext_resource type="PackedScene" uid="uid://ck2v5142np4ve" path="res://scenes/fish/salmon/salmon.tscn" id="2_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://ve1ux1am77xa" path="res://scenes/utilities/slider/slider.tscn" id="2_ow5a4"]
+[ext_resource type="PackedScene" uid="uid://bsrtyniwgkmyb" path="res://scenes/items/squeezable/pliers/pliers.tscn" id="4_l3cfh"]
+[ext_resource type="Texture2D" uid="uid://dirdmdk2bhg6x" path="res://assets/background.png" id="5_6q06x"]
+[ext_resource type="PackedScene" uid="uid://bfo5au5obqj77" path="res://scenes/measuring_tape/measuring_tape.tscn" id="8_yyfjg"]
+[ext_resource type="PackedScene" uid="uid://bym3poy3akvw0" path="res://scenes/notebook/notebook.tscn" id="9_b1x3f"]
+[ext_resource type="PackedScene" uid="uid://dj647t6r04uj2" path="res://scenes/items/phone/phone.tscn" id="10_hxu8e"]
+[ext_resource type="PackedScene" uid="uid://cjlwfk2yrx3t2" path="res://scenes/stats_menu/stats_menu.tscn" id="11_ouso4"]
+[ext_resource type="Texture2D" uid="uid://ch8dotwgfvtyn" path="res://assets/arrow.png" id="12_blune"]
+[ext_resource type="Script" uid="uid://cq52wrhitncxx" path="res://scenes/main/tutorial.gd" id="12_raeie"]
+[ext_resource type="Texture2D" uid="uid://dxkp6qihfy8qa" path="res://assets/icons/left-click.svg" id="12_th5th"]
+[ext_resource type="Texture2D" uid="uid://pbcvmhbkxk3n" path="res://assets/icons/right-click.svg" id="14_7smn1"]
+[ext_resource type="Texture2D" uid="uid://bjli87xrlm7mo" path="res://scenes/utilities/buttons/blue_waiting.png" id="17_r4lks"]
+[ext_resource type="Texture2D" uid="uid://cf3pkuieak6ig" path="res://scenes/utilities/buttons/blue_pushed.png" id="18_pg34l"]
+[ext_resource type="Texture2D" uid="uid://c8ea2q4e2jxsm" path="res://scenes/utilities/buttons/blue_hover.png" id="19_m4h2d"]
+[ext_resource type="Texture2D" uid="uid://b5w6r8qprk56s" path="res://scenes/utilities/buttons/blue_disabled.png" id="20_p8abn"]
+[ext_resource type="PackedScene" uid="uid://b2k3fjnbfopn6" path="res://scenes/error_handler/error_handler.tscn" id="21_pg34l"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a8run"]
+font_size = 64
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s17dp"]
+font_size = 35
+
+[sub_resource type="LabelSettings" id="LabelSettings_r4lks"]
+font_size = 35
+
+[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label", "stats_menu", "tutorial", "tutorial_canceller")]
+script = ExtResource("1_a8run")
+timer = NodePath("Timer")
+timer_label = NodePath("TimerLabel")
+stats_menu = NodePath("StatsMenu")
+tutorial = NodePath("Tutorial")
+tutorial_canceller = NodePath("ItemsSlider/MeasuringTape")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=839156719]
+layer = -1
+follow_viewport_enabled = true
+script = ExtResource("1_b1x3f")
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1515834361]
+offset_left = -374.0
+offset_top = -179.0
+offset_right = 1546.0
+offset_bottom = 901.0
+pivot_offset = Vector2(950, 503)
+color = Color(0.79607844, 0.7411765, 0.5764706, 1)
+
+[node name="Slider" type="Control" parent="Background" unique_id=99740640]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1140.0
+offset_bottom = 400.0
+mouse_filter = 2
+script = ExtResource("1_hujxm")
+speed = 2.0
+
+[node name="LayeredImage" type="TextureRect" parent="Background/Slider" unique_id=790530684]
+layout_mode = 0
+offset_right = 71.111115
+offset_bottom = 40.0
+scale = Vector2(16.211046, 16.211046)
+texture = ExtResource("5_6q06x")
+expand_mode = 3
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=38482677]
+position = Vector2(576, 324)
+offset = Vector2(0.065, 0)
+
+[node name="Notebook" parent="." unique_id=1823640955 node_paths=PackedStringArray("keep_button", "release_button") instance=ExtResource("9_b1x3f")]
+position = Vector2(994, 431.99997)
+rotation = -0.10984281
+scale = Vector2(0.6727622, 0.6727622)
+keep_button = NodePath("../Node/Keep")
+release_button = NodePath("../Node/Release")
+
+[node name="ItemsSlider" parent="." unique_id=2139514253 instance=ExtResource("2_ow5a4")]
+enter_direction = 2
+
+[node name="MeasuringTape" parent="ItemsSlider" unique_id=307550821 instance=ExtResource("8_yyfjg")]
+position = Vector2(880.00006, 108)
+scale = Vector2(0.4054026, 0.4054026)
+
+[node name="Pliers" parent="ItemsSlider" unique_id=1934009652 instance=ExtResource("4_l3cfh")]
+position = Vector2(686, 137.00006)
+scale = Vector2(0.3265679, 0.3265679)
+use_speed = 0.25
+
+[node name="Rock" parent="ItemsSlider" unique_id=1287651196 instance=ExtResource("1_iuonh")]
+position = Vector2(484, 105.00003)
+scale = Vector2(0.5, 0.5)
+
+[node name="Phone" parent="ItemsSlider" unique_id=696266797 instance=ExtResource("10_hxu8e")]
+position = Vector2(278, 101)
+scale = Vector2(0.35202697, 0.35202697)
+
+[node name="FishSlider" type="Node" parent="." unique_id=685616355]
+script = ExtResource("1_hujxm")
+enter_direction = 1
+enter_trans = 3
+exit_direction = 1
+exit_ease = 1
+
+[node name="Salmon" parent="FishSlider" unique_id=553638740 instance=ExtResource("2_k2fmo")]
+z_index = -1
+position = Vector2(483, 470)
+maximum_size = nan
+
+[node name="Timer" type="Timer" parent="." unique_id=504670049]
+wait_time = 60.0
+one_shot = true
+autostart = true
+
+[node name="TimerLabel" type="Label" parent="." unique_id=1716210592]
+offset_left = 824.0
+offset_right = 1141.0
+offset_bottom = 81.0
+text = "300"
+label_settings = SubResource("LabelSettings_a8run")
+horizontal_alignment = 2
+
+[node name="StatsMenu" parent="." unique_id=1886253053 instance=ExtResource("11_ouso4")]
+visible = false
+offset_left = 368.0
+offset_top = 143.0
+offset_right = 368.0
+offset_bottom = 143.0
+
+[node name="Tutorial" type="Node2D" parent="." unique_id=653731255]
+script = ExtResource("12_raeie")
+
+[node name="LeftClick" type="Sprite2D" parent="Tutorial" unique_id=1642639716]
+position = Vector2(777, 205)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("12_th5th")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tutorial" unique_id=1234798344]
+position = Vector2(433.00003, 279.99997)
+rotation = 2.699016
+scale = Vector2(1.123095, 0.97962207)
+texture = ExtResource("12_blune")
+
+[node name="RightClick" type="Sprite2D" parent="Tutorial" unique_id=317846477]
+position = Vector2(121, 393)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("14_7smn1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Tutorial" unique_id=1003647243]
+position = Vector2(466, 387.00003)
+scale = Vector2(1.2613424, 0.9596594)
+texture = ExtResource("12_blune")
+
+[node name="Node" type="Node" parent="." unique_id=931768205]
+
+[node name="Release" type="TextureButton" parent="Node" unique_id=1264179963]
+offset_left = 14.0
+offset_top = 193.0
+offset_right = 189.0
+offset_bottom = 293.0
+texture_normal = ExtResource("17_r4lks")
+texture_pressed = ExtResource("18_pg34l")
+texture_hover = ExtResource("19_m4h2d")
+texture_disabled = ExtResource("20_p8abn")
+
+[node name="Label" type="Label" parent="Node/Release" unique_id=316079534]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Release"
+label_settings = SubResource("LabelSettings_s17dp")
+
+[node name="Keep" type="TextureButton" parent="Node" unique_id=8311084]
+offset_left = 14.0
+offset_top = 87.0
+offset_right = 189.0
+offset_bottom = 187.0
+texture_normal = ExtResource("17_r4lks")
+texture_pressed = ExtResource("18_pg34l")
+texture_hover = ExtResource("19_m4h2d")
+texture_disabled = ExtResource("20_p8abn")
+
+[node name="Label" type="Label" parent="Node/Keep" unique_id=498653847]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -10.5
+offset_right = 20.0
+offset_bottom = 10.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Keep"
+label_settings = SubResource("LabelSettings_r4lks")
+
+[node name="ErrorHandler" parent="." unique_id=1003502599 instance=ExtResource("21_pg34l")]
+position = Vector2(14, 608)

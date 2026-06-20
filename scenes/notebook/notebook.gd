@@ -125,8 +125,7 @@ func correct_action() -> Global.FishAction:
 		Fish2D.FishType.INVASIVE:
 			return Global.FishAction.Keep
 		_:
-			var size = active_fish.get_length()
-			if size >= active_fish.minimum_size and size <= active_fish.maximum_size:
+			if active_fish.is_retain_size():
 				return Global.FishAction.Keep
 			return Global.FishAction.Release
 
