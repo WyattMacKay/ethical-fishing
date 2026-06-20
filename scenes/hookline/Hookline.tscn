@@ -9,7 +9,7 @@ offsets = PackedFloat32Array(0, 0.8238636, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.86898494, 0.8689849, 0.8689849, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rkfyu"]
-radius = 19.31
+radius = 44.31
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bcjdn"]
 radius = 1.61
