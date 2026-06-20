@@ -8,6 +8,10 @@
 script = ExtResource("1_m5j5o")
 printer = NodePath("ErrorPrinter")
 
-[node name="ErrorPrinter" type="Node2D" parent="." unique_id=5230644]
+[node name="ErrorPrinter" type="Node2D" parent="." unique_id=5230644 node_paths=PackedStringArray("timer")]
 script = ExtResource("2_mgo68")
 label_settings = ExtResource("3_0mcvc")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="ErrorPrinter" unique_id=685903672]
+one_shot = true
