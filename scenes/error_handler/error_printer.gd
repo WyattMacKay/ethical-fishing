@@ -12,7 +12,7 @@ func print_error(text : String, include_prefix := true):
 		label.text = prefix
 	label.text += text
 	add_child(label)
-	apply_tweens(label)
+	get_tree().create_timer(0.5).timeout.connect(apply_tweens.bind(label))
 
 func apply_tweens(target : Control):
 	var tween = create_tween()

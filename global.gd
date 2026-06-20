@@ -121,7 +121,7 @@ func fish_released(correct_action : bool = true) -> void:
 func fish_done(direction : Direction, correct : bool = true) -> void:
 	stats.fish_processed += 1
 	if !correct:
-		stats.mistakes += 1
+		stats.infractions += 1
 	exit_fish_slider(direction)
 
 func exit_fish_slider(direction : Direction) -> void:
@@ -137,4 +137,4 @@ func day_complete() -> void:
 
 func update_stats():
 	stats_menu.set_stats(stats.fish_processed, 
-		stats.fish_kept, stats.fish_released, stats.mistakes)
+		stats.fish_kept, stats.fish_released, stats.infractions)
