@@ -30,11 +30,14 @@ signal fish_changed(Fish2D)
 signal measured(float)
 
 func _ready() -> void:
-	var _salmon = fish_res[0]
+	var salmon = fish_res[0]
 	var _pickerel = fish_res[1]
 	var bass = fish_res[2]
-	fish_queue.push_back(make_fish(bass, 70))
 	fish_queue.push_back(make_fish(bass, 55))
+	fish_queue.push_back(make_fish(bass, 70))
+	var dead_salmon := make_fish(salmon, 70)
+	dead_salmon.is_dead = true
+	fish_queue.push_back(dead_salmon)
 
 func make_fish(res : Resource, size_mod : float) -> Fish2D:
 	var fish : Fish2D = res.instantiate()
@@ -55,7 +58,11 @@ func get_random_fish() -> Fish2D:
 	var fish_res_index := randi() % fish_res.size() - 1
 	var fish_type = fish_res[fish_res_index].instantiate()
 	var size_mod := randfn(fish_type.average_species_size, 7.65)
-	return make_fish(fish_res[fish_res_index], size_mod)
+	var fish := make_fish(fish_res[fish_res_index], size_mod)
+	const dead_probability := 0.2
+	if(randf() < dead_probability):
+		fish.is_dead = true
+	return fish
 
 func spawn_fish() -> void:
 	var fish_slider := ObjectSlider.new()

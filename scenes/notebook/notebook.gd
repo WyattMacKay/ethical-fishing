@@ -31,12 +31,15 @@ func initialize_buttons() -> void:
 	keep_button.disabled = true
 	release_button.disabled = true
 	active_fish.hook_removed.connect(_on_hook_removed)
-	active_fish.died.connect(set_keepable)
+	active_fish.died.connect(fish_killed)
 
 func _on_hook_removed():
 	release_button.disabled = false
-	if active_fish.is_dead : 
+	if active_fish.is_dead: 
 		keep_button.disabled = false
+
+func fish_killed() -> void:
+	set_keepable()
 
 func set_keepable() -> void:
 	if active_fish.is_hook_removed:

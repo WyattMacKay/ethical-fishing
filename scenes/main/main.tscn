@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cf3pkuieak6ig" path="res://scenes/utilities/buttons/blue_pushed.png" id="18_pg34l"]
 [ext_resource type="Texture2D" uid="uid://c8ea2q4e2jxsm" path="res://scenes/utilities/buttons/blue_hover.png" id="19_m4h2d"]
 [ext_resource type="Texture2D" uid="uid://b5w6r8qprk56s" path="res://scenes/utilities/buttons/blue_disabled.png" id="20_p8abn"]
+[ext_resource type="PackedScene" uid="uid://b2k3fjnbfopn6" path="res://scenes/error_handler/error_handler.tscn" id="21_pg34l"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_a8run"]
 font_size = 64
@@ -209,3 +210,6 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Keep"
 label_settings = SubResource("LabelSettings_r4lks")
+
+[node name="ErrorHandler" parent="." unique_id=1003502599 instance=ExtResource("21_pg34l")]
+position = Vector2(14, 608)

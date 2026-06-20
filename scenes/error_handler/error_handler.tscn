@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b2k3fjnbfopn6"]
+
+[ext_resource type="Script" uid="uid://dsp57ryyx4ytw" path="res://scenes/error_handler/error_handler.gd" id="1_m5j5o"]
+[ext_resource type="Script" uid="uid://bhbhn73iuhpav" path="res://scenes/error_handler/error_printer.gd" id="2_mgo68"]
+[ext_resource type="LabelSettings" uid="uid://d4mw52gyqspqn" path="res://scenes/error_handler/ErrorLabel.tres" id="3_0mcvc"]
+
+[node name="ErrorHandler" type="Node2D" unique_id=1003502599 node_paths=PackedStringArray("printer")]
+script = ExtResource("1_m5j5o")
+printer = NodePath("ErrorPrinter")
+
+[node name="ErrorPrinter" type="Node2D" parent="." unique_id=5230644]
+script = ExtResource("2_mgo68")
+label_settings = ExtResource("3_0mcvc")
