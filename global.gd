@@ -111,20 +111,18 @@ func set_zoom(fish : Fish2D) -> void:
 	tween.set_ease(Tween.EASE_OUT)
 	tween.tween_property(background, "scale", Vector2(scale_mod, scale_mod), 1.0)
 
-func fish_kept(correct_action : bool = true) -> void:
+func fish_kept() -> void:
 	stats.fish_kept += 1
-	fish_done(Direction.LEFT, correct_action)
+	fish_done(Direction.LEFT)
 	fish_finished.emit(current_fish, FishAction.Keep)
 
-func fish_released(correct_action : bool = true) -> void:
+func fish_released() -> void:
 	stats.fish_released += 1
 	fish_finished.emit(current_fish, FishAction.Release)
-	fish_done(Direction.RIGHT, correct_action)
+	fish_done(Direction.RIGHT)
 
-func fish_done(direction : Direction, correct : bool = true) -> void:
+func fish_done(direction : Direction) -> void:
 	stats.fish_processed += 1
-	if !correct:
-		stats.infractions += 1
 	exit_fish_slider(direction)
 	call_deferred("spawn_fish")
 

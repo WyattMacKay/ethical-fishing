@@ -51,4 +51,4 @@ func _unhandled_input(_event: InputEvent) -> void:
 		printer.print_error("Jittleyang said")
 
 func _on_phone_call_finished() -> void:
-	called = false
+	called = true

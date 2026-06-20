@@ -109,35 +109,13 @@ func set_conservation_label(status : Fish2D.FishType) -> void:
 	conservation_label.push_color(conservation_color)
 	conservation_label.add_text(conservation_string)
 
-func is_all_tasks_completed(action : Global.FishAction) -> bool:
-	if active_fish.type == Fish2D.FishType.KEEPABLE and !active_fish.is_measured:
-		return false
-	if action == Global.FishAction.Keep:
-		return active_fish.is_dead
-	if action == Global.FishAction.Release:
-		return !active_fish.is_dead
-	return false
-
-func correct_action() -> Global.FishAction:
-	match active_fish.type:
-		Fish2D.FishType.MUST_RELEASE:
-			return Global.FishAction.Release
-		Fish2D.FishType.INVASIVE:
-			return Global.FishAction.Keep
-		_:
-			if active_fish.is_retain_size():
-				return Global.FishAction.Keep
-			return Global.FishAction.Release
-
 func _on_keep_pressed() -> void:
 	if !active_fish : return
-	var action = Global.FishAction.Keep
-	Global.fish_kept(is_all_tasks_completed(action) and correct_action() == action)
+	Global.fish_kept()
 
 func _on_release_pressed() -> void:
 	if !active_fish : return
-	var action = Global.FishAction.Release
-	Global.fish_released(is_all_tasks_completed(action) and correct_action() == action)
+	Global.fish_released()
 
 func _on_right_button_pressed() -> void:
 	next_page()
