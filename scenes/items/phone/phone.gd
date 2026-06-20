@@ -30,6 +30,7 @@ func use() -> void:
 		use_fail()
 
 func call_number(number_in : int) -> void:
+	call_finished.emit()
 	var remaining_number := str(number_in).reverse().to_int()
 	label.text = ""
 	for i in range(PHONE_NUMBER_DIGITS):
@@ -45,7 +46,6 @@ func call_number(number_in : int) -> void:
 func use_success() -> void:
 	label.text = idle_text
 	call_button.button_pressed = false
-	call_finished.emit()
 	# TODO emit partacles? Play finished sound. Set to default appearance
 
 func let_go() -> void:

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bvkvl5wk122g1" path="res://scenes/items/phone/call_end.png" id="8_r1fny"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ju1lg"]
-size = Vector2(328, 476)
+size = Vector2(328, 494.895)
 
 [sub_resource type="Theme" id="Theme_fqhe4"]
 default_font = ExtResource("2_5v2va")

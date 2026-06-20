@@ -137,25 +137,20 @@ offset_bottom = 143.0
 script = ExtResource("12_raeie")
 
 [node name="LeftClick" type="Sprite2D" parent="Tutorial" unique_id=1642639716]
-position = Vector2(777, 205)
+position = Vector2(676, 195)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("12_th5th")
 
 [node name="Sprite2D" type="Sprite2D" parent="Tutorial" unique_id=1234798344]
-position = Vector2(433.00003, 279.99997)
-rotation = 2.699016
-scale = Vector2(1.123095, 0.97962207)
+position = Vector2(387.99997, 315)
+rotation = 2.623816
+scale = Vector2(1.1929154, 0.9146416)
 texture = ExtResource("12_blune")
 
 [node name="RightClick" type="Sprite2D" parent="Tutorial" unique_id=317846477]
 position = Vector2(121, 393)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("14_7smn1")
-
-[node name="Sprite2D2" type="Sprite2D" parent="Tutorial" unique_id=1003647243]
-position = Vector2(466, 387.00003)
-scale = Vector2(1.2613424, 0.9596594)
-texture = ExtResource("12_blune")
 
 [node name="Node" type="Node" parent="." unique_id=931768205]
 
