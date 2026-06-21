@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bb42kcvw3kqn" path="res://scenes/items/rock/rock.gd" id="1_4grot"]
 [ext_resource type="Texture2D" uid="uid://bs7d4xbauh2kd" path="res://scenes/items/rock/Rock.png" id="1_b3kve"]
 [ext_resource type="Texture2D" uid="uid://bu1ms66hvf4mi" path="res://scenes/items/rock/Circle.png" id="2_4grot"]
+[ext_resource type="AudioStream" uid="uid://bo2jm0nc40sx0" path="res://scenes/items/rock/thunk.wav" id="4_03571"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_co78t"]
 size = Vector2(316, 174)
@@ -10,11 +11,12 @@ size = Vector2(316, 174)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e0m7q"]
 size = Vector2(160, 39)
 
-[node name="Rock" type="Node2D" unique_id=1851804943 node_paths=PackedStringArray("shadow", "mover", "hitbox")]
+[node name="Rock" type="Node2D" unique_id=1851804943 node_paths=PackedStringArray("shadow", "mover", "hitbox", "audio_player")]
 script = ExtResource("1_4grot")
 shadow = NodePath("Non-Movers/Shadow")
 mover = NodePath("Movers")
 hitbox = NodePath("Movers/Hitbox/CollisionShape2D")
+audio_player = NodePath("AudioPlayer")
 
 [node name="ClickBox" type="Area2D" parent="." unique_id=657013219]
 collision_layer = 2
@@ -42,6 +44,11 @@ shape = SubResource("RectangleShape2D_e0m7q")
 
 [node name="RockSprite" type="Sprite2D" parent="Movers" unique_id=1424701910]
 texture = ExtResource("1_b3kve")
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=744178643]
+stream = ExtResource("4_03571")
+volume_db = -15.6
+pitch_scale = 0.9
 
 [connection signal="picked_up" from="." to="." method="_on_picked_up"]
 [connection signal="released" from="." to="." method="_on_released"]

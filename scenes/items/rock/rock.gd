@@ -8,6 +8,7 @@ extends Draggable2D
 @export var shadow : Sprite2D
 @export var mover : Node2D
 @export var hitbox : CollisionShape2D
+@export var audio_player : AudioStreamPlayer2D
 
 var queue_release := false
 
@@ -33,6 +34,7 @@ func use() -> void:
 	tween.finished.connect(tween_back)
 
 func tween_back() -> void:
+	audio_player.play()
 	hitbox.disabled = false
 	await get_tree().create_timer(0.1).timeout
 	hitbox.disabled = true

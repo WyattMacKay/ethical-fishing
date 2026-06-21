@@ -3,15 +3,17 @@
 [ext_resource type="Script" uid="uid://crfru0m1l3bn3" path="res://scenes/fish/fish.gd" id="1_tvnxe"]
 [ext_resource type="Texture2D" uid="uid://c7f8u4pras1eo" path="res://scenes/fish/dead_eye.png" id="3_0vs6l"]
 [ext_resource type="PackedScene" uid="uid://bmfb0a6kif6i" path="res://scenes/hookline/Hookline.tscn" id="3_27m5i"]
+[ext_resource type="AudioStream" uid="uid://lfvbww4qeaaq" path="res://scenes/items/rock/crunch.wav" id="4_risfn"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u0utl"]
 radius = 152.01315
 
-[node name="Salmon" type="Node2D" unique_id=553638740 node_paths=PackedStringArray("fish_sprite", "eye_sprite", "dead_eye_sprite")]
+[node name="Salmon" type="Node2D" unique_id=553638740 node_paths=PackedStringArray("audio_player", "fish_sprite", "eye_sprite", "dead_eye_sprite")]
 scale = Vector2(0.39927343, 0.39927343)
 script = ExtResource("1_tvnxe")
 species = "Atlantic Salmon"
 type = 1
+audio_player = NodePath("AudioStreamPlayer2D")
 fish_sprite = NodePath("Sprite2D")
 eye_sprite = NodePath("Eye")
 dead_eye_sprite = NodePath("DeadEye")
@@ -46,6 +48,9 @@ scale = Vector2(0.99999994, 0.99999994)
 [node name="DeadEye" type="Sprite2D" parent="." unique_id=1353994048]
 visible = false
 texture = ExtResource("3_0vs6l")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=605818033]
+stream = ExtResource("4_risfn")
 
 [connection signal="area_entered" from="HittableArea" to="." method="_on_hittable_area_area_entered"]
 [connection signal="area_shape_exited" from="HookArea" to="." method="_on_hook_area_area_shape_exited"]

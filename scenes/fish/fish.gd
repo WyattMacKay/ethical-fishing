@@ -9,6 +9,7 @@ enum FishType {
 }
 @export var species : String = "Unspecified"
 @export var type : FishType = FishType.INVASIVE
+@export var audio_player : AudioStreamPlayer2D
 @export_group("Sprites")
 @export var fish_sprite : Sprite2D
 @export var eye_sprite : Sprite2D
@@ -59,6 +60,7 @@ func _on_hittable_area_area_entered(_area: Area2D) -> void:
 		is_dead = true
 		eye_sprite.hide()
 		dead_eye_sprite.show()
+		audio_player.play()
 		died.emit()
 
 func _on_hook_area_area_shape_exited(_area_rid: RID, area: Area2D, _area_shape_index: int, _local_shape_index: int) -> void:
