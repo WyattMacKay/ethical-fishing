@@ -7,6 +7,7 @@ extends Node2D
 @export var header_label : Label
 @export var fish_sprite : Sprite2D
 @export var label_settings : LabelSettings
+@export var audio_player : AudioStreamPlayer2D
 @export_group("Keep & Release Buttons")
 @export var keep_button : TextureButton
 @export var release_button : TextureButton
@@ -47,12 +48,13 @@ func set_keepable() -> void:
 
 func next_page() -> void:
 	load_page(current_page_index + 1)
+	audio_player.play()
 	
 func previous_page() -> void:
 	load_page(current_page_index - 1)
+	audio_player.play()
 
 func load_page(index : int):
-	#TODO play page flip audio!
 	index = index % pages.size()
 	var page := pages[index]
 	header_label.text = page.title

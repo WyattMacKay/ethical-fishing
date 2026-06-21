@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dswvjrbdh7yv0" path="res://scenes/fish/chain_pickerel/chain-pickerel.png" id="6_frmeb"]
 [ext_resource type="Texture2D" uid="uid://b7rhyb4ppg6v" path="res://assets/icons/arrow_right.svg" id="7_d3cng"]
 [ext_resource type="Texture2D" uid="uid://b3uvc4niho81l" path="res://assets/icons/arrow_left.svg" id="8_3af3q"]
+[ext_resource type="AudioStream" uid="uid://bd6pdrxp52fxq" path="res://scenes/notebook/page_flip.wav" id="11_w2d7y"]
 
 [sub_resource type="Resource" id="Resource_w2d7y"]
 script = ExtResource("3_g6sg3")
@@ -49,7 +50,7 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km0ba"]
 
-[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("fish_notes_container", "other_notes_container", "conservation_label", "header_label", "fish_sprite")]
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("fish_notes_container", "other_notes_container", "conservation_label", "header_label", "fish_sprite", "audio_player")]
 script = ExtResource("1_q1l67")
 fish_notes_container = NodePath("Panel/FishNotesContainer")
 other_notes_container = NodePath("Panel/OtherNotesContainer")
@@ -57,6 +58,7 @@ conservation_label = NodePath("ConservtionStatus")
 header_label = NodePath("CenterContainer/Title")
 fish_sprite = NodePath("FishSprite")
 label_settings = ExtResource("3_km0ba")
+audio_player = NodePath("AudioStreamPlayer2D")
 pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_w2d7y"), SubResource("Resource_d3cng"), SubResource("Resource_3af3q"), SubResource("Resource_frmeb")])
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
@@ -166,6 +168,9 @@ offset_right = 244.0
 offset_bottom = -296.0
 text = "E"
 label_settings = ExtResource("3_km0ba")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2079485014]
+stream = ExtResource("11_w2d7y")
 
 [connection signal="pressed" from="Right Button" to="." method="_on_right_button_pressed"]
 [connection signal="pressed" from="Left Button" to="." method="_on_left_button_pressed"]
