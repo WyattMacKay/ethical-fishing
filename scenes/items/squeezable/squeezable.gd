@@ -3,6 +3,7 @@ class_name Squeezable2D
 extends Draggable2D
 
 @export var use_speed := 0.2
+@export var audio_player : AudioStreamPlayer2D
 @export_group("Handles")
 @export var left : Sprite2D
 @export var right : Sprite2D
@@ -22,6 +23,8 @@ func use() -> void:
 	tween.tween_property(left, "rotation_degrees", 0, use_speed).set_trans(Tween.TRANS_SINE)
 	tween.tween_property(right, "rotation_degrees", 0, use_speed).set_trans(Tween.TRANS_SINE)
 	tween.finished.connect(fully_squeezed)
+	audio_player.play()
+	tween.finished.connect(audio_player.stop)
 
 func _on_unused() -> void:
 	unsqueeze()
