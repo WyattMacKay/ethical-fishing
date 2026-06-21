@@ -11,10 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://bym3poy3akvw0" path="res://scenes/notebook/notebook.tscn" id="9_b1x3f"]
 [ext_resource type="PackedScene" uid="uid://dj647t6r04uj2" path="res://scenes/items/phone/phone.tscn" id="10_hxu8e"]
 [ext_resource type="PackedScene" uid="uid://cjlwfk2yrx3t2" path="res://scenes/stats_menu/stats_menu.tscn" id="11_ouso4"]
-[ext_resource type="Texture2D" uid="uid://ch8dotwgfvtyn" path="res://assets/arrow.png" id="12_blune"]
-[ext_resource type="Script" uid="uid://cq52wrhitncxx" path="res://scenes/main/tutorial.gd" id="12_raeie"]
-[ext_resource type="Texture2D" uid="uid://dxkp6qihfy8qa" path="res://assets/icons/left-click.svg" id="12_th5th"]
-[ext_resource type="Texture2D" uid="uid://pbcvmhbkxk3n" path="res://assets/icons/right-click.svg" id="14_7smn1"]
 [ext_resource type="Texture2D" uid="uid://bjli87xrlm7mo" path="res://scenes/utilities/buttons/blue_waiting.png" id="17_r4lks"]
 [ext_resource type="Texture2D" uid="uid://cf3pkuieak6ig" path="res://scenes/utilities/buttons/blue_pushed.png" id="18_pg34l"]
 [ext_resource type="Texture2D" uid="uid://c8ea2q4e2jxsm" path="res://scenes/utilities/buttons/blue_hover.png" id="19_m4h2d"]
@@ -31,13 +27,11 @@ font_size = 35
 [sub_resource type="LabelSettings" id="LabelSettings_r4lks"]
 font_size = 35
 
-[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label", "stats_menu", "tutorial", "tutorial_canceller")]
+[node name="Main" type="Node2D" unique_id=118513321 node_paths=PackedStringArray("timer", "timer_label", "stats_menu")]
 script = ExtResource("1_a8run")
 timer = NodePath("Timer")
 timer_label = NodePath("TimerLabel")
 stats_menu = NodePath("StatsMenu")
-tutorial = NodePath("Tutorial")
-tutorial_canceller = NodePath("ItemsSlider/MeasuringTape")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=839156719]
 layer = -1
@@ -122,25 +116,6 @@ offset_left = 297.0
 offset_top = 143.0
 offset_right = 297.0
 offset_bottom = 143.0
-
-[node name="Tutorial" type="Node2D" parent="." unique_id=653731255]
-script = ExtResource("12_raeie")
-
-[node name="LeftClick" type="Sprite2D" parent="Tutorial" unique_id=1642639716]
-position = Vector2(676, 195)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("12_th5th")
-
-[node name="Sprite2D" type="Sprite2D" parent="Tutorial" unique_id=1234798344]
-position = Vector2(387.99997, 315)
-rotation = 2.623816
-scale = Vector2(1.1929154, 0.9146416)
-texture = ExtResource("12_blune")
-
-[node name="RightClick" type="Sprite2D" parent="Tutorial" unique_id=317846477]
-position = Vector2(121, 393)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("14_7smn1")
 
 [node name="Node" type="Node" parent="." unique_id=931768205]
 

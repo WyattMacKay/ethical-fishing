@@ -4,8 +4,6 @@ extends Node2D
 @export var timer : Timer
 @export var timer_label : Label
 @export var stats_menu : StatsMenu
-@export var tutorial : Node2D
-@export var tutorial_canceller : Draggable2D
 
 func _ready() -> void:
 	timer.timeout.connect(_on_timer_timeout)
@@ -13,11 +11,6 @@ func _ready() -> void:
 	Global.set_stats_menu(stats_menu)
 	Global.fish_queue.clear()
 	Global.initialize_fish_list()
-	tutorial_canceller.released.connect(end_tutorial)
-
-func end_tutorial():
-	if tutorial:
-		tutorial.queue_free()
 
 func _physics_process(_delta: float) -> void:
 	timer_label.text = String("%d" % timer.time_left)
