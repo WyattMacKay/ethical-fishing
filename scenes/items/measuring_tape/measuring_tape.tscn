@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bfo5au5obqj77"]
 
-[ext_resource type="Script" uid="uid://bog6n1o8t6l8f" path="res://scenes/measuring_tape/measuring_tape.gd" id="1_03gnu"]
-[ext_resource type="Texture2D" uid="uid://dvwb0adptalgx" path="res://scenes/measuring_tape/measurer.png" id="2_ka0h4"]
+[ext_resource type="Script" uid="uid://bog6n1o8t6l8f" path="res://scenes/items/measuring_tape/measuring_tape.gd" id="1_03gnu"]
+[ext_resource type="Texture2D" uid="uid://dvwb0adptalgx" path="res://scenes/items/measuring_tape/measurer.png" id="2_ka0h4"]
+[ext_resource type="AudioStream" uid="uid://c5axyfg4ypw8w" path="res://scenes/items/measuring_tape/notch_sound.wav" id="2_tk8f7"]
+[ext_resource type="AudioStream" uid="uid://bws5gon6k4ks3" path="res://scenes/items/measuring_tape/retraction.wav" id="3_djttk"]
 [ext_resource type="FontFile" uid="uid://dwxeqgmrlx634" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-Bold.ttf" id="3_xcpfk"]
-[ext_resource type="Texture2D" uid="uid://c5hyc20wi1kaw" path="res://scenes/measuring_tape/TapeNotch.png" id="4_1lp1b"]
+[ext_resource type="Texture2D" uid="uid://c5hyc20wi1kaw" path="res://scenes/items/measuring_tape/TapeNotch.png" id="4_1lp1b"]
+[ext_resource type="AudioStream" uid="uid://q6fj8mc46byv" path="res://scenes/items/measuring_tape/success_action.wav" id="4_fowps"]
 [ext_resource type="Texture2D" uid="uid://bu1ms66hvf4mi" path="res://scenes/items/rock/Circle.png" id="5_by6xy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1lp1b"]
@@ -60,7 +63,7 @@ scale_min = 0.099999994
 scale_max = 0.19999999
 scale_curve = SubResource("CurveTexture_8vwk6")
 
-[node name="MeasuringTape" type="Node2D" unique_id=307550821 node_paths=PackedStringArray("distance_label", "line", "line_begin", "line_end", "tape_particles", "notch", "notch_particles")]
+[node name="MeasuringTape" type="Node2D" unique_id=307550821 node_paths=PackedStringArray("distance_label", "line", "line_begin", "line_end", "tape_particles", "notch", "notch_particles", "audio_player", "success_player")]
 script = ExtResource("1_03gnu")
 distance_label = NodePath("Measurer/DistLabel")
 line = NodePath("Line2D")
@@ -69,6 +72,10 @@ line_end = NodePath("Notch/Marker2D")
 tape_particles = NodePath("Measurer/GPUParticles2D")
 notch = NodePath("Notch")
 notch_particles = NodePath("Notch/GPUParticles2D")
+audio_player = NodePath("AudioStreamPlayer2D")
+success_player = NodePath("SuccessSound")
+notch_sound = ExtResource("2_tk8f7")
+tape_retract_sound = ExtResource("3_djttk")
 
 [node name="Clickable" type="Area2D" parent="." unique_id=472813349]
 collision_layer = 2
@@ -142,7 +149,12 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_8vwk6")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=786017300]
+
+[node name="SuccessSound" type="AudioStreamPlayer2D" parent="." unique_id=1248899596]
+stream = ExtResource("4_fowps")
+
 [connection signal="released" from="." to="." method="_on_released"]
 [connection signal="unused" from="." to="." method="_on_unused"]
-[connection signal="input_event" from="Clickable" to="." method="_on_click_box_input_event"]
 [connection signal="input_event" from="Clickable" to="." method="_on_clickable_input_event"]
+[connection signal="input_event" from="Clickable" to="." method="_on_click_box_input_event"]

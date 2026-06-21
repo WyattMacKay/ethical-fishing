@@ -11,6 +11,12 @@ extends Draggable2D
 @export var notch : Sprite2D
 @export var notch_particles : GPUParticles2D
 
+@export_group("Audio Nodes")
+@export var audio_player : AudioStreamPlayer2D
+@export var success_player : AudioStreamPlayer2D
+@export var notch_sound : AudioStream
+@export var tape_retract_sound : AudioStream
+
 @onready var notch_modulate := notch.modulate
 @onready var notch_start_transform := notch.transform
 var notch_tween : Tween
@@ -56,6 +62,8 @@ func use() -> void:
 	notch.scale = notch_start_transform.get_scale() * scale
 	notch_particles.emitting = true
 	notch.modulate = Color(0.91, 0.94, 0.999, 1.0)
+	audio_player.stream = notch_sound
+	audio_player.play()
 	using = true
 
 func return_to_rest():
@@ -65,20 +73,24 @@ func return_to_rest():
 	notch.position = notch_pos
 	notch.scale = notch_start_transform.get_scale()
 	notch.modulate = notch_modulate
+	audio_player.stream = tape_retract_sound
+	audio_player.play()
 	Global.measure_finished(get_length())
 	notch_tween = create_tween()
 	notch_tween.set_parallel()
 	notch_tween.set_trans(Tween.TRANS_SINE)
 	notch_tween.tween_property(notch, "transform", notch_start_transform, tween_speed)
 	notch_tween.tween_method(update_text, get_length(), 0, tween_speed)
+	notch_tween.finished.connect(audio_player.stop)
 	using = false
 
 func measure_success():
+	tape_particles.emitting = false
 	tape_particles.emitting = true
+	success_player.play()
 
 func _on_unused() -> void:
 	return_to_rest()
 
 func _on_released() -> void:
 	return_to_rest()
-	#play tape measure sound

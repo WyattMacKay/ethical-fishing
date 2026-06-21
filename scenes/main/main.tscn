@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ve1ux1am77xa" path="res://scenes/utilities/slider/slider.tscn" id="2_ow5a4"]
 [ext_resource type="PackedScene" uid="uid://bsrtyniwgkmyb" path="res://scenes/items/squeezable/pliers/pliers.tscn" id="4_l3cfh"]
 [ext_resource type="Texture2D" uid="uid://dirdmdk2bhg6x" path="res://assets/background.png" id="5_6q06x"]
-[ext_resource type="PackedScene" uid="uid://bfo5au5obqj77" path="res://scenes/measuring_tape/measuring_tape.tscn" id="8_yyfjg"]
+[ext_resource type="PackedScene" uid="uid://bfo5au5obqj77" path="res://scenes/items/measuring_tape/measuring_tape.tscn" id="8_yyfjg"]
 [ext_resource type="PackedScene" uid="uid://bym3poy3akvw0" path="res://scenes/notebook/notebook.tscn" id="9_b1x3f"]
 [ext_resource type="PackedScene" uid="uid://dj647t6r04uj2" path="res://scenes/items/phone/phone.tscn" id="10_hxu8e"]
 [ext_resource type="PackedScene" uid="uid://cjlwfk2yrx3t2" path="res://scenes/stats_menu/stats_menu.tscn" id="11_ouso4"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvwb0adptalgx"
-path="res://.godot/imported/measurer.png-5bd80846eadd84f0da9b902980122b5e.ctex"
+uid="uid://c5hyc20wi1kaw"
+path="res://.godot/imported/TapeNotch.png-31ff927fd5bd0060abd5d7fd3b3b9cb7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/measuring_tape/measurer.png"
-dest_files=["res://.godot/imported/measurer.png-5bd80846eadd84f0da9b902980122b5e.ctex"]
+source_file="res://scenes/items/measuring_tape/TapeNotch.png"
+dest_files=["res://.godot/imported/TapeNotch.png-31ff927fd5bd0060abd5d7fd3b3b9cb7.ctex"]
 
 [params]
 
