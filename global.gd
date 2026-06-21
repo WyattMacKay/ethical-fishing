@@ -26,20 +26,20 @@ var stats_menu : StatsMenu
 var stats : FishStats
 var fish_queue : Array[Fish2D]
 
-
 signal fish_finished(Fish2D, FishAction)
 signal fish_changed(Fish2D)
 signal measured(float)
 
 func initialize_fish_list() -> void:
 	var salmon = fish_res[0]
-	var _pickerel = fish_res[1]
+	var pickerel = fish_res[1]
 	var bass = fish_res[2]
 	fish_queue.push_back(make_fish(bass, 55))
 	fish_queue.push_back(make_fish(bass, 70))
 	var dead_salmon := make_fish(salmon, 70)
 	dead_salmon.is_dead = true
 	fish_queue.push_back(dead_salmon)
+	fish_queue.push_back(make_fish(pickerel, 22))
 
 func make_fish(res : Resource, size_mod : float) -> Fish2D:
 	var fish : Fish2D = res.instantiate()
