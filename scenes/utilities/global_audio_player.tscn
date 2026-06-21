@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cutwb7w8gsnkw"]
+
+[ext_resource type="AudioStream" uid="uid://bosf0ecxyr04d" path="res://assets/misc_audio/Vibing Over Venus.mp3" id="1_b5bj6"]
+
+[node name="GlobalAudioPlayer" type="AudioStreamPlayer" unique_id=1548691072]
+stream = ExtResource("1_b5bj6")
+volume_db = -8.189
+autoplay = true
