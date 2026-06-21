@@ -137,9 +137,7 @@ func day_complete() -> void:
 	update_stats()
 
 func update_stats():
-	stats_menu.set_stats(
-		stats.fish_processed, "%0.1fcm" % stats.longest_salmon, stats.infractions)
-
+	stats_menu.set_stats(stats)
 
 func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("open_notebook"):

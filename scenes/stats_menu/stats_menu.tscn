@@ -19,12 +19,13 @@ font_color = Color(0.63529414, 0.7411765, 1, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_m7o2x"]
 font_size = 100
 
-[node name="StatsMenu" type="Control" unique_id=1886253053 node_paths=PackedStringArray("stats_container")]
+[node name="StatsMenu" type="Control" unique_id=1886253053 node_paths=PackedStringArray("stats_container", "all_time_container")]
 z_index = 2
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_mpw2y")
 stats_container = NodePath("HBoxContainer2/Stats")
+all_time_container = NodePath("HBoxContainer2/BestStats")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=583568611]
 layout_mode = 0
@@ -74,10 +75,12 @@ theme_override_constants/separation = 114
 layout_mode = 2
 theme_override_constants/separation = 165
 
-[node name="Label2" type="Label" parent="HBoxContainer2/Stats" unique_id=621992483]
+[node name="Label2" type="RichTextLabel" parent="HBoxContainer2/Stats" unique_id=132865600]
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
 text = "Fish handled: "
-label_settings = ExtResource("3_dr1de")
+fit_content = true
 
 [node name="Label3" type="Label" parent="HBoxContainer2/Stats" unique_id=1744948161]
 layout_mode = 2
