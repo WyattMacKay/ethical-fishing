@@ -31,7 +31,7 @@ signal fish_finished(Fish2D, FishAction)
 signal fish_changed(Fish2D)
 signal measured(float)
 
-func _ready() -> void:
+func initialize_fish_list() -> void:
 	var salmon = fish_res[0]
 	var _pickerel = fish_res[1]
 	var bass = fish_res[2]
@@ -78,11 +78,10 @@ func spawn_fish() -> void:
 	fish_slider.add_child(fish)
 	fish.position = fish_position
 	fish.z_index = -1
-	var sibling = get_parent().get_child(1)	# This is volatile as fuck Im an idiot bro
-	if sibling == self:
-		sibling = get_parent().get_child(0)
-	sibling.add_child(fish_slider)
-	call_deferred("set_zoom", fish)
+	var sibling = get_parent().find_child("Main", true, false)
+	if sibling:
+		sibling.add_child(fish_slider)
+		call_deferred("set_zoom", fish)
 
 func set_up_phone(fish : Fish2D):
 	const DEPT_NAT_RESOURCES_PHONE = 5064533826

@@ -1,3 +1,4 @@
+class_name HandlingScene
 extends Node2D
 
 @export var timer : Timer
@@ -10,6 +11,8 @@ func _ready() -> void:
 	timer.timeout.connect(_on_timer_timeout)
 	stats_menu.visible = false
 	Global.set_stats_menu(stats_menu)
+	Global.fish_queue.clear()
+	Global.initialize_fish_list()
 	tutorial_canceller.released.connect(end_tutorial)
 
 func end_tutorial():
