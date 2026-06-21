@@ -80,7 +80,7 @@ position = Vector2(880.00006, 108)
 scale = Vector2(0.4054026, 0.4054026)
 
 [node name="Pliers" parent="ItemsSlider" unique_id=1934009652 instance=ExtResource("4_l3cfh")]
-position = Vector2(686, 137.00006)
+position = Vector2(687, 101)
 scale = Vector2(0.3265679, 0.3265679)
 use_speed = 0.25
 

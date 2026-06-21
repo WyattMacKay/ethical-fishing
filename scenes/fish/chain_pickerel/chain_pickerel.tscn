@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://bkdxrdyv2roap" path="res://scenes/fish/fish.tscn" id="1_bfhs5"]
 [ext_resource type="Texture2D" uid="uid://dswvjrbdh7yv0" path="res://scenes/fish/chain_pickerel/chain-pickerel.png" id="2_nbtrm"]
+[ext_resource type="Texture2D" uid="uid://bm0mkqwjsonvn" path="res://scenes/fish/chain_pickerel/chain-pickerel-eye.png" id="3_pbw4y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pbw4y"]
+radius = 120.9
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pbw4y"]
+load_path = "res://.godot/imported/dead_eye.png-50e49120fa2d86011c27e1f1f34168f3.ctex"
 
 [node name="ChainPickerel" unique_id=553638740 instance=ExtResource("1_bfhs5")]
 scale = Vector2(0.7, 0.7)
@@ -14,9 +21,12 @@ size_modifier = 0.03
 [node name="HittableArea" parent="." index="0" unique_id=2023097581]
 position = Vector2(502.06042, -61)
 
+[node name="CollisionShape2D" parent="HittableArea" index="0" unique_id=264433760]
+position = Vector2(-842.0604, 63)
+
 [node name="Sprite2D" parent="." index="1" unique_id=1991643904]
-position = Vector2(-4.5, -1.5)
-scale = Vector2(1.4544016, 1.4544016)
+position = Vector2(-2.8571434, -2.857143)
+scale = Vector2(0.5515353, 0.5515353)
 texture = ExtResource("2_nbtrm")
 
 [node name="Hookline" parent="." index="2" unique_id=847189055]
@@ -24,3 +34,14 @@ position = Vector2(-496.42212, 13.356648)
 
 [node name="CollisionShape2D" parent="HookArea" parent_id_path=PackedInt32Array(1644610663) index="0" unique_id=1812290797]
 position = Vector2(-430, 21.428574)
+shape = SubResource("CircleShape2D_pbw4y")
+
+[node name="Eye" parent="." index="4" unique_id=991120033]
+position = Vector2(-360, 0)
+scale = Vector2(0.5515353, 0.5515353)
+texture = ExtResource("3_pbw4y")
+
+[node name="DeadEye" parent="." index="5" unique_id=1353994048]
+position = Vector2(-361.4286, 0)
+scale = Vector2(0.5515353, 0.5515353)
+texture = SubResource("CompressedTexture2D_pbw4y")
