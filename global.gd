@@ -100,6 +100,8 @@ func measure_finished(length : float) -> void:
 	var diff = abs(length - current_fish.get_length())
 	if(diff < (current_fish.get_length() * 0.05)):
 		measured.emit(length)
+		if current_fish.name == "Salmon":
+			stats.longest_salmon = max(current_fish.get_length(), stats.longest_salmon)
 
 func fish_died() -> void:
 	set_up_phone(current_fish)
@@ -112,12 +114,10 @@ func set_zoom(fish : Fish2D) -> void:
 	tween.tween_property(background, "scale", Vector2(scale_mod, scale_mod), 1.0)
 
 func fish_kept() -> void:
-	stats.fish_kept += 1
 	fish_done(Direction.LEFT)
 	fish_finished.emit(current_fish, FishAction.Keep)
 
 func fish_released() -> void:
-	stats.fish_released += 1
 	fish_finished.emit(current_fish, FishAction.Release)
 	fish_done(Direction.RIGHT)
 
@@ -137,5 +137,11 @@ func day_complete() -> void:
 	update_stats()
 
 func update_stats():
-	stats_menu.set_stats(stats.fish_processed, 
-		stats.fish_kept, stats.fish_released, stats.infractions)
+	stats_menu.set_stats(
+		stats.fish_processed, "%0.1fcm" % stats.longest_salmon, stats.infractions)
+
+
+func _unhandled_input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("open_notebook"):
+		update_stats()
+		stats_menu.visible = true

@@ -4,11 +4,17 @@
 [ext_resource type="Script" uid="uid://8vvqcdhclkis" path="res://scenes/stats_menu/stats_menu.gd" id="1_mpw2y"]
 [ext_resource type="PackedScene" uid="uid://bcyx2nssmc6if" path="res://scenes/utilities/buttons/tween_button.tscn" id="2_mpw2y"]
 [ext_resource type="LabelSettings" uid="uid://8u40fdmn1ggf" path="res://scenes/stats_menu/stats_font.tres" id="3_dr1de"]
+[ext_resource type="FontFile" uid="uid://dwxeqgmrlx634" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-Bold.ttf" id="3_m7o2x"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dr1de"]
 font_size = 50
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2qks4"]
+font = ExtResource("3_m7o2x")
+font_size = 26
+font_color = Color(0.63529414, 0.7411765, 1, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_m7o2x"]
 font_size = 100
@@ -18,7 +24,7 @@ z_index = 2
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_mpw2y")
-stats_container = NodePath("Stats")
+stats_container = NodePath("HBoxContainer2/Stats")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=583568611]
 layout_mode = 0
@@ -27,40 +33,80 @@ offset_bottom = 563.0
 scale = Vector2(0.7, 0.7)
 texture = ExtResource("1_0w8ir")
 
-[node name="Label" type="Label" parent="." unique_id=1108357995]
+[node name="Title" type="Label" parent="." unique_id=1108357995]
 layout_mode = 0
-offset_left = 21.0
-offset_top = 34.0
-offset_right = 411.0
-offset_bottom = 98.0
+offset_left = 124.0
+offset_top = 33.0
+offset_right = 514.0
+offset_bottom = 97.0
 text = "DAY COMPLETE!"
 label_settings = SubResource("LabelSettings_dr1de")
 
-[node name="Stats" type="VBoxContainer" parent="." unique_id=750954963]
+[node name="DayStats" type="Label" parent="." unique_id=1244524909]
 layout_mode = 0
-offset_left = 49.0
-offset_top = 125.0
-offset_right = 265.0
-offset_bottom = 261.0
+offset_left = 377.0
+offset_top = 106.0
+offset_right = 580.0
+offset_bottom = 151.0
+text = "All-Time Best"
+label_settings = SubResource("LabelSettings_2qks4")
 
-[node name="Label2" type="Label" parent="Stats" unique_id=621992483]
+[node name="AllTime" type="Label" parent="." unique_id=1717462152]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 106.0
+offset_right = 241.0
+offset_bottom = 140.0
+text = "Your Stats"
+label_settings = SubResource("LabelSettings_2qks4")
+horizontal_alignment = 1
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=1902486585]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 147.0
+offset_right = 2364.0
+offset_bottom = 968.0
+scale = Vector2(0.20590502, 0.20590502)
+theme_override_constants/separation = 114
+
+[node name="Stats" type="VBoxContainer" parent="HBoxContainer2" unique_id=750954963]
+layout_mode = 2
+theme_override_constants/separation = 165
+
+[node name="Label2" type="Label" parent="HBoxContainer2/Stats" unique_id=621992483]
 layout_mode = 2
 text = "Fish handled: "
 label_settings = ExtResource("3_dr1de")
 
-[node name="Label3" type="Label" parent="Stats" unique_id=1744948161]
+[node name="Label3" type="Label" parent="HBoxContainer2/Stats" unique_id=1744948161]
 layout_mode = 2
-text = "Fish kept: "
+text = "Longest salmon: "
 label_settings = ExtResource("3_dr1de")
 
-[node name="Label4" type="Label" parent="Stats" unique_id=32808962]
+[node name="Label5" type="Label" parent="HBoxContainer2/Stats" unique_id=1468197386]
 layout_mode = 2
-text = "Fish released: "
+text = "Infractions: "
 label_settings = ExtResource("3_dr1de")
 
-[node name="Label5" type="Label" parent="Stats" unique_id=1468197386]
+[node name="BestStats" type="VBoxContainer" parent="HBoxContainer2" unique_id=1324370345]
 layout_mode = 2
-text = "Mistakes made: "
+theme_override_constants/separation = 165
+
+[node name="Label2" type="Label" parent="HBoxContainer2/BestStats" unique_id=371144941]
+layout_mode = 2
+theme_override_constants/line_spacing = 0
+text = "Fish handled: "
+label_settings = ExtResource("3_dr1de")
+
+[node name="Label3" type="Label" parent="HBoxContainer2/BestStats" unique_id=101855486]
+layout_mode = 2
+text = "Longest salmon: "
+label_settings = ExtResource("3_dr1de")
+
+[node name="Label5" type="Label" parent="HBoxContainer2/BestStats" unique_id=102648679]
+layout_mode = 2
+text = "Infractions: "
 label_settings = ExtResource("3_dr1de")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=333798640]
@@ -70,7 +116,7 @@ offset_top = 314.0
 offset_right = 1553.0
 offset_bottom = 604.0
 scale = Vector2(0.20590502, 0.20590502)
-theme_override_constants/separation = 399
+theme_override_constants/separation = 1400
 
 [node name="Retry" parent="HBoxContainer" unique_id=1642068495 instance=ExtResource("2_mpw2y")]
 layout_mode = 2
@@ -99,5 +145,5 @@ text = "MENU"
 label_settings = SubResource("LabelSettings_m7o2x")
 
 [connection signal="pressed" from="HBoxContainer/Retry" to="." method="_on_retry_pressed"]
-[connection signal="pressed" from="HBoxContainer/Menu" to="." method="_on_menu_pressed"]
 [connection signal="pressed" from="HBoxContainer/Menu" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="HBoxContainer/Menu" to="." method="_on_menu_pressed"]
