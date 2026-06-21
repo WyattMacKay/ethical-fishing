@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dearsdgiaxhgx" path="res://scenes/main/main.gd" id="1_a8run"]
 [ext_resource type="Script" uid="uid://clawitbscwvho" path="res://scenes/main/global_background.gd" id="1_b1x3f"]
-[ext_resource type="Script" uid="uid://b4j3fe1b7nkmx" path="res://scenes/utilities/slider/slider.gd" id="1_hujxm"]
 [ext_resource type="PackedScene" uid="uid://cb2v1yvu6mwc1" path="res://scenes/items/rock/rock.tscn" id="1_iuonh"]
 [ext_resource type="PackedScene" uid="uid://ck2v5142np4ve" path="res://scenes/fish/salmon/salmon.tscn" id="2_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://ve1ux1am77xa" path="res://scenes/utilities/slider/slider.tscn" id="2_ow5a4"]
@@ -53,17 +52,9 @@ offset_bottom = 901.0
 pivot_offset = Vector2(950, 503)
 color = Color(0.79607844, 0.7411765, 0.5764706, 1)
 
-[node name="Slider" type="Control" parent="Background" unique_id=99740640]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1140.0
-offset_bottom = 400.0
-mouse_filter = 2
-script = ExtResource("1_hujxm")
-speed = 2.0
+[node name="Slider2" parent="Background" unique_id=2139514253 instance=ExtResource("2_ow5a4")]
 
-[node name="LayeredImage" type="TextureRect" parent="Background/Slider" unique_id=790530684]
-layout_mode = 0
+[node name="LayeredImage" type="TextureRect" parent="Background/Slider2" unique_id=790530684]
 offset_right = 71.111115
 offset_bottom = 40.0
 scale = Vector2(16.211046, 16.211046)
@@ -81,7 +72,7 @@ scale = Vector2(0.6727622, 0.6727622)
 keep_button = NodePath("../Node/Keep")
 release_button = NodePath("../Node/Release")
 
-[node name="ItemsSlider" parent="." unique_id=2139514253 instance=ExtResource("2_ow5a4")]
+[node name="ItemsSlider" parent="." unique_id=1354442858 instance=ExtResource("2_ow5a4")]
 enter_direction = 2
 
 [node name="MeasuringTape" parent="ItemsSlider" unique_id=307550821 instance=ExtResource("8_yyfjg")]
@@ -101,14 +92,14 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(278, 101)
 scale = Vector2(0.35202697, 0.35202697)
 
-[node name="FishSlider" type="Node" parent="." unique_id=685616355]
-script = ExtResource("1_hujxm")
+[node name="Slider" parent="." unique_id=1964421583 instance=ExtResource("2_ow5a4")]
 enter_direction = 1
 enter_trans = 3
 exit_direction = 1
-exit_ease = 1
+exit_trans = 3
+exit_ease = 0
 
-[node name="Salmon" parent="FishSlider" unique_id=553638740 instance=ExtResource("2_k2fmo")]
+[node name="Salmon" parent="Slider" unique_id=553638740 instance=ExtResource("2_k2fmo")]
 z_index = -1
 position = Vector2(483, 470)
 maximum_size = nan

@@ -67,7 +67,8 @@ func get_random_fish() -> Fish2D:
 	return fish
 
 func spawn_fish() -> void:
-	var fish_slider := ObjectSlider.new()
+	var slider_res := load("res://scenes/utilities/slider/slider.tscn")
+	var fish_slider = slider_res.instantiate()
 	fish_slider.speed = 1.0
 	fish_slider.enter_direction = Direction.DOWN
 	fish_slider.exit_ease = Tween.EASE_OUT

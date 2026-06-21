@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://dsp57ryyx4ytw" path="res://scenes/error_handler/error_handler.gd" id="1_m5j5o"]
 [ext_resource type="Script" uid="uid://bhbhn73iuhpav" path="res://scenes/error_handler/error_printer.gd" id="2_mgo68"]
 [ext_resource type="LabelSettings" uid="uid://d4mw52gyqspqn" path="res://scenes/error_handler/ErrorLabel.tres" id="3_0mcvc"]
+[ext_resource type="AudioStream" uid="uid://ctb1jg86mg1oj" path="res://scenes/items/phone/item_fail.wav" id="4_tuuxf"]
 
-[node name="ErrorHandler" type="Node2D" unique_id=1003502599 node_paths=PackedStringArray("printer")]
+[node name="ErrorHandler" type="Node2D" unique_id=1003502599 node_paths=PackedStringArray("printer", "audio_player")]
 script = ExtResource("1_m5j5o")
 printer = NodePath("ErrorPrinter")
+audio_player = NodePath("AudioStreamPlayer2D")
 
 [node name="ErrorPrinter" type="Node2D" parent="." unique_id=5230644 node_paths=PackedStringArray("timer")]
 script = ExtResource("2_mgo68")
@@ -15,3 +17,7 @@ timer = NodePath("Timer")
 
 [node name="Timer" type="Timer" parent="ErrorPrinter" unique_id=685903672]
 one_shot = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=527789373]
+stream = ExtResource("4_tuuxf")
+pitch_scale = 1.3

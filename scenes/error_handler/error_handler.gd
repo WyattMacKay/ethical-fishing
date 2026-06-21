@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var printer : Printer
+@export var audio_player : AudioStreamPlayer2D
 var called := false
 
 func _ready() -> void:
@@ -11,6 +12,7 @@ func _ready() -> void:
 func add_infraction(message : String):
 	Global.stats.infractions += 1
 	printer.print_error(message)
+	audio_player.play()
 
 func new_fish(fish : Fish2D):
 	called = false

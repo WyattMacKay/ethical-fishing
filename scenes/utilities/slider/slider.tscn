@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://ve1ux1am77xa"]
 
 [ext_resource type="Script" uid="uid://b4j3fe1b7nkmx" path="res://scenes/utilities/slider/slider.gd" id="1_p7g2y"]
+[ext_resource type="AudioStream" uid="uid://cxvr3ja2tjnwi" path="res://assets/misc_audio/swipe.wav" id="2_qhmec"]
 
-[node name="Slider" type="Node" unique_id=2139514253]
+[node name="Slider" type="Node" unique_id=2139514253 node_paths=PackedStringArray("audio_player")]
 script = ExtResource("1_p7g2y")
+audio_player = NodePath("AudioStreamPlayer2D")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=511685285]
+stream = ExtResource("2_qhmec")

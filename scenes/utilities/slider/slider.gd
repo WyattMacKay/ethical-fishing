@@ -2,6 +2,7 @@ class_name ObjectSlider
 extends Node
 
 @export var speed := 1.0
+@export var audio_player : AudioStreamPlayer2D
 @export_group("Enter Info")
 @export var enter_direction := Global.Direction.UP
 @export var enter_trans := Tween.TRANS_ELASTIC
@@ -24,6 +25,7 @@ func get_property(enter : bool = true) -> String:
 	var dir = enter_direction if enter else exit_direction
 	var prop = "y" if dir == Global.Direction.DOWN or dir == Global.Direction.UP else "x"
 	return "position:" + prop
+
 func get_signed(enter : bool = true) -> int:
 	var dir = enter_direction if enter else exit_direction
 	return 1 if dir == Global.Direction.DOWN or dir == Global.Direction.RIGHT else -1
@@ -55,4 +57,5 @@ func start_tweens(enter : bool = true) -> void:
 			position += 1000 * get_signed(enter)
 		tween.tween_property(child, get_property(enter), position, speed)
 		var timer = get_tree().create_timer(speed/4)
+		timer.timeout.connect(audio_player.play)
 		await timer.timeout
