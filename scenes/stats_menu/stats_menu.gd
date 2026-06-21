@@ -1,7 +1,7 @@
 class_name StatsMenu
 extends Control
 
-const json_path = "res://save_data/all-time-stats.json"
+const json_path = "user://all-time-stats.json"
 
 @export var stats_container : Container
 @export var all_time_container : Container
