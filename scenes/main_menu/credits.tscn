@@ -9,11 +9,6 @@ font_color = Color(0, 0.3529412, 0.627451, 1)
 outline_size = 10
 outline_color = Color(0.09411765, 0.25490198, 0.38039216, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_hfc70"]
-line_spacing = 0.0
-font_size = 25
-font_color = Color(0, 0.3529412, 0.627451, 1)
-
 [sub_resource type="LabelSettings" id="LabelSettings_m3t5o"]
 font_size = 100
 
@@ -46,28 +41,49 @@ text = "CREDITS"
 label_settings = SubResource("LabelSettings_s7qp8")
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1710896245]
+[node name="Label" type="RichTextLabel" parent="." unique_id=1088007156]
 layout_mode = 0
 offset_left = 22.0
 offset_top = 152.0
-offset_right = 1174.0
-offset_bottom = 648.0
-
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1851086923]
-layout_mode = 2
+offset_right = 1130.0
+offset_bottom = 536.0
+theme_override_colors/default_color = Color(0, 0.3529412, 0.627451, 1)
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
 text = "Game Direction & Programming
-• Wyatt MacKay
+[ul]
+Wyatt MacKay
+[/ul]
 
 Art 
-• Placeholder Fish - New York State Conservation Department
-• All else - Wyatt MacKay 
+[ul]
+Fish References - New York State Conservation Department
+Fonts & Icons - Google Fonts
+All else - Wyatt MacKay
+[/ul]
 
 Tutorials
-• Animations - Queble on YouTube
-• Nodes & Inheritence - Karto on YouTube
+[ul]
+Animations - Queble on YouTube
+Nodes & Inheritence - Karto on YouTube
+Rich Text Effects - KiriSoft Games on YouTube
+Saving/Loading Data - Red Indie Games
+[/ul]
+
+Fishing Regulations & Etiquette Information
+[ul]
+Miramichi Salmon Association
+Government of New Brunswick
+[/ul]
+*Note: Creative liberties were taken for the sake of fun.
+
+Conservation Answers
+[ul]
+Lynsay Jay-Keating (Miramichi Salmon Association)
+Mitchell Bateman (Fisheries and Oceans Canada)
+[/ul]
 
 Inspired by the Miramichi Salmon Association Inc."
-label_settings = SubResource("LabelSettings_hfc70")
 
 [node name="Control" type="HBoxContainer" parent="." unique_id=1138176227]
 layout_mode = 1
