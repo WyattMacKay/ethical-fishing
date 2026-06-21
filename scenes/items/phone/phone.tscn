@@ -5,9 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://bcv0wem30hnx8" path="res://scenes/items/phone/call_button_rest.png" id="2_1aovg"]
 [ext_resource type="FontFile" uid="uid://c2u7r6l8uc5wb" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-ExtraBold.ttf" id="2_5v2va"]
 [ext_resource type="Texture2D" uid="uid://25bhs4glbb01" path="res://scenes/items/phone/phone_button_pressed.png" id="2_rlgmi"]
+[ext_resource type="AudioStream" uid="uid://cqp33utark43m" path="res://scenes/items/phone/phone_beep.wav" id="2_yqmiv"]
 [ext_resource type="Texture2D" uid="uid://dvk3vf7m3h8py" path="res://scenes/items/phone/phone_button_rest.png" id="3_aelrt"]
+[ext_resource type="AudioStream" uid="uid://dcxi87u7wyvk7" path="res://scenes/items/phone/phone_chatter.wav" id="3_yqmiv"]
 [ext_resource type="ButtonGroup" uid="uid://cboctdqt1hvqs" path="res://scenes/items/phone/dial_button_group.tres" id="4_prwhf"]
 [ext_resource type="Texture2D" uid="uid://bvkvl5wk122g1" path="res://scenes/items/phone/call_end.png" id="8_r1fny"]
+[ext_resource type="AudioStream" uid="uid://q6fj8mc46byv" path="res://scenes/items/measuring_tape/success_action.wav" id="9_pa38s"]
+[ext_resource type="AudioStream" uid="uid://ctb1jg86mg1oj" path="res://scenes/items/phone/item_fail.wav" id="12_udo02"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ju1lg"]
 size = Vector2(328, 494.895)
@@ -25,11 +29,16 @@ font_color = Color(0.072842635, 0.072842635, 0.072842635, 1)
 shadow_size = 4
 shadow_color = Color(1, 1, 1, 1)
 
-[node name="Phone" type="Node2D" unique_id=696266797 node_paths=PackedStringArray("number_buttons", "call_button", "label")]
+[node name="Phone" type="Node2D" unique_id=696266797 node_paths=PackedStringArray("number_buttons", "call_button", "label", "success_player", "failure_player", "audio_player")]
 script = ExtResource("1_ju1lg")
 number_buttons = [NodePath("Buttons/KP_10"), NodePath("Buttons/GridContainer/KP_1"), NodePath("Buttons/GridContainer/KP_2"), NodePath("Buttons/GridContainer/KP_3"), NodePath("Buttons/GridContainer/KP_4"), NodePath("Buttons/GridContainer/KP_5"), NodePath("Buttons/GridContainer/KP_6"), NodePath("Buttons/GridContainer/KP_7"), NodePath("Buttons/GridContainer/KP_8"), NodePath("Buttons/GridContainer/KP_9")]
 call_button = NodePath("Buttons/Phonecall")
 label = NodePath("Label")
+success_player = NodePath("SuccessSound")
+failure_player = NodePath("FailSound")
+audio_player = NodePath("ButtonAudio")
+button_sound = ExtResource("2_yqmiv")
+talking_sound = ExtResource("3_yqmiv")
 
 [node name="ClickBox" type="Area2D" parent="." unique_id=226622043]
 collision_layer = 2
@@ -256,5 +265,13 @@ pivot_offset = Vector2(210, 50)
 label_settings = SubResource("LabelSettings_aelrt")
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="ButtonAudio" type="AudioStreamPlayer2D" parent="." unique_id=620826428]
+
+[node name="SuccessSound" type="AudioStreamPlayer2D" parent="." unique_id=829839096]
+stream = ExtResource("9_pa38s")
+
+[node name="FailSound" type="AudioStreamPlayer2D" parent="." unique_id=1432351458]
+stream = ExtResource("12_udo02")
 
 [connection signal="input_event" from="ClickBox" to="." method="_on_click_box_input_event"]

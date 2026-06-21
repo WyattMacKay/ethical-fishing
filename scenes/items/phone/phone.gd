@@ -11,6 +11,12 @@ extends Draggable2D
 @export var number_buttons : Array[TextureButton]
 @export var call_button : TextureButton
 @export var label : Label
+@export_group("Nodes/Audio")
+@export var success_player : AudioStreamPlayer2D
+@export var failure_player : AudioStreamPlayer2D
+@export var audio_player : AudioStreamPlayer2D
+@export var button_sound : AudioStream
+@export var talking_sound : AudioStream
 
 signal call_finished
 
@@ -31,6 +37,8 @@ func use() -> void:
 
 func call_number(number_in : int) -> void:
 	call_finished.emit()
+	success_player.play()
+	audio_player.stream = button_sound
 	var remaining_number := str(number_in).reverse().to_int()
 	label.text = ""
 	for i in range(PHONE_NUMBER_DIGITS):
@@ -38,13 +46,18 @@ func call_number(number_in : int) -> void:
 		remaining_number /= 10
 		number_buttons[digit].button_pressed = true
 		label.text += str(digit)
+		audio_player.play()
 		await get_tree().create_timer(type_speed).timeout
 	call_button.button_pressed = true
+	audio_player.stream = talking_sound
+	audio_player.play()
 	await get_tree().create_timer(call_duration).timeout
 	use_success()
 
 func use_success() -> void:
 	label.text = idle_text
+	audio_player.stream = button_sound
+	audio_player.play()
 	call_button.button_pressed = false
 	# TODO emit partacles? Play finished sound. Set to default appearance
 
@@ -54,7 +67,7 @@ func let_go() -> void:
 		fail_tween.kill()
 
 func use_fail() -> void:
-	# TODO Play sound effect
+	failure_player.play()
 	if fail_tween : 
 		fail_tween.kill()
 		rotation_degrees = 0
