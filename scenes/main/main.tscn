@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://bym3poy3akvw0" path="res://scenes/notebook/notebook.tscn" id="9_b1x3f"]
 [ext_resource type="PackedScene" uid="uid://dj647t6r04uj2" path="res://scenes/items/phone/phone.tscn" id="10_hxu8e"]
 [ext_resource type="PackedScene" uid="uid://cjlwfk2yrx3t2" path="res://scenes/stats_menu/stats_menu.tscn" id="11_ouso4"]
-[ext_resource type="Texture2D" uid="uid://ch8dotwgfvtyn" path="res://assets/arrow.png" id="12_blune"]
 [ext_resource type="Script" uid="uid://cq52wrhitncxx" path="res://scenes/main/tutorial.gd" id="12_raeie"]
 [ext_resource type="Texture2D" uid="uid://dxkp6qihfy8qa" path="res://assets/icons/left-click.svg" id="12_th5th"]
 [ext_resource type="Texture2D" uid="uid://pbcvmhbkxk3n" path="res://assets/icons/right-click.svg" id="14_7smn1"]
@@ -118,7 +117,6 @@ maximum_size = nan
 [node name="Timer" type="Timer" parent="." unique_id=504670049]
 wait_time = 120.0
 one_shot = true
-autostart = true
 
 [node name="TimerLabel" type="Label" parent="." unique_id=1716210592]
 offset_left = 824.0
@@ -195,7 +193,7 @@ position = Vector2(14, 608)
 [node name="Tutorial" type="Node" parent="." unique_id=707316747]
 script = ExtResource("12_raeie")
 tween_time = 2.0
-child_modulate = Color(0.78431374, 0.7254902, 0.6156863, 0.6313726)
+child_modulate = Color(0.78431374, 0.7254902, 0.6156863, 0.5372549)
 
 [node name="NormalSalmon" type="Node2D" parent="Tutorial" unique_id=405679332]
 visible = false
@@ -255,34 +253,28 @@ scale = Vector2(1.396055, 1.396055)
 texture = ExtResource("18_ou6is")
 
 [node name="Measurer" type="Sprite2D" parent="Tutorial/KeepableBass" unique_id=1423833906]
-position = Vector2(431, 521)
+position = Vector2(904, 521)
 scale = Vector2(0.39373037, 0.39373037)
 texture = ExtResource("20_pg34l")
 
 [node name="TapeNotch2" type="Sprite2D" parent="Tutorial/KeepableBass/Measurer" unique_id=1282377337]
 modulate = Color(1, 0.94509804, 0.05490196, 1)
 z_index = -1
-position = Vector2(-454.62598, 101.59247)
+position = Vector2(-1069.2734, 101.59259)
 rotation = 1.5707964
-scale = Vector2(0.59509385, 6.385853)
+scale = Vector2(0.595086, 19.058998)
 texture = ExtResource("21_m4h2d")
 
 [node name="TapeNotch" type="Sprite2D" parent="Tutorial/KeepableBass/Measurer/TapeNotch2" unique_id=512350917]
-position = Vector2(-42.678955, 47.329185)
-rotation = -1.5707968
-scale = Vector2(0.13312772, 1.4285715)
+position = Vector2(-42.679443, 48.3728)
+rotation = -1.5707979
+scale = Vector2(0.04460539, 1.4285903)
 texture = ExtResource("21_m4h2d")
 
 [node name="RightClick" type="Sprite2D" parent="Tutorial/KeepableBass/Measurer" unique_id=705748069]
-position = Vector2(-698.44763, 228.58282)
+position = Vector2(-2016.6083, 228.58282)
 scale = Vector2(0.25398093, 0.25398093)
 texture = ExtResource("14_7smn1")
-
-[node name="Arrow" type="Sprite2D" parent="Tutorial/KeepableBass/Measurer" unique_id=301138261]
-modulate = Color(0.21960784, 0.6901961, 0.21960784, 1)
-position = Vector2(132.07007, 149.8488)
-scale = Vector2(3.5354145, 2.0318475)
-texture = ExtResource("12_blune")
 
 [node name="Rock" type="Sprite2D" parent="Tutorial/KeepableBass" unique_id=158208805]
 position = Vector2(213, 452.00003)
@@ -324,30 +316,35 @@ position = Vector2(-53, 0)
 scale = Vector2(-1, 1)
 texture = SubResource("CompressedTexture2D_ou6is")
 
-[node name="Measurer" type="Sprite2D" parent="Tutorial/ReleasableBass" unique_id=1891939399]
-position = Vector2(431, 521)
-scale = Vector2(0.39373037, 0.39373037)
-texture = ExtResource("20_pg34l")
-
-[node name="TapeNotch2" type="Sprite2D" parent="Tutorial/ReleasableBass/Measurer" unique_id=252544920]
-modulate = Color(1, 0.94509804, 0.05490196, 1)
-z_index = -1
-position = Vector2(-454.62598, 101.59247)
-rotation = 1.5707964
-scale = Vector2(0.59509385, 6.385853)
-texture = ExtResource("21_m4h2d")
-
-[node name="TapeNotch" type="Sprite2D" parent="Tutorial/ReleasableBass/Measurer/TapeNotch2" unique_id=688222212]
-position = Vector2(-42.678955, 47.329185)
-rotation = -1.5707968
-scale = Vector2(0.13312772, 1.4285715)
-texture = ExtResource("21_m4h2d")
-
 [node name="ArrowRight" type="Sprite2D" parent="Tutorial/ReleasableBass" unique_id=1385245616]
 position = Vector2(98, 329)
 rotation = 4.712389
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("18_ou6is")
+
+[node name="Measurer" type="Sprite2D" parent="Tutorial/ReleasableBass" unique_id=452164066]
+position = Vector2(904, 521)
+scale = Vector2(0.39373037, 0.39373037)
+texture = ExtResource("20_pg34l")
+
+[node name="TapeNotch2" type="Sprite2D" parent="Tutorial/ReleasableBass/Measurer" unique_id=323959813]
+modulate = Color(1, 0.94509804, 0.05490196, 1)
+z_index = -1
+position = Vector2(-1069.2734, 101.59259)
+rotation = 1.5707964
+scale = Vector2(0.595086, 19.058998)
+texture = ExtResource("21_m4h2d")
+
+[node name="TapeNotch" type="Sprite2D" parent="Tutorial/ReleasableBass/Measurer/TapeNotch2" unique_id=1097837919]
+position = Vector2(-42.679443, 48.3728)
+rotation = -1.5707979
+scale = Vector2(0.04460539, 1.4285903)
+texture = ExtResource("21_m4h2d")
+
+[node name="RightClick" type="Sprite2D" parent="Tutorial/ReleasableBass/Measurer" unique_id=1767198983]
+position = Vector2(-2016.6083, 228.58282)
+scale = Vector2(0.25398093, 0.25398093)
+texture = ExtResource("14_7smn1")
 
 [node name="DeadSalmon" type="Node2D" parent="Tutorial" unique_id=2005877026]
 visible = false
@@ -381,10 +378,9 @@ scale = Vector2(1.396055, 1.396055)
 texture = ExtResource("18_ou6is")
 
 [node name="Chain Pickerel" type="Node2D" parent="Tutorial" unique_id=1375841259]
-visible = false
 
 [node name="Pliers" type="Sprite2D" parent="Tutorial/Chain Pickerel" unique_id=2018699143]
-position = Vector2(46, 443)
+position = Vector2(60.000015, 443)
 rotation = 2.0943952
 scale = Vector2(0.34884572, 0.34884572)
 texture = SubResource("CompressedTexture2D_nvumn")
@@ -401,7 +397,7 @@ scale = Vector2(1.396055, 1.396055)
 texture = ExtResource("18_ou6is")
 
 [node name="Rock" type="Sprite2D" parent="Tutorial/Chain Pickerel" unique_id=1772183457]
-position = Vector2(213, 452.00003)
+position = Vector2(250.00002, 452.00003)
 scale = Vector2(0.44188336, 0.44188336)
 texture = ExtResource("22_m4h2d")
 
@@ -415,11 +411,6 @@ rotation = -1.5707964
 scale = Vector2(3.281321, 3.281321)
 texture = ExtResource("23_p8abn")
 
-[node name="RightClick" type="Sprite2D" parent="Tutorial/Chain Pickerel/Rock" unique_id=297827445]
-position = Vector2(165.202, -124.467224)
-scale = Vector2(0.22630408, 0.22630408)
-texture = ExtResource("14_7smn1")
-
 [node name="ArrowRight" type="Sprite2D" parent="Tutorial/Chain Pickerel" unique_id=331735952]
 position = Vector2(98, 51)
 rotation = 1.5707964
@@ -432,3 +423,4 @@ scale = Vector2(0.1, 0.1)
 texture = ExtResource("14_7smn1")
 
 [connection signal="call_finished" from="ItemsSlider/Phone" to="ErrorHandler" method="_on_phone_call_finished"]
+[connection signal="tutorial_finished" from="Tutorial" to="." method="_on_tutorial_tutorial_finished"]

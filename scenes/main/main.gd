@@ -8,6 +8,7 @@ extends Node2D
 func _ready() -> void:
 	timer.timeout.connect(_on_timer_timeout)
 	stats_menu.visible = false
+	timer_label.visible = false
 	Global.set_stats_menu(stats_menu)
 	Global.fish_queue.clear()
 	Global.initialize_fish_list()
@@ -22,3 +23,7 @@ func _on_timer_timeout() -> void:
 func _unhandled_key_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("escape"):
 		get_tree().change_scene_to_file("res://scenes/main_menu/menu.tscn")
+
+func _on_tutorial_tutorial_finished() -> void:
+	timer_label.visible = true
+	timer.start()

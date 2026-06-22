@@ -3,6 +3,8 @@ extends Node
 @export var tween_time := 1.0
 @export var child_modulate : Color
 var index := -1
+var finished := false
+signal tutorial_finished
 
 func _ready() -> void:
 	for child : CanvasItem in get_children():
@@ -22,3 +24,6 @@ func next_tutorial() -> void:
 		var tween := create_tween()
 		var next : CanvasItem = get_child(index)
 		tween.tween_property(next, "modulate:a", child_modulate.a, tween_time)
+	else:
+		finished = true
+		tutorial_finished.emit()
