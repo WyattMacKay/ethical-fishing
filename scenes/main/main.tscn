@@ -378,6 +378,7 @@ scale = Vector2(1.396055, 1.396055)
 texture = ExtResource("18_ou6is")
 
 [node name="Chain Pickerel" type="Node2D" parent="Tutorial" unique_id=1375841259]
+visible = false
 
 [node name="Pliers" type="Sprite2D" parent="Tutorial/Chain Pickerel" unique_id=2018699143]
 position = Vector2(60.000015, 443)

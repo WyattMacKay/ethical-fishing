@@ -11,6 +11,16 @@ font_size = 50
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_nchfd"]
+font_size = 35
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sh6pa"]
+font_size = 25
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_2qks4"]
 font = ExtResource("3_m7o2x")
 font_size = 26
@@ -27,6 +37,15 @@ script = ExtResource("1_mpw2y")
 stats_container = NodePath("HBoxContainer2/Stats")
 all_time_container = NodePath("HBoxContainer2/BestStats")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=220858288]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = -318.0
+offset_top = -152.0
+offset_right = -278.0
+offset_bottom = -112.0
+scale = Vector2(32.602093, 17.558296)
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=583568611]
 layout_mode = 0
 offset_right = 600.0
@@ -37,11 +56,31 @@ texture = ExtResource("1_0w8ir")
 [node name="Title" type="Label" parent="." unique_id=1108357995]
 layout_mode = 0
 offset_left = 124.0
-offset_top = 33.0
+offset_top = 46.0
 offset_right = 514.0
-offset_bottom = 97.0
-text = "DAY COMPLETE!"
+offset_bottom = 110.0
+text = "Fished!"
 label_settings = SubResource("LabelSettings_dr1de")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Title" unique_id=174328128]
+layout_mode = 0
+offset_left = 120.0
+offset_top = -33.0
+offset_right = 162.0
+offset_bottom = 12.0
+rotation = -0.2587344
+text = "ni"
+label_settings = SubResource("LabelSettings_nchfd")
+
+[node name="Label2" type="Label" parent="Title" unique_id=2113972017]
+layout_mode = 0
+offset_left = 143.0
+offset_top = -8.0
+offset_right = 185.0
+offset_bottom = 37.0
+text = "v"
+label_settings = SubResource("LabelSettings_sh6pa")
 
 [node name="DayStats" type="Label" parent="." unique_id=1244524909]
 layout_mode = 0
