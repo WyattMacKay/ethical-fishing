@@ -7,13 +7,6 @@
 [sub_resource type="LabelSettings" id="LabelSettings_0qkqs"]
 font_size = 100
 
-[sub_resource type="LabelSettings" id="LabelSettings_6ufdq"]
-line_spacing = -40.0
-font_size = 100
-font_color = Color(0.6313726, 0.38039216, 0, 1)
-outline_size = 15
-outline_color = Color(0.09411765, 0.25490198, 0.38039216, 1)
-
 [node name="Menu" type="Control" unique_id=500062920]
 layout_mode = 3
 anchors_preset = 8
@@ -91,7 +84,7 @@ pivot_offset = Vector2(150, 80)
 text = "EXIT"
 label_settings = SubResource("LabelSettings_0qkqs")
 
-[node name="Title" type="Label" parent="." unique_id=270219190]
+[node name="Title" type="RichTextLabel" parent="." unique_id=66569804]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -101,9 +94,14 @@ offset_top = 29.0
 offset_right = 450.0
 offset_bottom = 243.0
 grow_horizontal = 2
-text = "Miramichi
-Catch & Release"
-label_settings = SubResource("LabelSettings_6ufdq")
+theme_override_colors/default_color = Color(0.98039216, 0.5019608, 0.44705883, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_font_sizes/normal_font_size = 85
+bbcode_enabled = true
+text = "[wave freq=4]Miramichi
+Catch & Release[/wave]"
+fit_content = true
 horizontal_alignment = 1
 
 [connection signal="pressed" from="HBoxContainer/Play" to="." method="_on_play_pressed"]
