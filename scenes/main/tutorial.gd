@@ -15,6 +15,8 @@ func _ready() -> void:
 	Global.fish_changed.connect(next_tutorial.unbind(1))
 
 func next_tutorial() -> void:
+	if finished:
+		return
 	if index >= 0 and index < get_child_count():
 		var tween := create_tween()
 		var current : CanvasItem = get_child(index)
