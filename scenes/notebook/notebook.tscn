@@ -12,12 +12,13 @@
 [ext_resource type="Texture2D" uid="uid://b3uvc4niho81l" path="res://assets/icons/arrow_left.svg" id="8_3af3q"]
 [ext_resource type="Texture2D" uid="uid://bu1ms66hvf4mi" path="res://scenes/items/rock/Circle.png" id="9_bq140"]
 [ext_resource type="AudioStream" uid="uid://bd6pdrxp52fxq" path="res://scenes/notebook/page_flip.wav" id="11_w2d7y"]
+[ext_resource type="FontFile" uid="uid://djd1ooass6dm7" path="res://assets/fonts/Source_Code_Pro/static/SourceCodePro-SemiBold.ttf" id="12_wo11l"]
 
 [sub_resource type="Resource" id="Resource_w2d7y"]
 script = ExtResource("3_g6sg3")
 is_fish_info = false
 title = "Angling Info"
-notes = Array[String](["[color=red ]All fish[/color] must have the [color=red ]hook removed[/color].", "To [color=red ]keep[/color] a fish, it must be [color=red ]dead[/color].", "A [color=red ]strike to the head[/color] with a [color=forestgreen ]rock[/color] will humanely euthanize a fish."])
+notes = Array[String](["[color=red ]All fish[/color] must have the [color=red ]hook removed[/color].", "To [color=red ]keep[/color] a fish, it must be [color=red ]dead[/color].", "A [color=red ]strike to the head[/color] with a [color=forestgreen ]rock[/color] will humanely euthanize a fish.", "Note: If right-click doesn't work, use spacebar."])
 endangered_status = 1
 metadata/_custom_type_script = "uid://cfavyy6e187n5"
 
@@ -50,6 +51,12 @@ font_size = 32
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km0ba"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_611l6"]
+line_spacing = 14.5
+font = ExtResource("12_wo11l")
+font_size = 35
+font_color = Color(0, 0, 0, 1)
 
 [node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("fish_notes_container", "other_notes_container", "conservation_label", "header_label", "fish_sprite", "audio_player", "button_indicator")]
 script = ExtResource("1_q1l67")
@@ -129,7 +136,7 @@ offset_top = -226.0
 offset_right = -46.320007
 offset_bottom = -3919.2861
 size_flags_vertical = 3
-theme_override_constants/separation = 60
+theme_override_constants/separation = 55
 
 [node name="ButtonIndicator" type="Sprite2D" parent="." unique_id=986297046]
 modulate = Color(1, 1, 0.13333334, 1)
@@ -161,21 +168,21 @@ offset_bottom = 40.0
 
 [node name="Label" type="Label" parent="Control" unique_id=1058646982]
 layout_mode = 0
-offset_left = -185.0
-offset_top = -327.0
-offset_right = -145.0
-offset_bottom = -296.0
+offset_left = -192.0
+offset_top = -339.0
+offset_right = -152.0
+offset_bottom = -294.0
 text = "Q"
-label_settings = ExtResource("3_km0ba")
+label_settings = SubResource("LabelSettings_611l6")
 
 [node name="Label2" type="Label" parent="Control" unique_id=1017355691]
 layout_mode = 0
-offset_left = 204.0
-offset_top = -327.0
-offset_right = 244.0
-offset_bottom = -296.0
+offset_left = 202.0
+offset_top = -339.0
+offset_right = 242.0
+offset_bottom = -294.0
 text = "E"
-label_settings = ExtResource("3_km0ba")
+label_settings = SubResource("LabelSettings_611l6")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2079485014]
 stream = ExtResource("11_w2d7y")

@@ -398,5 +398,9 @@ position = Vector2(280, 224)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("14_7smn1")
 
+[node name="Label" type="Label" parent="." unique_id=757754536]
+offset_right = 40.0
+offset_bottom = 21.0
+
 [connection signal="call_finished" from="ItemsSlider/Phone" to="ErrorHandler" method="_on_phone_call_finished"]
 [connection signal="tutorial_finished" from="Tutorial" to="." method="_on_tutorial_tutorial_finished"]

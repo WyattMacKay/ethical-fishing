@@ -45,20 +45,19 @@ func _physics_process(_delta) -> void:
 		elif(Input.is_action_just_released("mouse_click")):
 			let_go()
 
-func _on_click_box_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if(event is InputEventMouseButton):
-		if(Input.is_action_just_pressed("mouse_click")):
-			click_started_here = true
-			if pickup_tween : pickup_tween.kill()
-			pickup_tween = create_tween()
-			pickup_tween.tween_property(self, "rotation_degrees", pickup_rotation, tween_speed).set_trans(Tween.TRANS_QUAD)
-			get_parent().move_child(self, get_parent().get_child_count() - 1)
-			picked_up.emit()
-		elif(Input.is_action_just_pressed("use_item") and click_started_here):
-			use()
+func _on_click_box_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
+	if(Input.is_action_just_pressed("mouse_click")):
+		click_started_here = true
+		if pickup_tween : pickup_tween.kill()
+		pickup_tween = create_tween()
+		pickup_tween.tween_property(self, "rotation_degrees", pickup_rotation, tween_speed).set_trans(Tween.TRANS_QUAD)
+		get_parent().move_child(self, get_parent().get_child_count() - 1)
+		picked_up.emit()
 
-func _on_clickable_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if(Input.is_action_just_released("use_item")): 
+func _unhandled_input(_event: InputEvent) -> void:
+	if(Input.is_action_just_pressed("use_item") and click_started_here):
+		use()
+	elif(Input.is_action_just_released("use_item")): 
 		unused.emit()
 
 @abstract
