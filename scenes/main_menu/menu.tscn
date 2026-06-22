@@ -7,6 +7,12 @@
 [sub_resource type="LabelSettings" id="LabelSettings_0qkqs"]
 font_size = 100
 
+[sub_resource type="LabelSettings" id="LabelSettings_6ufdq"]
+font_size = 40
+font_color = Color(0.98039216, 0.5019608, 0.44705883, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Menu" type="Control" unique_id=500062920]
 layout_mode = 3
 anchors_preset = 8
@@ -99,9 +105,20 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/normal_font_size = 85
 bbcode_enabled = true
-text = "[wave freq=4]Miramichi
+text = "[wave freq=3]Miramichi
 Catch & Release[/wave]"
 fit_content = true
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=1758611822]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 365.0
+offset_right = 1067.0
+offset_bottom = 470.0
+text = "Inspired by 
+Miramichi Salmon Association Inc."
+label_settings = SubResource("LabelSettings_6ufdq")
 horizontal_alignment = 1
 
 [connection signal="pressed" from="HBoxContainer/Play" to="." method="_on_play_pressed"]
