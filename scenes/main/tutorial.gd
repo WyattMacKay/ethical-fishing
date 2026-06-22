@@ -1,22 +1,24 @@
-extends Node2D
+extends Node
 
-@export var duration := 1
-
-var prev_prev : Sprite2D
-var prev : Sprite2D
+@export var tween_time := 1.0
+@export var child_modulate : Color
+var index := -1
 
 func _ready() -> void:
-	for child : Sprite2D in get_children():
+	for child : CanvasItem in get_children():
+		child.visible = true
+		child.modulate = child_modulate
 		child.modulate.a = 0
-	start_tween(0)
+	next_tutorial()
+	Global.fish_changed.connect(next_tutorial.unbind(1))
 
-func start_tween(index : int) -> void:
-	var tween := create_tween()
-	tween.set_parallel()
-	var current : Sprite2D = get_child(index)
-	if prev_prev : 
-		tween.tween_property(prev_prev, "modulate:a", 0, duration)
-	tween.tween_property(current, "modulate:a", 1, duration)
-	prev_prev = prev
-	prev = current
-	tween.finished.connect(start_tween.bind((index + 1) % get_child_count()))
+func next_tutorial() -> void:
+	if index >= 0 and index < get_child_count():
+		var tween := create_tween()
+		var current : CanvasItem = get_child(index)
+		tween.tween_property(current, "modulate:a", 0, tween_time)
+	index += 1
+	if index >= 0 and index < get_child_count():
+		var tween := create_tween()
+		var next : CanvasItem = get_child(index)
+		tween.tween_property(next, "modulate:a", child_modulate.a, tween_time)
