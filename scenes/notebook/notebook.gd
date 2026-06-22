@@ -8,6 +8,7 @@ extends Node2D
 @export var fish_sprite : Sprite2D
 @export var label_settings : LabelSettings
 @export var audio_player : AudioStreamPlayer2D
+@export var button_indicator : CanvasItem
 @export_group("Keep & Release Buttons")
 @export var keep_button : TextureButton
 @export var release_button : TextureButton
@@ -16,6 +17,7 @@ extends Node2D
 
 var signals_labels : Dictionary[Signal, Label]
 var current_page_index = 0
+var button_indicator_tween : Tween
 
 func _ready() -> void:
 	active_fish = Global.current_fish
@@ -23,6 +25,16 @@ func _ready() -> void:
 	release_button.pressed.connect(_on_release_pressed)
 	load_page(0)
 	Global.connect("fish_changed", _on_fish_changed)
+	loop_indicator_tween()
+
+func loop_indicator_tween() -> void:
+	if button_indicator_tween:
+		button_indicator_tween.kill()
+	button_indicator_tween = create_tween()
+	var alpha : int = !button_indicator.modulate.a
+	button_indicator_tween.tween_property(button_indicator, "modulate:a", alpha, 1)
+	button_indicator_tween.bind_node(button_indicator)
+	button_indicator_tween.finished.connect(loop_indicator_tween)
 
 func _on_fish_changed(fish : Fish2D) -> void:
 	active_fish = fish
@@ -47,6 +59,9 @@ func set_keepable() -> void:
 		keep_button.disabled = false
 
 func next_page() -> void:
+	if button_indicator_tween:
+		button_indicator_tween.kill()
+		button_indicator.visible = false
 	load_page(current_page_index + 1)
 	audio_player.play()
 	

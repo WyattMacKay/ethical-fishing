@@ -18,7 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://b7rhyb4ppg6v" path="res://assets/icons/arrow_right.svg" id="18_ou6is"]
 [ext_resource type="Texture2D" uid="uid://cf3pkuieak6ig" path="res://scenes/utilities/buttons/blue_pushed.png" id="18_pg34l"]
 [ext_resource type="Texture2D" uid="uid://c8ea2q4e2jxsm" path="res://scenes/utilities/buttons/blue_hover.png" id="19_m4h2d"]
-[ext_resource type="Texture2D" uid="uid://bu1ms66hvf4mi" path="res://scenes/items/rock/Circle.png" id="20_37hlw"]
 [ext_resource type="Texture2D" uid="uid://b5w6r8qprk56s" path="res://scenes/utilities/buttons/blue_disabled.png" id="20_p8abn"]
 [ext_resource type="Texture2D" uid="uid://dvwb0adptalgx" path="res://scenes/items/measuring_tape/measurer.png" id="20_pg34l"]
 [ext_resource type="Texture2D" uid="uid://c5hyc20wi1kaw" path="res://scenes/items/measuring_tape/TapeNotch.png" id="21_m4h2d"]
@@ -197,7 +196,6 @@ tween_time = 2.0
 child_modulate = Color(0.78431374, 0.7254902, 0.6156863, 0.5372549)
 
 [node name="NormalSalmon" type="Node2D" parent="Tutorial" unique_id=405679332]
-visible = false
 
 [node name="Pliers" type="Sprite2D" parent="Tutorial/NormalSalmon" unique_id=1535789601]
 position = Vector2(64, 462)
@@ -221,12 +219,6 @@ position = Vector2(102, 334.99997)
 rotation = -1.5707964
 scale = Vector2(1.5898291, 1.5898291)
 texture = ExtResource("18_ou6is")
-
-[node name="Circle" type="Sprite2D" parent="Tutorial/NormalSalmon" unique_id=1194617013]
-self_modulate = Color(0.9607843, 0.05882353, 0, 1)
-position = Vector2(1119, 221.99998)
-scale = Vector2(0.18842094, 0.18842094)
-texture = ExtResource("20_37hlw")
 
 [node name="LeftClick" type="Sprite2D" parent="Tutorial/NormalSalmon" unique_id=100842975]
 position = Vector2(684, 219)

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bxlbexuhoog0j" path="res://scenes/fish/chain_pickerel/chain-pickerel-WithEye.png" id="6_w2d7y"]
 [ext_resource type="Texture2D" uid="uid://b7rhyb4ppg6v" path="res://assets/icons/arrow_right.svg" id="7_d3cng"]
 [ext_resource type="Texture2D" uid="uid://b3uvc4niho81l" path="res://assets/icons/arrow_left.svg" id="8_3af3q"]
+[ext_resource type="Texture2D" uid="uid://bu1ms66hvf4mi" path="res://scenes/items/rock/Circle.png" id="9_bq140"]
 [ext_resource type="AudioStream" uid="uid://bd6pdrxp52fxq" path="res://scenes/notebook/page_flip.wav" id="11_w2d7y"]
 
 [sub_resource type="Resource" id="Resource_w2d7y"]
@@ -50,7 +51,7 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km0ba"]
 
-[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("fish_notes_container", "other_notes_container", "conservation_label", "header_label", "fish_sprite", "audio_player")]
+[node name="Notebook" type="Node2D" unique_id=1823640955 node_paths=PackedStringArray("fish_notes_container", "other_notes_container", "conservation_label", "header_label", "fish_sprite", "audio_player", "button_indicator")]
 script = ExtResource("1_q1l67")
 fish_notes_container = NodePath("Panel/FishNotesContainer")
 other_notes_container = NodePath("Panel/OtherNotesContainer")
@@ -59,6 +60,7 @@ header_label = NodePath("CenterContainer/Title")
 fish_sprite = NodePath("FishSprite")
 label_settings = ExtResource("3_km0ba")
 audio_player = NodePath("AudioStreamPlayer2D")
+button_indicator = NodePath("ButtonIndicator")
 pages = Array[ExtResource("3_g6sg3")]([SubResource("Resource_w2d7y"), SubResource("Resource_d3cng"), SubResource("Resource_3af3q"), SubResource("Resource_frmeb")])
 
 [node name="NotebookSprite" type="Sprite2D" parent="." unique_id=194413501]
@@ -128,6 +130,12 @@ offset_right = -46.320007
 offset_bottom = -3919.2861
 size_flags_vertical = 3
 theme_override_constants/separation = 60
+
+[node name="ButtonIndicator" type="Sprite2D" parent="." unique_id=986297046]
+modulate = Color(1, 1, 0.13333334, 1)
+position = Vector2(216, -290)
+scale = Vector2(0.22729616, 0.22729616)
+texture = ExtResource("9_bq140")
 
 [node name="Right Button" type="Button" parent="." unique_id=1932003921]
 offset_left = 189.0

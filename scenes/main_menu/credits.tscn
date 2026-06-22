@@ -50,7 +50,12 @@ offset_bottom = 536.0
 theme_override_colors/default_color = Color(0, 0.3529412, 0.627451, 1)
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "Game Direction & Programming
+text = "Game Direction & Concept
+[ul]
+Wyatt MacKay
+[/ul]
+
+Programming
 [ul]
 Wyatt MacKay
 [/ul]
@@ -58,8 +63,12 @@ Wyatt MacKay
 Art 
 [ul]
 Fish References - New York State Conservation Department
-Fonts & Icons - Google Fonts
 All else - Wyatt MacKay
+[/ul]
+
+Fonts & Icons
+[ul]
+Google Fonts
 [/ul]
 
 Tutorials
@@ -100,6 +109,13 @@ phone_beeps.wav by plingativator -- https://freesound.org/s/188931/ -- License: 
 horror_bone_crunch.wav by soundscalpel.com -- https://freesound.org/s/110617/ -- License: Attribution 3.0
 drop thunk.wav by Reitanna -- https://freesound.org/s/323721/ -- License: Creative Commons 0
 Door Creak by coosemek -- https://freesound.org/s/460542/ -- License: Attribution 3.0
+[/ul]
+
+Feedback
+[ul]
+Class of MAAC 2095, Summer 2026
+Luc Chiasson
+Special thanks to my family and close friends
 [/ul]
 
 Inspired by the Miramichi Salmon Association Inc."
